@@ -27,6 +27,7 @@
   "hasMap": "https://share.google/IhS3z1s7fCgUDeFp3"
 }
 </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
 :root{
   --bg:#090A0F;
@@ -653,6 +654,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
         <input id="leadPhone" class="inp" type="tel" placeholder="Mobile Number (e.g. 9804806515)">
         <label for="leadInquiry" class="sr-only">Items Required</label>
         <textarea id="leadInquiry" class="inp" rows="3" placeholder="Items required (e.g. Havells 1.5mm wire, 4 CCTV set...)"></textarea>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG2lpugrMUkjwJ-T" data-theme="dark"></div>
         <button type="button" class="btn-primary" id="submitLeadBtn" style="width:100%" data-en="Send Inquiry" data-bn="অনুরোধ পাঠান">Send Inquiry</button>
         <div id="leadStatus" role="status" aria-live="polite" style="font-size:13px;font-weight:700;margin-top:8px"></div>
       </section>
@@ -674,6 +676,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
           </div>
           <label for="revComment" class="sr-only">Review comment</label>
           <input id="revComment" class="inp" type="text" placeholder="Share your experience..." style="margin-bottom:6px">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAG2lpugrMUkjwJ-T" data-theme="dark"></div>
           <button type="button" class="btn-primary" id="submitRevBtn" style="padding:8px 14px;font-size:13px" data-en="Submit Review" data-bn="রিভিউ জমা দিন">Submit Review</button>
           <div id="revStatus" role="status" aria-live="polite" style="font-size:12.5px;font-weight:700;margin-top:6px"></div>
         </div>
@@ -1517,12 +1520,21 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   $('submitLeadBtn').onclick = async () => {
     const name = $('leadName').value.trim(), phone = $('leadPhone').value.trim(), inquiry = $('leadInquiry').value.trim();
     if (!phone || phone.length < 10) { $('leadStatus').style.color = '#F87171'; $('leadStatus').textContent = 'Enter a valid 10-digit mobile number.'; return; }
+
+    // <-- Yahan naya token code add karein
+    const turnstileToken = (document.querySelector('[name="cf-turnstile-response"]') || {}).value || '';
+
     $('submitLeadBtn').disabled = true;
     try {
-      const res = await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'saveLead', sessionId, name, phone, inquiry }) });
+      const res = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        // <-- Body mein turnstileToken add karein
+        body: JSON.stringify({ action: 'saveLead', sessionId, name, phone, inquiry, turnstileToken })
+      });
       const data = await res.json();
       $('leadStatus').style.color = '#4ADE80'; $('leadStatus').textContent = data.message || 'Inquiry sent!';
       $('leadName').value = ''; $('leadPhone').value = ''; $('leadInquiry').value = '';
+      if (window.turnstile) window.turnstile.reset(); // <-- Form reset hone par widget bhi reset karein
     } catch (e) {
       $('leadStatus').style.color = '#F87171'; $('leadStatus').textContent = 'Failed to send inquiry. Please call 7980167138.';
     } finally { $('submitLeadBtn').disabled = false; }
@@ -1531,13 +1543,25 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   $('submitRevBtn').onclick = async () => {
     const name = $('revName').value.trim(), rating = $('revRating').value, comment = $('revComment').value.trim();
     if (!name || comment.length < 4) { $('revStatus').style.color = '#F87171'; $('revStatus').textContent = 'Enter name and valid review.'; return; }
+
+    // <-- Yahan bhi token code add karein
+    const turnstileToken = (document.querySelector('[name="cf-turnstile-response"]') || {}).value || '';
+
     $('submitRevBtn').disabled = true;
     try {
-      const res = await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'addReview', sessionId, name, rating, comment }) });
+      const res = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        // <-- Body mein turnstileToken add karein
+        body: JSON.stringify({ action: 'addReview', sessionId, name, rating, comment, turnstileToken })
+      });
       const data = await res.json();
       $('revStatus').style.color = data.status === 'success' ? '#4ADE80' : '#F87171';
       $('revStatus').textContent = data.message || 'Submitted.';
-      if (data.status === 'success') { $('revName').value = ''; $('revComment').value = ''; loadPublicData(); }
+      if (data.status === 'success') {
+        $('revName').value = ''; $('revComment').value = '';
+        if (window.turnstile) window.turnstile.reset(); // <-- Widget reset
+        loadPublicData();
+      }
     } catch (e) { $('revStatus').textContent = 'Failed to submit review.'; } finally { $('submitRevBtn').disabled = false; }
   };
 

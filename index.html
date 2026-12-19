@@ -469,6 +469,220 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   .dock-top-row.search-focused .section-title{display:none}
   .dock-top-row.search-focused .search-input-wrap{width:100%;flex:1}
 }
+
+/* ===== Amazon/Flipkart-Style E-Commerce Polish ===== */
+.trust-strip{
+  max-width:1180px;margin:14px auto 0;padding:0 16px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+}
+.trust-item{
+  background:rgba(20,23,33,0.92);border:1px solid rgba(250,204,21,0.18);
+  border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;
+}
+.trust-ico{font-size:20px;line-height:1;flex-shrink:0}
+.trust-txt{display:flex;flex-direction:column;min-width:0}
+.trust-txt strong{font-size:12.5px;color:#F8FAFC;line-height:1.25}
+.trust-txt span{font-size:11px;color:#94A3B8;line-height:1.25}
+
+.sort-select{
+  background:#11131A;color:#FDE68A;border:1.5px solid rgba(250,204,21,0.34);
+  border-radius:999px;padding:7.5px 12px;font-size:12px;font-weight:700;cursor:pointer;
+  white-space:nowrap;
+}
+
+.product-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px;
+  transform:none !important;
+}
+.product-card{
+  background:linear-gradient(180deg,#151924 0%,#10131B 100%);
+  border:1px solid rgba(255,255,255,0.1);border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform 0.18s ease,border-color 0.2s ease,box-shadow 0.2s ease;
+}
+.product-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(253,224,71,0.75);
+  box-shadow:0 12px 26px rgba(0,0,0,0.48),0 0 14px rgba(250,204,21,0.16);
+}
+.img-slider{
+  position:relative;width:100%;aspect-ratio:1/1;
+  background:#FFFFFF;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.08);cursor:pointer;
+}
+.img-slider.is-empty{
+  background:linear-gradient(135deg,#1A1F2E 0%,#0F121A 100%);
+}
+.img-slider img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform 0.25s ease}
+.product-card:hover .img-slider img{transform:scale(1.03)}
+.no-img-box{
+  color:#FDE68A;font-size:13px;font-weight:800;text-align:center;padding:14px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.no-img-box .ni-ico{font-size:28px;opacity:0.9}
+.no-img-box .ni-sub{font-size:11px;color:#94A3B8;font-weight:600}
+.img-count-badge{
+  position:absolute;bottom:8px;right:8px;z-index:3;
+  background:rgba(9,10,15,0.78);color:#FEF9C3;border:1px solid rgba(253,224,71,0.4);
+  font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;
+}
+.stock-chip{
+  position:absolute;top:8px;left:8px;z-index:3;
+  background:rgba(6,78,59,0.92);color:#A7F3D0;border:1px solid rgba(52,211,153,0.45);
+  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:0.2px;
+}
+.slider-btn{width:28px;height:28px;font-size:16px}
+.slider-btn.prev{left:6px}.slider-btn.next{right:6px}
+
+.card-body{padding:11px 12px 12px;flex:1;display:flex;flex-direction:column}
+.card-meta-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;min-height:20px}
+.brand-pill{
+  margin:0;padding:2px 7px;font-size:10.5px;border-radius:5px;
+  background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.3);color:#FDE047;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.prod-name{
+  font-size:14px;font-weight:800;color:#FFFFFF;margin:0 0 5px;line-height:1.32;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:2.64em;cursor:pointer;
+}
+.prod-name:hover{color:#FDE047}
+.prod-desc-preview{
+  font-size:12px;color:#A3B1C6;line-height:1.42;margin-bottom:6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:2.84em;
+}
+.view-specs-link{
+  align-self:flex-start;background:transparent;border:none;padding:0;margin:0 0 10px;
+  font-size:11.5px;font-weight:800;color:#60A5FA;cursor:pointer;
+}
+.view-specs-link:hover{text-decoration:underline;color:#93C5FD}
+.card-footer{display:flex;gap:6px;margin-top:auto;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08);flex-wrap:nowrap}
+.btn-ask-rate{flex:1;min-width:0;padding:8px 8px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap}
+.btn-wa{padding:8px 10px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap}
+.prod-detail-img-box{background:#FFFFFF}
+
+/* Skeleton loading grid */
+.skel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skel-card{background:#141721;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;padding-bottom:12px}
+.skel-box{background:linear-gradient(90deg,#1B2030 25%,#252B3F 50%,#1B2030 75%);background-size:200% 100%;animation:skelShimmer 1.3s infinite}
+.skel-img{width:100%;aspect-ratio:1/1}
+.skel-line{height:12px;border-radius:6px;margin:10px 12px 0}
+.skel-line.short{width:55%}
+.skel-line.med{width:82%}
+@keyframes skelShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+@media(max-width:1024px){
+  .product-row,.skel-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+}
+@media(max-width:680px){
+  .trust-strip{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+  .trust-item{padding:8px 10px;gap:8px}
+  .trust-ico{font-size:17px}
+  .trust-txt strong{font-size:11.5px}
+  .trust-txt span{font-size:10px}
+  .product-row,.skel-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+  .card-body{padding:9px 9px 10px}
+  .prod-name{font-size:13px}
+  .prod-desc-preview{font-size:11px;min-height:2.7em}
+  .btn-ask-rate,.btn-wa{font-size:11px;padding:7px 6px}
+  .floating-search-dock{padding:10px}
+  .dock-controls-right{width:100%;flex-wrap:nowrap;gap:6px}
+  .search-input-wrap{flex:1;width:auto !important}
+  .sort-select{padding:7px 8px;font-size:11px}
+  .filter-reset-always{padding:7px 9px;font-size:11px}
+}
+
+/* Mobile preview polish fixes */
+.cat-count{white-space:nowrap;flex-shrink:0}
+.btn-txt-short{display:none}
+.btn-txt-full{display:inline}
+@media(max-width:680px){
+  .btn-txt-short{display:inline}
+  .btn-txt-full{display:none}
+  .dock-top-row{flex-direction:column;align-items:stretch;gap:8px}
+  .dock-controls-right{margin-left:0;width:100%;flex-wrap:wrap;gap:8px}
+  .search-input-wrap{flex:1 1 100%;width:100% !important}
+  .sort-select{flex:1;min-width:130px}
+  .filter-reset-always{flex-shrink:0}
+}
+
+/* ===== Amazon-Style Horizontal Featured Carousel + WhatsApp Icon Button ===== */
+.featured-strip-sec{
+  margin:0 0 22px;padding:14px 14px 12px;
+  background:linear-gradient(180deg,#141824 0%,#0E1118 100%);
+  border:1px solid rgba(250,204,21,0.22);border-radius:16px;
+}
+.featured-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;
+}
+.featured-title{
+  font-size:17px;font-weight:800;color:#FEF9C3;margin:0;
+  display:flex;align-items:center;gap:8px;
+}
+.featured-sub{font-size:11.5px;color:#94A3B8;font-weight:600}
+.carousel-shell{position:relative;display:flex;align-items:center}
+.carousel-track{
+  display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;
+  padding:4px 2px 8px;width:100%;scrollbar-width:thin;scrollbar-color:rgba(250,204,21,0.35) transparent;
+}
+.carousel-track::-webkit-scrollbar{height:5px}
+.carousel-track::-webkit-scrollbar-thumb{background:rgba(250,204,21,0.35);border-radius:99px}
+.carousel-card{
+  flex:0 0 185px;scroll-snap-align:start;
+  background:#11141E;border:1px solid rgba(255,255,255,0.1);border-radius:13px;
+  overflow:hidden;display:flex;flex-direction:column;cursor:pointer;
+  transition:transform 0.18s ease,border-color 0.2s ease,box-shadow 0.2s ease;
+}
+.carousel-card:hover{
+  transform:translateY(-2px);border-color:rgba(253,224,71,0.75);
+  box-shadow:0 10px 22px rgba(0,0,0,0.45);
+}
+.carousel-img-box{
+  width:100%;aspect-ratio:1/1;background:#FFFFFF;
+  display:flex;align-items:center;justify-content:center;padding:8px;
+  position:relative;
+}
+.carousel-img-box img{width:100%;height:100%;object-fit:contain;display:block}
+.carousel-body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.carousel-brand{
+  font-size:10px;font-weight:800;color:#FDE047;text-transform:uppercase;
+  letter-spacing:0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.carousel-name{
+  font-size:12.5px;font-weight:700;color:#F8FAFC;line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:2.6em;
+}
+.carousel-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(9,10,15,0.92);color:#FEF08A;
+  border:1.5px solid rgba(250,204,21,0.65);font-size:20px;font-weight:900;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,0.55);
+}
+.carousel-arrow.prev{left:-8px}
+.carousel-arrow.next{right:-8px}
+.carousel-arrow:hover{background:#FACC15;color:#090A0F}
+
+.btn-wa{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:rgba(37,211,102,0.16);color:#4ADE80;border:1px solid rgba(74,222,128,0.48);
+  transition:background 0.18s ease,color 0.18s ease;
+}
+.btn-wa:hover{background:#22C55E;color:#052E16;border-color:#4ADE80}
+.wa-ico{width:15px;height:15px;flex-shrink:0;display:block}
+.card-footer{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08);flex-wrap:nowrap}
+.btn-ask-rate,.btn-wa,.btn-wa-full{flex:none;width:100%;min-width:0;box-sizing:border-box}
+
+@media(max-width:680px){
+  .featured-strip-sec{padding:11px 10px 10px;margin-bottom:16px}
+  .featured-title{font-size:15px}
+  .carousel-card{flex:0 0 140px}
+  .carousel-arrow{display:none}
+  .card-footer{display:flex;flex-direction:column;gap:5px;flex-wrap:nowrap}
+  .btn-ask-rate,.btn-wa,.btn-wa-full{flex:none;width:100%;padding:7px 6px;font-size:11px;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -580,6 +794,13 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     </div>
   </div>
 
+  <div class="trust-strip" aria-label="Store highlights">
+    <div class="trust-item"><span class="trust-ico">✅</span><div class="trust-txt"><strong data-en="100% Genuine Brands" data-bn="১০০% আসল ব্র্যান্ড">100% Genuine Brands</strong><span data-en="Havells, Anchor, CP Plus" data-bn="হ্যাভেলস, অ্যাঙ্কর, সিপি প্লাস">Havells, Anchor, CP Plus</span></div></div>
+    <div class="trust-item"><span class="trust-ico">⚡</span><div class="trust-txt"><strong data-en="Same-Day Pickup" data-bn="একই দিনে সংগ্রহ">Same-Day Pickup</strong><span data-en="Kilkhana More, Kolkata" data-bn="কিলখানা মোড়, কলকাতা">Kilkhana More, Kolkata</span></div></div>
+    <div class="trust-item"><span class="trust-ico">💬</span><div class="trust-txt"><strong data-en="Instant Best Rates" data-bn="তাৎক্ষণিক সেরা রেট">Instant Best Rates</strong><span data-en="AI Chat &amp; WhatsApp" data-bn="এআই চ্যাট ও হোয়াটসঅ্যাপ">AI Chat &amp; WhatsApp</span></div></div>
+    <div class="trust-item"><span class="trust-ico">🛡️</span><div class="trust-txt"><strong data-en="Official Warranty" data-bn="অফিসিয়াল ওয়ারেন্টি">Official Warranty</strong><span data-en="Direct shop support" data-bn="সরাসরি দোকান সাপোর্ট">Direct shop support</span></div></div>
+  </div>
+
   <noscript>
     <section class="noscript-box" aria-label="Store overview without JavaScript">
       <h2>Products &amp; Services (Matiabruj, Kolkata)</h2>
@@ -596,6 +817,18 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
       <div id="postsGrid" class="posts-grid"></div>
     </section>
 
+    <section id="featuredCarouselSec" class="featured-strip-sec hidden" aria-labelledby="featuredHeading">
+      <div class="featured-head">
+        <h2 id="featuredHeading" class="featured-title" data-en="✨ Featured Products" data-bn="✨ জনপ্রিয় প্রোডাক্ট">✨ Featured Products</h2>
+        <span class="featured-sub" data-en="Swipe or use arrows ‹ ›" data-bn="ডানে-বামে সোয়াইপ করুন">Swipe or use arrows ‹ ›</span>
+      </div>
+      <div class="carousel-shell">
+        <button type="button" id="carouselPrevBtn" class="carousel-arrow prev" aria-label="Scroll featured items left">‹</button>
+        <div id="featuredCarouselTrack" class="carousel-track" role="list"></div>
+        <button type="button" id="carouselNextBtn" class="carousel-arrow next" aria-label="Scroll featured items right">›</button>
+      </div>
+    </section>
+
     <section aria-labelledby="catalogHeading">
       <div class="floating-search-dock" id="floatingSearchDock">
         <div class="dock-top-row" id="dockTopRow">
@@ -610,6 +843,12 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
               <input id="catalogSearch" class="search-bar" type="search" placeholder="Search products..." autocomplete="off">
               <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search">✕</button>
             </div>
+            <label for="sortSelect" class="sr-only">Sort products</label>
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="photos">Photos First</option>
+              <option value="az">Name A–Z</option>
+              <option value="brand">Brand A–Z</option>
+            </select>
             <button type="button" id="alwaysResetBtn" class="filter-reset-always" data-en="Reset ✕" data-bn="রিসেট ✕">Reset ✕</button>
           </div>
         </div>
@@ -727,7 +966,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     <div id="prodDetailSpecs" class="prod-detail-specs"></div>
     <div class="prod-detail-actions">
       <button type="button" id="prodDetailAskBtn" class="btn-primary" style="flex:1" data-en="Ask Best Rate" data-bn="সেরা রেট জানুন">Ask Best Rate</button>
-      <a id="prodDetailWaBtn" href="#" target="_blank" rel="noopener" class="btn-wa">WhatsApp</a>
+      <a id="prodDetailWaBtn" href="#" target="_blank" rel="noopener" class="btn-wa"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.92 9.85zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span>Ask on WhatsApp</span></a>
     </div>
   </div>
 </div>
@@ -949,9 +1188,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     if (e.target && (e.target.tagName === 'IMG' || e.target.closest('.img-slider') || e.target.closest('#heroSliderSection'))) e.preventDefault();
   });
 
-  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion()) {
-    setInterval(() => document.documentElement.classList.toggle('lc-cursor-invert'), 500);
-  }
+  // Calm e-commerce cursor (blinking cursor invert removed for cleaner UX)
 
   function syncStickyHeaderHeight() {
     const hdr = $('mainHeader');
@@ -1056,16 +1293,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   window.addEventListener('scroll', () => {
     const nowY = window.scrollY;
     scrollTopBtn.classList.toggle('visible', nowY > 350);
-    if (!prefersReducedMotion()) {
-      const delta = Math.max(-20, Math.min(20, nowY - lastScrollY));
-      document.documentElement.style.setProperty('--scroll-tilt', (delta * 0.12).toFixed(2) + 'deg');
-      document.documentElement.style.setProperty('--scroll-shift', (delta * 0.25).toFixed(2) + 'px');
-      clearTimeout(window.__scrollResetTimer);
-      window.__scrollResetTimer = setTimeout(() => {
-        document.documentElement.style.setProperty('--scroll-tilt', '0deg');
-        document.documentElement.style.setProperty('--scroll-shift', '0px');
-      }, 120);
-    }
+    // Rock-solid cards on scroll (removed 3D tilt jitter for easier reading)
     lastScrollY = nowY;
   }, { passive: true });
   scrollTopBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1189,16 +1417,16 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
 
   function detectCategory(p) {
     const n = String(p.name || '').toLowerCase();
-    if (/\b(cctv|camera|dvr|nvr|hikvision|cp plus|bnc|smps)\b/.test(n)) return { id: 'cctv', shortEn: 'CCTV', shortBn: 'সিসিটিভি', en: 'CCTV Cameras & Security Systems', bn: 'সিসিটিভি ক্যামেরা ও সিকিউরিটি' };
-    if (/\b(laptop|computer|pc|printer|barcode|thermal|label|ribbon|scanner|toner)\b/.test(n)) return { id: 'it', shortEn: 'IT & Printers', shortBn: 'প্রিন্টার ও আইটি', en: 'Computers, Printers & Barcode Solutions', bn: 'কম্পিউটার, প্রিন্টার ও বারকোড' };
-    if (/\b(motor|pump|monoblock|submersible|tullu)\b/.test(n)) return { id: 'motors', shortEn: 'Motors & Pumps', shortBn: 'মোটর ও পাম্প', en: 'Motors & Water Pumps', bn: 'মোটর ও ওয়াটার পাম্প' };
-    if (/\b(geyser|water heater|fan|exhaust|heater|mixer|iron)\b/.test(n)) return { id: 'appliances', shortEn: 'Fans & Appliances', shortBn: 'ফ্যান ও অ্যাপ্লায়েন্স', en: 'Fans & Electrical Appliances', bn: 'ফ্যান ও ইলেকট্রিক্যাল অ্যাপ্লায়েন্স' };
-    if (/\b(pipe|conduit|casing|caping|bend|junction|saddle)\b/.test(n)) return { id: 'pipes', shortEn: 'Pipes & Casing', shortBn: 'পাইপ ও কেসিং', en: 'Conduit Pipes, Casing & Fittings', bn: 'কনডুইট পাইপ, কেসিং ও ফিটিংস' };
-    if (/\b(bulb|led|tube|tubelight|batten|panel|downlight|flood|lamp)\b/.test(n)) return { id: 'lights', shortEn: 'LED Lights', shortBn: 'এলইডি লাইট', en: 'LED Lights, Bulbs & Battens', bn: 'এলইডি লাইট, বাল্ব ও ব্যাটেন' };
-    if (/\b(mcb|rccb|elcb|isolator|changeover|db|breaker|fuse|relay)\b/.test(n)) return { id: 'mcb', shortEn: 'MCB & Protection', shortBn: 'এমসিবি ও সুরক্ষা', en: 'MCB, RCCB & Protection Devices', bn: 'এমসিবি, আরসিসিবি ও সুরক্ষা সরঞ্জাম' };
-    if (/\b(switch|socket|regulator|dimmer|plate|modular|holder|plug|extension|board)\b/.test(n)) return { id: 'switches', shortEn: 'Switches & Sockets', shortBn: 'সুইচ ও সকেট', en: 'Modular Switches, Sockets & Holders', bn: 'মডুলার সুইচ, সকেট ও হোল্ডার' };
-    if (/\b(wire|cable|sqmm|sq\.mm|core|flexible|coaxial|cat6)\b/.test(n)) return { id: 'wires', shortEn: 'Wires & Cables', shortBn: 'ওয়্যার ও ক্যাবল', en: 'Wires & Cables', bn: 'ওয়্যার ও ক্যাবল' };
-    return { id: 'others', shortEn: 'Accessories', shortBn: 'অন্যান্য', en: 'General Electricals & Accessories', bn: 'অন্যান্য ইলেকট্রিক্যাল সামগ্রী' };
+    if (/\b(cctv|camera|dvr|nvr|hikvision|cp plus|bnc|smps)\b/.test(n)) return { id: 'cctv', icon: '📷', shortEn: 'CCTV', shortBn: 'সিসিটিভি', en: 'CCTV Cameras & Security Systems', bn: 'সিসিটিভি ক্যামেরা ও সিকিউরিটি' };
+    if (/\b(laptop|computer|pc|printer|barcode|thermal|label|ribbon|scanner|toner)\b/.test(n)) return { id: 'it', icon: '🖨️', shortEn: 'IT & Printers', shortBn: 'প্রিন্টার ও আইটি', en: 'Computers, Printers & Barcode Solutions', bn: 'কম্পিউটার, প্রিন্টার ও বারকোড' };
+    if (/\b(motor|pump|monoblock|submersible|tullu)\b/.test(n)) return { id: 'motors', icon: '💧', shortEn: 'Motors & Pumps', shortBn: 'মোটর ও পাম্প', en: 'Motors & Water Pumps', bn: 'মোটর ও ওয়াটার পাম্প' };
+    if (/\b(geyser|water heater|fan|exhaust|heater|mixer|iron)\b/.test(n)) return { id: 'appliances', icon: '🌀', shortEn: 'Fans & Appliances', shortBn: 'ফ্যান ও অ্যাপ্লায়েন্স', en: 'Fans & Electrical Appliances', bn: 'ফ্যান ও ইলেকট্রিক্যাল অ্যাপ্লায়েন্স' };
+    if (/\b(pipe|conduit|casing|caping|bend|junction|saddle)\b/.test(n)) return { id: 'pipes', icon: '🛠️', shortEn: 'Pipes & Casing', shortBn: 'পাইপ ও কেসিং', en: 'Conduit Pipes, Casing & Fittings', bn: 'কনডুইট পাইপ, কেসিং ও ফিটিংস' };
+    if (/\b(bulb|led|tube|tubelight|batten|panel|downlight|flood|lamp)\b/.test(n)) return { id: 'lights', icon: '💡', shortEn: 'LED Lights', shortBn: 'এলইডি লাইট', en: 'LED Lights, Bulbs & Battens', bn: 'এলইডি লাইট, বাল্ব ও ব্যাটেন' };
+    if (/\b(mcb|rccb|elcb|isolator|changeover|db|breaker|fuse|relay)\b/.test(n)) return { id: 'mcb', icon: '🛡️', shortEn: 'MCB & Protection', shortBn: 'এমসিবি ও সুরক্ষা', en: 'MCB, RCCB & Protection Devices', bn: 'এমসিবি, আরসিসিবি ও সুরক্ষা সরঞ্জাম' };
+    if (/\b(switch|socket|regulator|dimmer|plate|modular|holder|plug|extension|board)\b/.test(n)) return { id: 'switches', icon: '🔌', shortEn: 'Switches & Sockets', shortBn: 'সুইচ ও সকেট', en: 'Modular Switches, Sockets & Holders', bn: 'মডুলার সুইচ, সকেট ও হোল্ডার' };
+    if (/\b(wire|cable|sqmm|sq\.mm|core|flexible|coaxial|cat6)\b/.test(n)) return { id: 'wires', icon: '⚡', shortEn: 'Wires & Cables', shortBn: 'ওয়্যার ও ক্যাবল', en: 'Wires & Cables', bn: 'ওয়্যার ও ক্যাবল' };
+    return { id: 'others', icon: '📦', shortEn: 'Accessories', shortBn: 'অন্যান্য', en: 'General Electricals & Accessories', bn: 'অন্যান্য ইলেকট্রিক্যাল সামগ্রী' };
   }
 
   function formatSpecHtml(rawText) {
@@ -1301,6 +1529,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     $('langBtn').textContent = currentLang === 'en' ? 'বাংলা' : 'English';
     document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.getAttribute('data-' + currentLang); });
     syncStickyHeaderHeight();
+    renderFeaturedCarousel();
     renderFilterRibbon();
     renderProducts();
   };
@@ -1314,7 +1543,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     const stats = {};
     allProducts.forEach(p => { const c = detectCategory(p); if (!stats[c.id]) stats[c.id] = { meta: c, count: 0 }; stats[c.id].count++; });
     ribbon.innerHTML = `<button type="button" class="filter-chip${activeCategoryFilter === 'all' ? ' active' : ''}" onclick="window.__setCat('all')">${currentLang === 'bn' ? 'সব প্রোডাক্ট' : 'All Items'} <span class="chip-count">${allProducts.length}</span></button>` +
-      order.filter(id => stats[id]).map(id => `<button type="button" class="filter-chip${activeCategoryFilter === id ? ' active' : ''}" onclick="window.__setCat('${id}')">${esc(currentLang === 'bn' ? stats[id].meta.shortBn : stats[id].meta.shortEn)} <span class="chip-count">${stats[id].count}</span></button>`).join('');
+      order.filter(id => stats[id]).map(id => `<button type="button" class="filter-chip${activeCategoryFilter === id ? ' active' : ''}" onclick="window.__setCat('${id}')">${stats[id].meta.icon || ''} ${esc(currentLang === 'bn' ? stats[id].meta.shortBn : stats[id].meta.shortEn)} <span class="chip-count">${stats[id].count}</span></button>`).join('');
     setTimeout(updateCategoryArrowsState, 20);
     if (activeCategoryFilter !== 'all') {
       const catItems = allProducts.filter(p => detectCategory(p).id === activeCategoryFilter);
@@ -1338,6 +1567,10 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   $('clearSearchBtn').onclick = () => { $('catalogSearch').value = ''; categoryRowsVisible = {}; renderFilterRibbon(); renderProducts(); $('catalogSearch').focus(); };
   $('catalogSearch').addEventListener('input', () => { categoryRowsVisible = {}; renderFilterRibbon(); renderProducts(); });
 
+  function cleanSpecPreview(rawText) {
+    return String(rawText || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  }
+
   function renderProducts() {
     const rawQ = $('catalogSearch').value;
     $('clearSearchBtn').classList.toggle('visible', rawQ.trim().length > 0);
@@ -1350,15 +1583,29 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       const hay = `${p.name} ${p.nameBn || ''} ${p.brand || ''} ${p.descEn || ''}`.toLowerCase();
       return terms.every(t => hay.includes(t));
     });
+    const sortMode = ($('sortSelect') && $('sortSelect').value) || 'photos';
+    filtered.sort((a, b) => {
+      if (sortMode === 'brand') {
+        const ba = String(a.brand || 'zzz').toLowerCase(), bb = String(b.brand || 'zzz').toLowerCase();
+        if (ba !== bb) return ba.localeCompare(bb);
+      } else if (sortMode === 'photos') {
+        const ha = (Array.isArray(a.images) && a.images.some(safeImgSrc)) ? 0 : 1;
+        const hb = (Array.isArray(b.images) && b.images.some(safeImgSrc)) ? 0 : 1;
+        if (ha !== hb) return ha - hb;
+      }
+      return String(a.name || '').localeCompare(String(b.name || ''));
+    });
+
     const container = $('catalogContainer');
     if (!filtered.length) {
-      container.innerHTML = `<div style="text-align:center;padding:30px;color:#A3B1C6">No matching product found. Click Reset ✕ or ask in chat!</div>`;
+      container.innerHTML = `<div style="text-align:center;padding:34px 16px;color:#A3B1C6;background:#11131A;border:1px solid rgba(255,255,255,0.08);border-radius:14px">No matching product found. Click <strong>Reset ✕</strong> or ask in chat!</div>`;
       return;
     }
     const order = ['wires', 'switches', 'lights', 'pipes', 'mcb', 'appliances', 'motors', 'cctv', 'it', 'others'];
     const grouped = {};
     filtered.forEach(p => { const c = detectCategory(p); if (!grouped[c.id]) grouped[c.id] = { meta: c, items: [] }; grouped[c.id].items.push(p); });
-    const cols = window.innerWidth <= 680 ? 1 : 3;
+    const isMob = window.innerWidth <= 680;
+    const cols = isMob ? 2 : (window.innerWidth <= 1024 ? 3 : 4);
     let uid = 0;
     container.innerHTML = order.filter(id => grouped[id]).map(id => {
       const g = grouped[id], rows = categoryRowsVisible[id] || 2, vis = g.items.slice(0, rows * cols), rem = g.items.length - vis.length;
@@ -1367,32 +1614,40 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         chunks.push(`<div class="product-row">` + vis.slice(i, i + cols).map(p => {
           uid++;
           const title = (currentLang === 'bn' && p.nameBn) ? p.nameBn : p.name;
+          const catMeta = detectCategory(p);
           const imgs = Array.isArray(p.images) ? p.images.map(safeImgSrc).filter(Boolean) : [];
           const encImgs = encodeURIComponent(JSON.stringify(imgs));
+          const shortSpec = cleanSpecPreview((currentLang === 'bn' && p.descBn) ? p.descBn : (p.descEn || 'Genuine quality product available at best rates.'));
           const slider = imgs.length
-            ? `<img id="pimg_${uid}" data-idx="0" data-imgs="${encImgs}" src="${esc(imgs[0])}" referrerpolicy="no-referrer" width="360" height="240" loading="lazy" alt="${esc(title)}" draggable="false">` +
-              (imgs.length > 1 ? `<button type="button" class="slider-btn prev" aria-label="Previous image" onclick="event.stopPropagation();window.__slide(${uid},-1)">‹</button><button type="button" class="slider-btn next" aria-label="Next image" onclick="event.stopPropagation();window.__slide(${uid},1)">›</button>` : '')
-            : `<div class="no-img-box">${esc(p.brand || 'Genuine Product')}</div>`;
+            ? `<span class="stock-chip">In Stock</span>` +
+              `<img id="pimg_${uid}" data-idx="0" data-imgs="${encImgs}" src="${esc(imgs[0])}" referrerpolicy="no-referrer" width="320" height="320" loading="lazy" alt="${esc(title)}" draggable="false">` +
+              (imgs.length > 1 ? `<button type="button" class="slider-btn prev" aria-label="Previous image" onclick="event.stopPropagation();window.__slide(${uid},-1)">‹</button><button type="button" class="slider-btn next" aria-label="Next image" onclick="event.stopPropagation();window.__slide(${uid},1)">›</button><span class="img-count-badge" id="pidx_${uid}">1/${imgs.length}</span>` : '')
+            : `<span class="stock-chip">In Stock</span><div class="no-img-box"><span class="ni-ico">${catMeta.icon || '📦'}</span><span>${esc(p.brand || catMeta.shortEn)}</span><span class="ni-sub">Available in store</span></div>`;
           return `<article class="product-card" data-prod-name="${esc(String(p.name || '').toLowerCase())}">
-            <div class="img-slider" onclick="window.__zoomCard(${uid})">${slider}</div>
+            <div class="img-slider${imgs.length ? '' : ' is-empty'}" data-open-prod="${esc(p.name)}">${slider}</div>
             <div class="card-body">
-              ${p.brand ? `<span class="brand-pill">${esc(p.brand)}</span>` : ''}
-              <h3 class="prod-name">${esc(title)}</h3>
-              <div class="prod-desc">${formatSpecHtml((currentLang === 'bn' && p.descBn) ? p.descBn : (p.descEn || 'Genuine quality product available at best rates.'))}</div>
+              <div class="card-meta-row">${p.brand ? `<span class="brand-pill">${esc(p.brand)}</span>` : '<span></span>'}</div>
+              <h3 class="prod-name" data-open-prod="${esc(p.name)}">${esc(title)}</h3>
+              <div class="prod-desc-preview">${esc(shortSpec)}</div>
+              <button type="button" class="view-specs-link" data-open-prod="${esc(p.name)}">${currentLang === 'bn' ? 'বিস্তারিত দেখুন ›' : 'View Specs ›'}</button>
               <div class="card-footer">
                 <button type="button" class="btn-ask-rate" data-ask-rate="${esc('Best rate for ' + p.name)}">${currentLang === 'bn' ? 'রেট জানুন' : 'Ask Best Rate'}</button>
-                <a href="https://wa.me/917980167138?text=${encodeURIComponent('Hello Talha Industrial, rate for: ' + p.name)}" target="_blank" rel="noopener" class="btn-wa">WhatsApp</a>
+                <a href="https://wa.me/917980167138?text=${encodeURIComponent('Hello Talha Industrial, rate for: ' + p.name)}" target="_blank" rel="noopener" class="btn-wa btn-wa-full"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.92 9.85zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span>${currentLang === 'bn' ? 'হোয়াটসঅ্যাপে জিজ্ঞাসা' : 'Ask on WhatsApp'}</span></a>
               </div>
             </div>
           </article>`;
         }).join('') + `</div>`);
       }
-      return `<section class="cat-section"><div class="cat-header"><h3 class="cat-title">${esc(currentLang === 'bn' ? g.meta.bn : g.meta.en)}</h3><span class="cat-count">${vis.length} / ${g.items.length}</span></div>${chunks.join('')}${rem > 0 ? `<div class="view-more-wrap"><button type="button" class="btn-view-more" onclick="window.__more('${id}')">View More (${rem} remaining)</button></div>` : ''}</section>`;
+      return `<section class="cat-section"><div class="cat-header"><h3 class="cat-title">${g.meta.icon || ''} ${esc(currentLang === 'bn' ? g.meta.bn : g.meta.en)}</h3><span class="cat-count">${vis.length} / ${g.items.length}</span></div>${chunks.join('')}${rem > 0 ? `<div class="view-more-wrap"><button type="button" class="btn-view-more" onclick="window.__more('${id}')">View More (${rem} remaining)</button></div>` : ''}</section>`;
     }).join('');
     container.querySelectorAll('[data-ask-rate]').forEach(btn => {
       btn.addEventListener('click', () => window.__openChat(btn.getAttribute('data-ask-rate')));
     });
+    container.querySelectorAll('[data-open-prod]').forEach(el => {
+      el.addEventListener('click', () => window.__openProdPopup(el.getAttribute('data-open-prod')));
+    });
   }
+  if ($('sortSelect')) $('sortSelect').addEventListener('change', () => { categoryRowsVisible = {}; renderProducts(); });
   window.__more = id => { categoryRowsVisible[id] = (categoryRowsVisible[id] || 2) + 2; renderProducts(); };
   window.__slide = (id, dir) => {
     const img = $('pimg_' + id);
@@ -1402,10 +1657,39 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     const idx = (parseInt(img.getAttribute('data-idx') || '0', 10) + dir + imgs.length) % imgs.length;
     img.setAttribute('data-idx', idx);
     img.src = imgs[idx];
+    const badge = $('pidx_' + id);
+    if (badge) badge.textContent = (idx + 1) + '/' + imgs.length;
   };
   window.__zoomCard = id => { const img = $('pimg_' + id); if (img && img.src) window.__zoom(img.src); };
 
+  function renderFeaturedCarousel() {
+    const sec = $('featuredCarouselSec');
+    const track = $('featuredCarouselTrack');
+    if (!sec || !track) return;
+    const withImgs = allProducts.filter(p => Array.isArray(p.images) && p.images.some(safeImgSrc));
+    if (!withImgs.length) { sec.classList.add('hidden'); return; }
+    const featured = withImgs.slice(0, 16);
+    track.innerHTML = featured.map(p => {
+      const title = (currentLang === 'bn' && p.nameBn) ? p.nameBn : p.name;
+      const img = p.images.map(safeImgSrc).filter(Boolean)[0];
+      return `<div class="carousel-card" role="listitem" data-open-prod="${esc(p.name)}">
+        <div class="carousel-img-box"><img src="${esc(img)}" referrerpolicy="no-referrer" loading="lazy" alt="${esc(title)}" draggable="false"></div>
+        <div class="carousel-body">
+          ${p.brand ? `<span class="carousel-brand">${esc(p.brand)}</span>` : ''}
+          <div class="carousel-name">${esc(title)}</div>
+        </div>
+      </div>`;
+    }).join('');
+    track.querySelectorAll('[data-open-prod]').forEach(el => {
+      el.addEventListener('click', () => window.__openProdPopup(el.getAttribute('data-open-prod')));
+    });
+    sec.classList.remove('hidden');
+  }
+  if ($('carouselPrevBtn')) $('carouselPrevBtn').addEventListener('click', () => { $('featuredCarouselTrack').scrollBy({ left: -380, behavior: 'smooth' }); });
+  if ($('carouselNextBtn')) $('carouselNextBtn').addEventListener('click', () => { $('featuredCarouselTrack').scrollBy({ left: 380, behavior: 'smooth' }); });
+
   async function loadPublicData() {
+    $('catalogContainer').innerHTML = '<div class="skel-grid">' + Array.from({ length: 8 }).map(() => '<div class="skel-card"><div class="skel-box skel-img"></div><div class="skel-box skel-line short"></div><div class="skel-box skel-line med"></div><div class="skel-box skel-line"></div></div>').join('') + '</div>';
     try {
       const [prodRes, postRes, revRes] = await Promise.all([
         fetch(WEB_APP_URL + '?action=getPublicItems&t=' + Date.now()),
@@ -1414,6 +1698,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       ]);
       allProducts = await prodRes.json();
       if (!Array.isArray(allProducts)) allProducts = [];
+      renderFeaturedCarousel();
       renderFilterRibbon();
       renderProducts();
 

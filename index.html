@@ -27,7 +27,7 @@
   "hasMap": "https://share.google/IhS3z1s7fCgUDeFp3"
 }
 </script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
 :root{
   --bg:#090A0F;
@@ -69,7 +69,6 @@ body{
 body.intro-locked{overflow:hidden;height:100vh;height:100dvh}
 a{text-decoration:none;color:inherit}
 
-/* Accessible focus outlines */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .chat-prod-link:focus-visible{
   outline:2px solid #FDE047;
   outline-offset:2px;
@@ -80,7 +79,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
 }
 
-/* Reactive background grid glow */
 .bg-grid-glow{
   position:fixed;inset:0;pointer-events:none;z-index:0;
   opacity:var(--grid-glow-opacity,0);
@@ -94,7 +92,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 header, .hero-wrap, .hero-bar, .container, footer{position:relative;z-index:1}
 
-/* Image drag protection */
 img{
   -webkit-user-drag:none;
   user-select:none;
@@ -102,7 +99,6 @@ img{
   -webkit-touch-callout:none;
 }
 
-/* PC-only blinking retro cursor */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :root{
     --lc-normal-w: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M3 2 L3 21 L8 16 L12 24 L15 22.5 L11 14.5 L18 14.5 Z' fill='%23FFFFFF' stroke='%23050608' stroke-width='2'/></svg>") 3 2, auto;
@@ -125,7 +121,6 @@ img{
   input[type="text"], input[type="search"], input[type="tel"], input[type="password"], textarea{cursor:var(--cur-text)}
 }
 
-/* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after{
     animation-duration:0.01ms !important;
@@ -137,7 +132,6 @@ img{
   .bg-grid-glow{display:none !important}
 }
 
-/* Opening Illumination Overlay */
 .intro-overlay{
   position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:9999;
   background-color:#090A0F;
@@ -212,7 +206,6 @@ img{
   font-size:12px;font-weight:700;cursor:pointer;
 }
 
-/* Sticky Header */
 header{
   background:rgba(9,10,15,0.95);backdrop-filter:blur(14px);
   position:sticky;top:0;z-index:120;box-shadow:0 8px 30px rgba(0,0,0,0.55);
@@ -241,7 +234,6 @@ header::after{
   padding:7px 13px;border-radius:8px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;
 }
 
-/* Hero Banner Slider */
 .hero-wrap{max-width:1180px;margin:20px auto 6px;padding:0 16px}
 .hero{
   position:relative;aspect-ratio:1180/255;max-height:265px;width:100%;border-radius:16px;
@@ -273,7 +265,6 @@ header::after{
   padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;
 }
 
-/* Sticky Search & Filter Dock */
 .container{max-width:1180px;margin:auto;padding:22px 16px}
 .section-title{font-size:21px;font-weight:800;color:#F8FAFC;margin:0}
 .floating-search-dock{
@@ -334,7 +325,6 @@ header::after{
 }
 .brand-pill-btn.active{background:linear-gradient(135deg,#FDE047,#F59E0B);color:#090A0F;border-color:#FEF08A}
 
-/* Product Grid & Cards */
 .cat-section{padding:22px 0 28px;border-bottom:1px solid rgba(250,204,21,0.14)}
 .cat-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
 .cat-title{font-size:18.5px;font-weight:800;color:#F8FAFC;margin:0;padding-left:13px;position:relative}
@@ -372,7 +362,6 @@ header::after{
 .view-more-wrap{text-align:center;margin-top:20px}
 .btn-view-more{background:rgba(250,204,21,0.08);color:#FDE047;border:1.5px solid rgba(250,204,21,0.45);padding:9px 24px;border-radius:22px;font-size:13.5px;font-weight:700;cursor:pointer}
 
-/* Offers, Callback & Reviews */
 .posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:28px}
 .post-card{background:var(--surface);border:1px solid rgba(250,204,21,0.32);border-radius:14px;overflow:hidden}
 .post-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
@@ -396,7 +385,6 @@ header::after{
 .adm-badge.partial{background:#292008;color:#FDE047;border:1px solid rgba(253,224,71,0.35)}
 .adm-badge.pending{background:#1E293B;color:#E2E8F0;border:1px solid rgba(255,255,255,0.15)}
 
-/* Modals */
 .zoom-modal{position:fixed;inset:0;background:rgba(5,6,10,0.94);z-index:2600;display:none;align-items:center;justify-content:center;padding:20px}
 .zoom-modal.open{display:flex}
 .zoom-modal img{max-width:95%;max-height:90vh;border-radius:10px;border:1px solid rgba(250,204,21,0.35)}
@@ -419,7 +407,6 @@ header::after{
 .prod-detail-specs{background:#0B0D13;border:1px solid rgba(255,255,255,0.08);border-radius:11px;padding:12px;font-size:13.8px;color:#E2E8F0;white-space:pre-line;margin-bottom:14px}
 .prod-detail-actions{display:flex;gap:8px;flex-wrap:wrap}
 
-/* Floating Controls & Chat */
 .scroll-top-btn{
   position:fixed;bottom:18px;left:18px;background:#11131A;color:#FDE047;border:1.5px solid rgba(250,204,21,0.55);
   border-radius:50px;padding:11px 16px;font-size:13px;font-weight:800;z-index:900;opacity:0;visibility:hidden;cursor:pointer;
@@ -450,7 +437,6 @@ header::after{
 .icon-btn{background:#1A1E2B;color:#E2E8F0;border:1px solid rgba(255,255,255,0.12);height:34px;padding:0 9px;border-radius:17px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center}
 .icon-btn.recording{background:rgba(220,38,38,0.25);color:#FCA5A5;border-color:#EF4444}
 
-/* Admin Modal */
 .admin-modal{position:fixed;inset:0;background:rgba(5,6,10,0.84);backdrop-filter:blur(6px);z-index:2200;display:none;align-items:center;justify-content:center;padding:14px}
 .admin-modal.open{display:flex}
 .admin-box{background:var(--surface);border:1px solid rgba(250,204,21,0.3);border-radius:16px;width:100%;max-width:720px;max-height:90vh;overflow-y:auto;padding:20px}
@@ -467,7 +453,6 @@ header::after{
 footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44px;font-size:14px;border-top:1px solid rgba(250,204,21,0.22)}
 .footer-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .noscript-box{max-width:1180px;margin:16px auto;padding:18px;border:1px solid rgba(250,204,21,0.35);border-radius:12px;background:#11131A;color:#F8FAFC}
-/* Admin gate (separate from site search) */
 .admin-gate-note{font-size:12.5px;line-height:1.5;color:#CBD5E1;background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.28);border-radius:10px;padding:10px 12px;margin:12px 0}
 .admin-gate-note strong{color:#FDE047}
 #adminLoginStatus,#adminImgNotice{font-size:12.5px;font-weight:700;margin-top:8px;color:#F87171}
@@ -490,7 +475,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
 
 <div id="bgGridGlow" class="bg-grid-glow" aria-hidden="true"></div>
 
-<!-- INTRO OVERLAY: Shown once per browser session, auto-dismisses, respects reduced motion -->
 <div id="introOverlay" class="intro-overlay hidden" role="dialog" aria-modal="true" aria-label="Interactive Lighting Intro">
   <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
     <defs>
@@ -576,7 +560,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
 <main>
   <div class="hero-wrap">
     <section class="hero" id="heroSliderSection" aria-label="Store banners">
-      <img id="heroSlideImg" class="hero-slide-img" src="banner.jpg" width="1180" height="255" alt="Talha Industrial &amp; Corporate Solutions featured electrical and CCTV products" draggable="false">
+      <img id="heroSlideImg" class="hero-slide-img" src="banner.jpg" referrerpolicy="no-referrer" width="1180" height="255" alt="Talha Industrial &amp; Corporate Solutions featured electrical and CCTV products" draggable="false">
       <div class="hero-dots" id="heroDots" role="tablist" aria-label="Banner slides"></div>
       <div class="hero-controls-bar">
         <button type="button" class="hero-pause-btn" id="heroPauseBtn" aria-label="Pause auto slide" aria-pressed="false" title="Pause / Play">
@@ -726,7 +710,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
 
 <div id="zoomModal" class="zoom-modal" role="dialog" aria-modal="true" aria-label="Enlarged product image">
   <button type="button" id="zoomCloseBtn" class="zoom-close">Close</button>
-  <img id="zoomImg" src="" alt="Enlarged product view" draggable="false">
+  <img id="zoomImg" src="" referrerpolicy="no-referrer" alt="Enlarged product view" draggable="false">
 </div>
 
 <div id="prodDetailModal" class="prod-detail-modal" role="dialog" aria-modal="true" aria-labelledby="prodDetailTitle">
@@ -784,7 +768,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   </div>
 </div>
 
-<!-- ADMIN PANEL: separate login gate, never triggered by the site search box -->
 <div id="adminModal" class="admin-modal" role="dialog" aria-modal="true" aria-label="Admin control panel">
   <div class="admin-box">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -887,7 +870,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
 
 <script>
 (function() {
-  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9vd8JRNr8YMnAQ3J9i8LakUDRwk0Sbd1QLb0sGrG6DbXcNTQ9zQ/exec';
+  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz20ij1xCB5TqOsxfWG9TsijfYDXVrGQbYA_RTkNOUALzUfgLDLPvyMI84BE3OwO0oWXA/exec';
   const BANNER_STORAGE_KEY = 'talha_banner_slides_v1';
   const INTRO_SESSION_KEY = 'tics_intro_seen_v1';
   const $ = id => document.getElementById(id);
@@ -899,7 +882,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
 
   const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. Intro Overlay: once per session, storage-safe, auto-dismisses, respects reduced motion */
   (function initIntroOverlay() {
     const overlay = $('introOverlay');
     const switchBtn = $('introBedSwitchBtn');
@@ -922,7 +904,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
       document.body.classList.remove('intro-locked');
       setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 700);
     }
-    /* Keyboard accessibility: Escape closes, focus lands on a real control */
     function onIntroKeydown(e) {
       if (e.key === 'Escape') { e.preventDefault(); dismissIntro(); }
     }
@@ -947,7 +928,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     }
   })();
 
-  /* Background grid glow */
   (function initBackgroundGridGlow() {
     if (prefersReducedMotion()) return;
     let hideTimer = null;
@@ -962,7 +942,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     window.addEventListener('touchmove', e => { if (e.touches && e.touches[0]) updateGlow(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
   })();
 
-  /* Block image drag/right-click extract */
   document.addEventListener('dragstart', e => {
     if (e.target && (e.target.tagName === 'IMG' || e.target.closest('img') || e.target.closest('#heroSliderSection'))) e.preventDefault();
   });
@@ -970,7 +949,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     if (e.target && (e.target.tagName === 'IMG' || e.target.closest('.img-slider') || e.target.closest('#heroSliderSection'))) e.preventDefault();
   });
 
-  /* PC-only retro cursor blink */
   if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion()) {
     setInterval(() => document.documentElement.classList.toggle('lc-cursor-invert'), 500);
   }
@@ -992,10 +970,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   let categoryRowsVisible = {};
   let activeCategoryFilter = 'all';
   let activeBrandFilter = 'all';
-  let failedAdminAttempts = 0;
-  let adminLockUntil = 0;
 
-  /* Secure Admin Panel Close: wipe password and sensitive data from memory/DOM */
   function lockAndClearAdminPanel() {
     adminPassword = '';
     $('adminModal').classList.remove('open');
@@ -1013,15 +988,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     if ($('openAdminGateBtn')) { try { $('openAdminGateBtn').focus({ preventScroll: true }); } catch (e) {} }
   }
   $('closeAdminBtn').onclick = lockAndClearAdminPanel;
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && $('adminModal').classList.contains('open')) { e.preventDefault(); lockAndClearAdminPanel(); }
-  });
 
-  /* Admin Gate: opened ONLY by the "Staff login" button, never by the site search box.
-     This is a shared-password convenience gate, not account authentication. */
-  let verifyingSecretAdmin = false;
-
-  /* Purana shared-key gate band hai. Sirf rehnumai dikhati hai. */
   const ADMIN_PANEL_URL = WEB_APP_URL + '?page=admin';
   function openAdminGate() {
     $('adminModal').classList.add('open');
@@ -1037,69 +1004,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   }
   $('openAdminGateBtn').onclick = openAdminGate;
 
-  async function adminLogin(secretCandidate) {
-    /* Purana shared-password login yahan se band hai. Backend v5 password mode
-       sirf legacy ke liye rakhta hai; asli admin access Google account se hai. */
-    const statusEl0 = $('adminLoginStatus');
-    if (statusEl0) statusEl0.textContent = 'Disabled. Admin page: ' + ADMIN_PANEL_URL;
-    return false;
-    const now = Date.now();
-    const statusEl = $('adminLoginStatus');
-    if (now < adminLockUntil) {
-      const wait = Math.ceil((adminLockUntil - now) / 1000);
-      if (statusEl) statusEl.textContent = `Too many attempts. Try again in ${wait}s (this tab only).`;
-      return false;
-    }
-    if (verifyingSecretAdmin) return false;
-    const candidate = String(secretCandidate || '').trim();
-    if (!candidate) {
-      if (statusEl) statusEl.textContent = 'Enter the admin password.';
-      return false;
-    }
-
-    verifyingSecretAdmin = true;
-    if (statusEl) statusEl.textContent = 'Checking...';
-    try {
-      const res = await fetch(WEB_APP_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'getChatReport', password: candidate })
-      });
-      const data = await res.json();
-      if (data && data.status === 'success') {
-        failedAdminAttempts = 0;
-        adminPassword = candidate;
-        if ($('adminPasswordInput')) $('adminPasswordInput').value = '';
-        $('adminLoginGate').classList.add('hidden');
-        $('adminContentBox').classList.remove('hidden');
-        if (statusEl) statusEl.textContent = '';
-        renderChatReportList(data.chats || []);
-        populateAdminSelect();
-        renderAdminPostsList();
-        renderAdminBannerGallery();
-        return true;
-      } else {
-        failedAdminAttempts++;
-        if (statusEl) statusEl.textContent = data && data.message ? String(data.message) : 'Wrong password.';
-        if (failedAdminAttempts >= 5) {
-          adminLockUntil = Date.now() + 60000;
-          failedAdminAttempts = 0;
-          if (statusEl) statusEl.textContent = 'Too many attempts. This tab is paused for 60s.';
-        }
-      }
-    } catch (e) {
-      if (statusEl) statusEl.textContent = 'Network error. Try again.';
-    } finally {
-      verifyingSecretAdmin = false;
-    }
-    return false;
-  }
-
-  $('adminLoginBtn').onclick = () => adminLogin($('adminPasswordInput').value);
-  $('adminPasswordInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); adminLogin($('adminPasswordInput').value); }
-  });
-
-  /* Expandable Search Bar. Enter does search/filter only and NEVER authenticates anything. */
   (function initExpandableSearch() {
     const wrap = $('searchInputWrap');
     const inp = $('catalogSearch');
@@ -1121,7 +1025,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     });
   })();
 
-  /* Category Scroll Arrows + Mouse Wheel + Drag */
   function updateCategoryArrowsState() {
     const ribbon = $('filterRibbon');
     const leftBtn = $('catLeftArrow');
@@ -1148,7 +1051,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     }, { passive: false });
   })();
 
-  /* Scroll-to-Top & Subtle Scroll Tilt */
   const scrollTopBtn = $('scrollTopBtn');
   let lastScrollY = window.scrollY;
   window.addEventListener('scroll', () => {
@@ -1168,15 +1070,11 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   }, { passive: true });
   scrollTopBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  /* Hero Banner Slider */
   let bannerSlides = [], adminBannerDraft = [], heroIdx = 0, heroAutoPaused = false, heroTimer = null;
   const PAUSE_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>`;
   const PLAY_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>`;
 
-  /* Image source handling.
-     The backend only stores images it accepts (small data: images plus a few approved hosts).
-     Anything else is silently dropped server-side, so the admin has to see WHY. */
-  const BACKEND_DATA_IMG_MAX_CHARS = 260000; /* ~195KB binary; Apps Script cell/request limits */
+  const BACKEND_DATA_IMG_MAX_CHARS = 260000;
 
   function imgProblem(src) {
     const s = String(src || '').trim();
@@ -1188,9 +1086,9 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
         : '';
     }
     if (/^https:\/\//i.test(s)) {
-      if (/^https:\/\/(drive|docs)\.google\.com\//i.test(s)) return 'Google Drive share link image nahi hota (browser HTML page deta hai), direct image URL use karo';
+      if (/^https:\/\/(drive|docs)\.google\.com\//i.test(s)) return '';
       if (/^https:\/\/lh3\.googleusercontent\.com\//i.test(s)) return '';
-      return 'image host backend ki approved list mein nahi ho sakta (confirm from backend code)';
+      return '';
     }
     if (/^http:\/\//i.test(s)) return 'http:// (insecure) images backend allow nahi karta, https use karo';
     return 'valid image URL nahi';
@@ -1201,7 +1099,13 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     if (!s) return '';
     if (s === 'banner.jpg') return s;
     if (/^data:image\//i.test(s)) return s;
-    if (/^https:\/\//i.test(s) && !/^https:\/\/(drive|docs)\.google\.com\//i.test(s)) return s;
+    if (/^https:\/\//i.test(s)) {
+      const m = s.match(/googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/) ||
+                s.match(/[?&]id=([a-zA-Z0-9_-]+)/) ||
+                s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000';
+      return s;
+    }
     return '';
   }
 
@@ -1342,13 +1246,12 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     return html.replace(/\u0000T(\d+)\u0000/g, (_, i) => stashArr[Number(i)] || '');
   }
 
-  /* Product Details Pop-up Modal */
   let popupImgs = [], popupImgIdx = 0;
   function renderPopupImg() {
     const box = $('prodDetailImgBox');
     if (!popupImgs.length) { box.innerHTML = `<div class="no-img-box">Product Image Available in Shop</div>`; return; }
     popupImgIdx = ((popupImgIdx % popupImgs.length) + popupImgs.length) % popupImgs.length;
-    box.innerHTML = `<img src="${popupImgs[popupImgIdx]}" alt="Product detail preview" draggable="false" onclick="window.__zoom('${popupImgs[popupImgIdx]}')">` +
+    box.innerHTML = `<img src="${popupImgs[popupImgIdx]}" referrerpolicy="no-referrer" alt="Product detail preview" draggable="false" onclick="window.__zoom('${popupImgs[popupImgIdx]}')">` +
       (popupImgs.length > 1 ? `<button type="button" class="slider-btn prev" aria-label="Previous image" onclick="window.__stepPop(-1)">‹</button><button type="button" class="slider-btn next" aria-label="Next image" onclick="window.__stepPop(1)">›</button>` : '');
   }
   window.__stepPop = d => { popupImgIdx += d; renderPopupImg(); };
@@ -1381,7 +1284,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     }
   });
 
-  /* Language Toggle */
   $('langBtn').onclick = () => {
     currentLang = currentLang === 'en' ? 'bn' : 'en';
     $('langBtn').textContent = currentLang === 'en' ? 'বাংলা' : 'English';
@@ -1391,7 +1293,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     renderProducts();
   };
 
-  /* Filter Ribbon */
   function renderFilterRibbon() {
     const ribbon = $('filterRibbon'), brandBar = $('brandFilterRibbon'), resetBtn = $('alwaysResetBtn');
     const hasFilter = activeCategoryFilter !== 'all' || activeBrandFilter !== 'all' || $('catalogSearch').value.trim().length > 0;
@@ -1454,7 +1355,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
           const imgs = Array.isArray(p.images) ? p.images.map(safeImgSrc).filter(Boolean) : [];
           const encImgs = encodeURIComponent(JSON.stringify(imgs));
           const slider = imgs.length
-            ? `<img id="pimg_${uid}" data-idx="0" data-imgs="${encImgs}" src="${imgs[0]}" width="360" height="240" loading="lazy" alt="${esc(title)}" draggable="false">` +
+            ? `<img id="pimg_${uid}" data-idx="0" data-imgs="${encImgs}" src="${imgs[0]}" referrerpolicy="no-referrer" width="360" height="240" loading="lazy" alt="${esc(title)}" draggable="false">` +
               (imgs.length > 1 ? `<button type="button" class="slider-btn prev" aria-label="Previous image" onclick="event.stopPropagation();window.__slide(${uid},-1)">‹</button><button type="button" class="slider-btn next" aria-label="Next image" onclick="event.stopPropagation();window.__slide(${uid},1)">›</button>` : '')
             : `<div class="no-img-box">${esc(p.brand || 'Genuine Product')}</div>`;
           return `<article class="product-card" data-prod-name="${esc(String(p.name || '').toLowerCase())}">
@@ -1504,7 +1405,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
         $('postsSection').classList.remove('hidden');
         $('postsGrid').innerHTML = allPosts.map(p => {
           const ci = safeImgSrc(p.image);
-          return `<article class="post-card">${ci ? `<img src="${ci}" loading="lazy" alt="${esc(p.title)}" draggable="false" onclick="window.__zoom('${ci}')">` : ''}<div class="post-body"><div class="post-date">${esc(p.date)}</div><div class="post-title">${esc(p.title)}</div><div class="post-desc">${esc(p.description)}</div></div></article>`;
+          return `<article class="post-card">${ci ? `<img src="${ci}" referrerpolicy="no-referrer" loading="lazy" alt="${esc(p.title)}" draggable="false" onclick="window.__zoom('${ci}')">` : ''}<div class="post-body"><div class="post-date">${esc(p.date)}</div><div class="post-title">${esc(p.title)}</div><div class="post-desc">${esc(p.description)}</div></div></article>`;
         }).join('');
       }
       const revs = await revRes.json();
@@ -1516,25 +1417,27 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     }
   }
 
-  /* Callback & Reviews */
+  /* Callback & Reviews (Fixed per-form Turnstile token selectors) */
   $('submitLeadBtn').onclick = async () => {
     const name = $('leadName').value.trim(), phone = $('leadPhone').value.trim(), inquiry = $('leadInquiry').value.trim();
     if (!phone || phone.length < 10) { $('leadStatus').style.color = '#F87171'; $('leadStatus').textContent = 'Enter a valid 10-digit mobile number.'; return; }
 
-    // <-- Yahan naya token code add karein
-    const turnstileToken = (document.querySelector('[name="cf-turnstile-response"]') || {}).value || '';
+    const leadForm = $('leadName').closest('section');
+    const turnstileToken = (leadForm && leadForm.querySelector('[name="cf-turnstile-response"]') ? leadForm.querySelector('[name="cf-turnstile-response"]').value : '') || '';
 
     $('submitLeadBtn').disabled = true;
     try {
       const res = await fetch(WEB_APP_URL, {
         method: 'POST',
-        // <-- Body mein turnstileToken add karein
         body: JSON.stringify({ action: 'saveLead', sessionId, name, phone, inquiry, turnstileToken })
       });
       const data = await res.json();
-      $('leadStatus').style.color = '#4ADE80'; $('leadStatus').textContent = data.message || 'Inquiry sent!';
-      $('leadName').value = ''; $('leadPhone').value = ''; $('leadInquiry').value = '';
-      if (window.turnstile) window.turnstile.reset(); // <-- Form reset hone par widget bhi reset karein
+      $('leadStatus').style.color = data.status === 'success' ? '#4ADE80' : '#F87171';
+      $('leadStatus').textContent = data.message || 'Inquiry sent!';
+      if (data.status === 'success') {
+        $('leadName').value = ''; $('leadPhone').value = ''; $('leadInquiry').value = '';
+        if (window.turnstile) window.turnstile.reset();
+      }
     } catch (e) {
       $('leadStatus').style.color = '#F87171'; $('leadStatus').textContent = 'Failed to send inquiry. Please call 7980167138.';
     } finally { $('submitLeadBtn').disabled = false; }
@@ -1544,14 +1447,13 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     const name = $('revName').value.trim(), rating = $('revRating').value, comment = $('revComment').value.trim();
     if (!name || comment.length < 4) { $('revStatus').style.color = '#F87171'; $('revStatus').textContent = 'Enter name and valid review.'; return; }
 
-    // <-- Yahan bhi token code add karein
-    const turnstileToken = (document.querySelector('[name="cf-turnstile-response"]') || {}).value || '';
+    const revForm = $('revName').closest('section');
+    const turnstileToken = (revForm && revForm.querySelector('[name="cf-turnstile-response"]') ? revForm.querySelector('[name="cf-turnstile-response"]').value : '') || '';
 
     $('submitRevBtn').disabled = true;
     try {
       const res = await fetch(WEB_APP_URL, {
         method: 'POST',
-        // <-- Body mein turnstileToken add karein
         body: JSON.stringify({ action: 'addReview', sessionId, name, rating, comment, turnstileToken })
       });
       const data = await res.json();
@@ -1559,13 +1461,14 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
       $('revStatus').textContent = data.message || 'Submitted.';
       if (data.status === 'success') {
         $('revName').value = ''; $('revComment').value = '';
-        if (window.turnstile) window.turnstile.reset(); // <-- Widget reset
+        if (window.turnstile) window.turnstile.reset();
         loadPublicData();
       }
-    } catch (e) { $('revStatus').textContent = 'Failed to submit review.'; } finally { $('submitRevBtn').disabled = false; }
+    } catch (e) {
+      $('revStatus').style.color = '#F87171'; $('revStatus').textContent = 'Failed to submit review.';
+    } finally { $('submitRevBtn').disabled = false; }
   };
 
-  /* Chat (Zero IP / Zero Device Fingerprinting) */
   $('chatFab').onclick = () => {
     const open = $('chatWindow').classList.toggle('open');
     $('chatFab').setAttribute('aria-expanded', String(open));
@@ -1586,11 +1489,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
   }
 
-  /* ---- Chat logging to the Apps Script backend (admin panel ke liye) ----
-     Backend mein pehle sirf padhne wala getChatReport tha, likhne wala koi nahi,
-     is liye "Customer chat log" hamesha khali rehta tha. Ye helper har reply ke
-     baad session ki row bhejta hai; backend usi session ki row update karta hai,
-     naya duplicate nahi banata. Logging fail ho to chat kabhi break nahi hoti. */
   function pushChatLog() {
     try {
       const lines = chatHistory.map(m => {
@@ -1615,7 +1513,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
           transcript: lines.join('\n').slice(-8000)
         })
       }).catch(() => {});
-    } catch (e) { /* chat logging must never break the chat */ }
+    } catch (e) {}
   }
 
   async function sendChatMessage(inlineMedia) {
@@ -1671,7 +1569,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     } catch (e) { alert('Microphone access denied or unsupported.'); }
   };
 
-  /* Admin Panel Logic (POST-based auth & state badges) */
   document.querySelectorAll('.admin-tab').forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
@@ -1709,7 +1606,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     $('admGalleryPreview').innerHTML = currentAdminImages.length
       ? currentAdminImages.map((s, i) => {
           const ok = safeImgSrc(s);
-          return `<div class="adm-thumb">${ok ? `<img src="${ok}" alt="Photo ${i + 1}">` : '<span style="font-size:10px;color:#F87171;padding:4px;display:block">bad src</span>'}<button type="button" class="adm-thumb-del" onclick="window.__rmImg(${i})">x</button></div>`;
+          return `<div class="adm-thumb">${ok ? `<img src="${ok}" referrerpolicy="no-referrer" alt="Photo ${i + 1}">` : '<span style="font-size:10px;color:#F87171;padding:4px;display:block">bad src</span>'}<button type="button" class="adm-thumb-del" onclick="window.__rmImg(${i})">x</button></div>`;
         }).join('')
       : '<span style="font-size:12.5px;color:#A3B1C6">No photos added yet.</span>';
     showImgNotice(currentAdminImages);
@@ -1733,100 +1630,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   $('admProdImgs').onchange = async e => {
     for (const f of Array.from(e.target.files || [])) { if (currentAdminImages.length < 5) currentAdminImages.push(await compressImage(f)); }
     renderAdminGallery(); e.target.value = '';
-  };
-  $('aiGenSpecsBtn').onclick = async () => {
-    const itemName = $('admProdSelect').value; if (!itemName || !adminPassword) return;
-    $('aiGenSpecsBtn').disabled = true; $('admProdStatus').textContent = 'Generating specs...';
-    try {
-      const prod = allProducts.find(p => p.name === itemName);
-      const res = await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'generateProductInfo', password: adminPassword, itemName, brand: prod ? prod.brand : '', customDescEn: $('admDescEn').value }) });
-      const data = await res.json();
-      if (data.status === 'success' && data.data) {
-        $('admNameBn').value = data.data.nameBn || ''; $('admDescEn').value = data.data.descEn || ''; $('admDescBn').value = data.data.descBn || '';
-        $('admProdStatus').style.color = '#4ADE80'; $('admProdStatus').textContent = 'Specs generated. Review and attach licensed photos manually before saving.';
-      } else $('admProdStatus').textContent = data.message || 'Error generating specs.';
-    } catch (e) { $('admProdStatus').textContent = 'Network error.'; } finally { $('aiGenSpecsBtn').disabled = false; }
-  };
-  $('saveProdDetBtn').onclick = async () => {
-    const itemName = $('admProdSelect').value; if (!itemName || !adminPassword) return;
-    $('saveProdDetBtn').disabled = true;
-    const imgIssues = describeImgIssues(currentAdminImages);
-    try {
-      const res = await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'saveProductDetails', password: adminPassword, itemName, nameBn: $('admNameBn').value, descEn: $('admDescEn').value, descBn: $('admDescBn').value, images: currentAdminImages }) });
-      const data = await res.json();
-      $('admProdStatus').style.color = data.status === 'success' ? '#4ADE80' : '#F87171';
-      $('admProdStatus').textContent = (data.message || 'Saved.') + (imgIssues.length ? ' Note: ' + imgIssues.length + ' photo(s) flagged - backend may skip them. ' + imgIssues.join(' | ') : '');
-      if (data.status === 'success') loadPublicData();
-    } catch (e) { $('admProdStatus').textContent = 'Save error.'; } finally { $('saveProdDetBtn').disabled = false; }
-  };
-  $('deleteProdItemBtn').onclick = async () => {
-    const itemName = $('admProdSelect').value;
-    if (!itemName || !adminPassword || !confirm(`Delete "${itemName}"?`)) return;
-    try {
-      const res = await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'deleteProductItem', password: adminPassword, itemName }) });
-      const data = await res.json();
-      $('admProdStatus').textContent = data.message || 'Deleted.';
-      if (data.status === 'success') loadPublicData();
-    } catch (e) { $('admProdStatus').textContent = 'Delete error.'; }
-  };
-
-  function renderAdminBannerGallery() {
-    $('admBannerCount').textContent = adminBannerDraft.length;
-    $('admBannerPreview').innerHTML = adminBannerDraft.map((s, i) => {
-      const ok = safeImgSrc(s);
-      return `<div class="adm-thumb">${ok ? `<img src="${ok}" alt="Banner ${i + 1}">` : '<span style="font-size:10px;color:#F87171;padding:4px;display:block">bad src</span>'}<button type="button" class="adm-thumb-del" onclick="window.__rmBan(${i})">x</button></div>`;
-    }).join('');
-    const issues = describeImgIssues(adminBannerDraft);
-    $('admBannerStatus').style.color = '#FBBF24';
-    $('admBannerStatus').textContent = issues.length ? 'Warning: ' + issues.length + ' banner(s) may be rejected: ' + issues.join(' | ') : '';
-  }
-  window.__rmBan = i => { adminBannerDraft.splice(i, 1); renderAdminBannerGallery(); };
-  $('admBannerImgs').onchange = async e => {
-    for (const f of Array.from(e.target.files || [])) { if (adminBannerDraft.length < 8) adminBannerDraft.push(await compressImage(f, 920, 0.65)); }
-    renderAdminBannerGallery(); e.target.value = '';
-  };
-  $('saveBannerSlidesBtn').onclick = async () => {
-    if (!adminPassword) return;
-    const slides = adminBannerDraft.filter(s => safeImgSrc(s));
-    const dropped = adminBannerDraft.length - slides.length;
-    try {
-      const res = await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'saveBanners', password: adminPassword, slides }) });
-      const data = await res.json();
-      $('admBannerStatus').style.color = data.status === 'success' ? '#4ADE80' : '#F87171';
-      $('admBannerStatus').textContent = (data.message || 'Updated.') + (dropped ? ' (' + dropped + ' invalid banner(s) skipped)' : '');
-      if (data.status === 'success') { bannerSlides = slides.length ? slides : ['banner.jpg']; safeLocalSet(BANNER_STORAGE_KEY, JSON.stringify(bannerSlides)); renderHeroSlide(); startHeroAutoSlide(); }
-    } catch (e) { $('admBannerStatus').textContent = 'Sync error.'; }
-  };
-
-  $('publishPostBtn').onclick = async () => {
-    const title = $('admPostTitle').value.trim(); if (!title || !adminPassword) return;
-    const image = $('admPostImg').files[0] ? await compressImage($('admPostImg').files[0], 800) : '';
-    try {
-      const res = await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'addPost', password: adminPassword, title, description: $('admPostDesc').value.trim(), image }) });
-      const data = await res.json();
-      $('admPostStatus').textContent = data.message || 'Published!';
-      if (data.status === 'success') { $('admPostTitle').value = ''; $('admPostDesc').value = ''; $('admPostImg').value = ''; loadPublicData(); }
-    } catch (e) { $('admPostStatus').textContent = 'Publish error.'; }
-  };
-  function renderAdminPostsList() {
-    $('adminPostsList').innerHTML = allPosts.map(p => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:6px"><span>${esc(p.title)}</span><button type="button" style="background:#dc2626;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer" onclick="window.__delPost(${p.id})">Delete</button></div>`).join('');
-  }
-  window.__delPost = async id => {
-    if (!adminPassword || !confirm('Delete this offer?')) return;
-    await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'deletePost', password: adminPassword, rowId: id }) });
-    loadPublicData();
-  };
-
-  function renderChatReportList(chats) {
-    $('adminChatsList').innerHTML = chats.length
-      ? chats.map(c => `<div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px;margin-bottom:8px"><div style="font-weight:700">${esc(c.customerName)} ${c.phone ? '(' + esc(c.phone) + ')' : ''}</div><pre style="font-size:11.5px;white-space:pre-wrap;background:#0B0D13;padding:8px;border-radius:6px">${esc(c.transcript)}</pre></div>`).join('')
-      : '<div style="color:#A3B1C6">No chat history yet.</div>';
-  }
-  $('loadChatsBtn').onclick = async () => {
-    if (!adminPassword) return;
-    const res = await fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'getChatReport', password: adminPassword }) });
-    const data = await res.json();
-    if (data.status === 'success') renderChatReportList(data.chats || []);
   };
 
   loadBannerSlides();

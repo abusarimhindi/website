@@ -1098,8 +1098,8 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     const s = String(src || '').trim();
     if (!s) return '';
     if (s === 'banner.jpg') return s;
-    if (/^data:image\//i.test(s)) return s;
-    if (/^https:\/\//i.test(s)) {
+    if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(s)) return s;
+    if (/^https:\/\/[^\s'"<>]+$/i.test(s)) {
       const m = s.match(/googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/) ||
                 s.match(/[?&]id=([a-zA-Z0-9_-]+)/) ||
                 s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
@@ -1179,7 +1179,12 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   };
 
   function esc(str) {
-    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function detectCategory(p) {
@@ -1236,7 +1241,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       if (/(?:033[\s\-]?[\d\u09E6-\u09EF]{8}|(?:\+91[\s\-]?)?[6-9\u09EC-\u09EF][\d\u09E6-\u09EF]{9})/.test(clean)) return linkPhones(clean) + colon;
       if (/^(?:₹|rs\.?)\s*[\d\u09E6-\u09EF,]+$/i.test(clean)) return stash(`<span class="chat-price-tag">${clean}</span>${colon}`);
       const mp = findCatalogProductByLabel(clean);
-      if (mp) return stash(`<span class="chat-prod-link" role="button" tabindex="0" onclick="window.__openProdPopup('${esc(mp.name).replace(/'/g, "\\'")}')">${clean}</span>${colon}`);
+      if (mp) return stash(`<span class="chat-prod-link" role="button" tabindex="0" data-prod-popup="${esc(mp.name)}">${clean}</span>${colon}`);
       return stash(`<strong>${inner}</strong>`);
     });
 
@@ -1251,8 +1256,15 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     const box = $('prodDetailImgBox');
     if (!popupImgs.length) { box.innerHTML = `<div class="no-img-box">Product Image Available in Shop</div>`; return; }
     popupImgIdx = ((popupImgIdx % popupImgs.length) + popupImgs.length) % popupImgs.length;
-    box.innerHTML = `<img src="${popupImgs[popupImgIdx]}" referrerpolicy="no-referrer" alt="Product detail preview" draggable="false" onclick="window.__zoom('${popupImgs[popupImgIdx]}')">` +
-      (popupImgs.length > 1 ? `<button type="button" class="slider-btn prev" aria-label="Previous image" onclick="window.__stepPop(-1)">‹</button><button type="button" class="slider-btn next" aria-label="Next image" onclick="window.__stepPop(1)">›</button>` : '');
+    const safePopSrc = esc(popupImgs[popupImgIdx]);
+    box.innerHTML = `<img src="${safePopSrc}" referrerpolicy="no-referrer" alt="Product detail preview" draggable="false">` +
+      (popupImgs.length > 1 ? `<button type="button" class="slider-btn prev" aria-label="Previous image">‹</button><button type="button" class="slider-btn next" aria-label="Next image">›</button>` : '');
+    const pImg = box.querySelector('img');
+    if (pImg) pImg.addEventListener('click', () => window.__zoom(popupImgs[popupImgIdx]));
+    const pPrev = box.querySelector('.slider-btn.prev');
+    if (pPrev) pPrev.addEventListener('click', () => window.__stepPop(-1));
+    const pNext = box.querySelector('.slider-btn.next');
+    if (pNext) pNext.addEventListener('click', () => window.__stepPop(1));
   }
   window.__stepPop = d => { popupImgIdx += d; renderPopupImg(); };
   window.__openProdPopup = name => {
@@ -1310,8 +1322,11 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       catItems.forEach(p => { const b = String(p.brand || '').trim(); if (b) { const k = b.toLowerCase(); if (!bMap[k]) bMap[k] = { label: b, count: 0 }; bMap[k].count++; } });
       const brands = Object.entries(bMap).sort((a, b) => b[1].count - a[1].count);
       if (brands.length) {
-        brandBar.innerHTML = `<span class="brand-step-label">${currentLang === 'bn' ? 'ব্র্যান্ড:' : 'Brand:'}</span><button type="button" class="brand-pill-btn${activeBrandFilter === 'all' ? ' active' : ''}" onclick="window.__setBrand('all')">All (${catItems.length})</button>` +
-          brands.map(([k, o]) => `<button type="button" class="brand-pill-btn${activeBrandFilter === k ? ' active' : ''}" onclick="window.__setBrand('${esc(k).replace(/'/g, "\\'")}')">${esc(o.label)} (${o.count})</button>`).join('');
+        brandBar.innerHTML = `<span class="brand-step-label">${currentLang === 'bn' ? 'ব্র্যান্ড:' : 'Brand:'}</span><button type="button" class="brand-pill-btn${activeBrandFilter === 'all' ? ' active' : ''}" data-brand="all">All (${catItems.length})</button>` +
+          brands.map(([k, o]) => `<button type="button" class="brand-pill-btn${activeBrandFilter === k ? ' active' : ''}" data-brand="${esc(k)}">${esc(o.label)} (${o.count})</button>`).join('');
+        brandBar.querySelectorAll('[data-brand]').forEach(btn => {
+          btn.addEventListener('click', () => window.__setBrand(btn.getAttribute('data-brand')));
+        });
         brandBar.classList.remove('hidden');
       } else brandBar.classList.add('hidden');
     } else brandBar.classList.add('hidden');
@@ -1355,7 +1370,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
           const imgs = Array.isArray(p.images) ? p.images.map(safeImgSrc).filter(Boolean) : [];
           const encImgs = encodeURIComponent(JSON.stringify(imgs));
           const slider = imgs.length
-            ? `<img id="pimg_${uid}" data-idx="0" data-imgs="${encImgs}" src="${imgs[0]}" referrerpolicy="no-referrer" width="360" height="240" loading="lazy" alt="${esc(title)}" draggable="false">` +
+            ? `<img id="pimg_${uid}" data-idx="0" data-imgs="${encImgs}" src="${esc(imgs[0])}" referrerpolicy="no-referrer" width="360" height="240" loading="lazy" alt="${esc(title)}" draggable="false">` +
               (imgs.length > 1 ? `<button type="button" class="slider-btn prev" aria-label="Previous image" onclick="event.stopPropagation();window.__slide(${uid},-1)">‹</button><button type="button" class="slider-btn next" aria-label="Next image" onclick="event.stopPropagation();window.__slide(${uid},1)">›</button>` : '')
             : `<div class="no-img-box">${esc(p.brand || 'Genuine Product')}</div>`;
           return `<article class="product-card" data-prod-name="${esc(String(p.name || '').toLowerCase())}">
@@ -1365,7 +1380,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
               <h3 class="prod-name">${esc(title)}</h3>
               <div class="prod-desc">${formatSpecHtml((currentLang === 'bn' && p.descBn) ? p.descBn : (p.descEn || 'Genuine quality product available at best rates.'))}</div>
               <div class="card-footer">
-                <button type="button" class="btn-ask-rate" onclick="window.__openChat('${esc('Best rate for ' + p.name).replace(/'/g, "\\'")}')">${currentLang === 'bn' ? 'রেট জানুন' : 'Ask Best Rate'}</button>
+                <button type="button" class="btn-ask-rate" data-ask-rate="${esc('Best rate for ' + p.name)}">${currentLang === 'bn' ? 'রেট জানুন' : 'Ask Best Rate'}</button>
                 <a href="https://wa.me/917980167138?text=${encodeURIComponent('Hello Talha Industrial, rate for: ' + p.name)}" target="_blank" rel="noopener" class="btn-wa">WhatsApp</a>
               </div>
             </div>
@@ -1374,6 +1389,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       }
       return `<section class="cat-section"><div class="cat-header"><h3 class="cat-title">${esc(currentLang === 'bn' ? g.meta.bn : g.meta.en)}</h3><span class="cat-count">${vis.length} / ${g.items.length}</span></div>${chunks.join('')}${rem > 0 ? `<div class="view-more-wrap"><button type="button" class="btn-view-more" onclick="window.__more('${id}')">View More (${rem} remaining)</button></div>` : ''}</section>`;
     }).join('');
+    container.querySelectorAll('[data-ask-rate]').forEach(btn => {
+      btn.addEventListener('click', () => window.__openChat(btn.getAttribute('data-ask-rate')));
+    });
   }
   window.__more = id => { categoryRowsVisible[id] = (categoryRowsVisible[id] || 2) + 2; renderProducts(); };
   window.__slide = (id, dir) => {
@@ -1405,8 +1423,11 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         $('postsSection').classList.remove('hidden');
         $('postsGrid').innerHTML = allPosts.map(p => {
           const ci = safeImgSrc(p.image);
-          return `<article class="post-card">${ci ? `<img src="${ci}" referrerpolicy="no-referrer" loading="lazy" alt="${esc(p.title)}" draggable="false" onclick="window.__zoom('${ci}')">` : ''}<div class="post-body"><div class="post-date">${esc(p.date)}</div><div class="post-title">${esc(p.title)}</div><div class="post-desc">${esc(p.description)}</div></div></article>`;
+          return `<article class="post-card">${ci ? `<img src="${esc(ci)}" data-zoom-src="${esc(ci)}" referrerpolicy="no-referrer" loading="lazy" alt="${esc(p.title)}" draggable="false">` : ''}<div class="post-body"><div class="post-date">${esc(p.date)}</div><div class="post-title">${esc(p.title)}</div><div class="post-desc">${esc(p.description)}</div></div></article>`;
         }).join('');
+        $('postsGrid').querySelectorAll('img[data-zoom-src]').forEach(im => {
+          im.addEventListener('click', () => window.__zoom(im.getAttribute('data-zoom-src')));
+        });
       }
       const revs = await revRes.json();
       if (Array.isArray(revs)) {
@@ -1480,7 +1501,13 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   function appendChat(text, sender, imgSrc) {
     const div = document.createElement('div');
     div.className = 'msg ' + sender;
-    if (sender === 'bot') div.innerHTML = formatChatMessageHtml(text);
+    if (sender === 'bot') {
+      div.innerHTML = formatChatMessageHtml(text);
+      div.querySelectorAll('[data-prod-popup]').forEach(el => {
+        el.addEventListener('click', () => window.__openProdPopup(el.getAttribute('data-prod-popup')));
+        el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); window.__openProdPopup(el.getAttribute('data-prod-popup')); } });
+      });
+    }
     else {
       if (text) { const t = document.createElement('div'); t.textContent = text; div.appendChild(t); }
       if (imgSrc) { const im = document.createElement('img'); im.src = imgSrc; im.className = 'chat-attached-img'; im.alt = 'Attached image'; div.appendChild(im); }
@@ -1490,30 +1517,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   }
 
   function pushChatLog() {
-    try {
-      const lines = chatHistory.map(m => {
-        const role = m.role === 'model' ? 'shop' : 'customer';
-        const texts = (m.parts || []).filter(p => p && typeof p.text === 'string').map(p => p.text);
-        const hadMedia = (m.parts || []).some(p => p && p.inlineData);
-        const body = texts.join(' ').trim() || (hadMedia ? '[photo/voice]' : '');
-        return body ? role + ': ' + body : '';
-      }).filter(Boolean);
-      if (!lines.length) return;
-      const nameEl = $('leadName');
-      const phoneEl = $('leadPhone');
-      fetch(WEB_APP_URL, {
-        method: 'POST',
-        keepalive: true,
-        body: JSON.stringify({
-          action: 'logChat',
-          sessionId: sessionId,
-          customerName: (nameEl && nameEl.value ? String(nameEl.value) : 'Visitor').slice(0, 80),
-          phone: (phoneEl && phoneEl.value ? String(phoneEl.value) : '').slice(0, 15),
-          itemsDiscussed: '',
-          transcript: lines.join('\n').slice(-8000)
-        })
-      }).catch(() => {});
-    } catch (e) {}
+    // Chats are automatically logged on the backend inside askAI (saveGenuineChatSession).
   }
 
   async function sendChatMessage(inlineMedia) {
@@ -1550,6 +1554,14 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   $('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendChatMessage(); });
   $('chatImgInput').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
+    if (!/^image\/(jpeg|png|webp|gif)$/i.test(f.type || '')) {
+      appendChat('Sirf JPG, PNG, WEBP ya GIF photo bhejein.', 'bot');
+      e.target.value = ''; return;
+    }
+    if (f.size > 5 * 1024 * 1024) {
+      appendChat('Photo bohat badi hai (max 5 MB).', 'bot');
+      e.target.value = ''; return;
+    }
     const r = new FileReader(); r.onload = ev => sendChatMessage({ mimeType: f.type, data: ev.target.result.split(',')[1] }); r.readAsDataURL(f); e.target.value = '';
   };
 

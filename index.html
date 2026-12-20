@@ -440,6 +440,14 @@ header::after{
   transition:0.15s ease;
 }
 .chat-lang-opt:hover{background:linear-gradient(135deg,#FDE047,#F59E0B);color:#090A0F;border-color:#FEF08A}
+.msg-listen-btn{
+  margin-top:8px;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(250,204,21,0.1);color:#FDE047;border:1px solid rgba(250,204,21,0.34);
+  border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;
+  transition:0.15s ease;
+}
+.msg-listen-btn:hover{background:#FACC15;color:#090A0F}
+.msg-listen-btn.speaking{background:rgba(239,68,68,0.2);color:#FCA5A5;border-color:#EF4444}
 .chat-messages{flex:1;padding:12px;overflow-y:auto;background:#0B0D13;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:85%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-line;word-wrap:break-word}
 .msg.bot{background:var(--surface-2);border:1px solid rgba(255,255,255,0.08);color:var(--text);align-self:flex-start}
@@ -1705,9 +1713,92 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
     };
   }
-  $('closeChatBtn').onclick = () => { $('chatWindow').classList.remove('open'); $('chatFab').setAttribute('aria-expanded', 'false'); };
+  $('closeChatBtn').onclick = () => { stopBotSpeech(); $('chatWindow').classList.remove('open'); $('chatFab').setAttribute('aria-expanded', 'false'); };
   $('heroChatBtn').onclick = () => window.__openChat('Please share product details and best rates');
   window.__openChat = text => { $('chatWindow').classList.add('open'); $('chatFab').setAttribute('aria-expanded', 'true'); $('chatInput').value = text; sendChatMessage(); };
+
+  let activeSpeakBtn = null;
+  function stopBotSpeech() {
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    if (activeSpeakBtn) {
+      activeSpeakBtn.classList.remove('speaking');
+      activeSpeakBtn.textContent = '🔊 Listen';
+      activeSpeakBtn = null;
+    }
+  }
+  function detectSpeechLang(txt) {
+    if (/[\u0980-\u09FF]/.test(txt)) return 'bn-IN';
+    if (/[\u0900-\u097F]/.test(txt)) return 'hi-IN';
+    if (/[\u0600-\u06FF]/.test(txt)) return 'ur-PK';
+    const pref = String(preferredChatLang || '').toLowerCase();
+    if (pref.includes('bengali') || pref.includes('bangla')) return 'bn-IN';
+    if (pref.includes('hindi') || pref.includes('hinglish')) return 'hi-IN';
+    if (pref.includes('urdu')) return 'ur-PK';
+    return 'en-IN';
+  }
+  function pickBestVoice(langCode) {
+    try {
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const base = langCode.split('-')[0].toLowerCase();
+      const score = v => {
+        const n = String(v.name || '').toLowerCase();
+        const l = String(v.lang || '').toLowerCase();
+        let s = 0;
+        if (l === langCode.toLowerCase()) s += 40;
+        else if (l.startsWith(base)) s += 25;
+        else return -1;
+        if (n.includes('natural') || n.includes('neural')) s += 30;
+        if (n.includes('online')) s += 15;
+        if (n.includes('google')) s += 22;
+        if (/swara|madhur|neerja|prabhat|tanishaa|bashkar|asad|uzma|lekha|sangeeta|piya/.test(n)) s += 18;
+        if (n.includes('espeak') || n.includes('david') || n.includes('zira')) s -= 10;
+        return s;
+      };
+      let best = null, bestScore = -1;
+      for (const v of voices) {
+        const sc = score(v);
+        if (sc > bestScore) { bestScore = sc; best = v; }
+      }
+      return bestScore >= 0 ? best : null;
+    } catch (e) { return null; }
+  }
+  try { if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+
+  function attachListenButton(msgDiv, rawText) {
+    if (!('speechSynthesis' in window) || !rawText || !String(rawText).trim()) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'msg-listen-btn';
+    btn.textContent = '🔊 Listen';
+    btn.setAttribute('aria-label', 'Listen to reply');
+    btn.addEventListener('click', () => {
+      if (activeSpeakBtn === btn) { stopBotSpeech(); return; }
+      stopBotSpeech();
+      const spoken = String(rawText)
+        .replace(/https?:\/\/\S+/g, 'link')
+        .replace(/\*\*/g, '')
+        .replace(/[|•#]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!spoken) return;
+      const utt = new SpeechSynthesisUtterance(spoken);
+      const lang = detectSpeechLang(spoken);
+      utt.lang = lang;
+      const bestVoice = pickBestVoice(lang);
+      if (bestVoice) utt.voice = bestVoice;
+      utt.rate = 0.94;
+      utt.pitch = 1.02;
+      utt.onend = () => { if (activeSpeakBtn === btn) stopBotSpeech(); };
+      utt.onerror = () => { if (activeSpeakBtn === btn) stopBotSpeech(); };
+      activeSpeakBtn = btn;
+      btn.classList.add('speaking');
+      btn.textContent = '⏹ Stop';
+      try { window.speechSynthesis.speak(utt); } catch (e) { stopBotSpeech(); }
+    });
+    msgDiv.appendChild(document.createElement('br'));
+    msgDiv.appendChild(btn);
+  }
 
   function appendChat(text, sender, imgSrc) {
     const div = document.createElement('div');
@@ -1718,6 +1809,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         el.addEventListener('click', () => window.__openProdPopup(el.getAttribute('data-prod-popup')));
         el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); window.__openProdPopup(el.getAttribute('data-prod-popup')); } });
       });
+      attachListenButton(div, text);
     }
     else {
       if (text) { const t = document.createElement('div'); t.textContent = text; div.appendChild(t); }

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090A0F">
+<link rel="manifest" href="./manifest.json">
 <title>Talha Industrial &amp; Corporate Solutions | Electrical, CCTV &amp; IT, Kolkata</title>
 <meta name="description" content="Electrical, CCTV and IT supplies near Kilkhana More, Matiabruj, Kolkata. Wires, switches, MCB, LED lights, Geysers, CP Plus CCTV, printers and barcode rolls.">
 <meta name="robots" content="index, follow">
@@ -444,14 +446,6 @@ header::after{
   transition:0.15s ease;
 }
 .chat-lang-opt:hover{background:linear-gradient(135deg,#FDE047,#F59E0B);color:#090A0F;border-color:#FEF08A}
-.msg-listen-btn{
-  margin-top:8px;display:inline-flex;align-items:center;gap:5px;
-  background:rgba(250,204,21,0.1);color:#FDE047;border:1px solid rgba(250,204,21,0.34);
-  border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;
-  transition:0.15s ease;
-}
-.msg-listen-btn:hover{background:#FACC15;color:#090A0F}
-.msg-listen-btn.speaking{background:rgba(239,68,68,0.2);color:#FCA5A5;border-color:#EF4444}
 .chat-messages{flex:1;padding:12px;overflow-y:auto;background:#0B0D13;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:85%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-line;word-wrap:break-word}
 .msg.bot{background:var(--surface-2);border:1px solid rgba(255,255,255,0.08);color:var(--text);align-self:flex-start}
@@ -712,6 +706,81 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   .card-footer{display:flex;flex-direction:column;gap:5px;flex-wrap:nowrap}
   .btn-ask-rate,.btn-wa,.btn-wa-full{flex:none;width:100%;padding:7px 6px;font-size:11px;white-space:nowrap}
 }
+
+/* ===== All-in-One Conversion Upgrades ===== */
+.offer-strip{
+  background:linear-gradient(90deg,#92400E 0%,#D97706 45%,#F59E0B 100%);
+  color:#090A0F;font-size:12.5px;font-weight:800;padding:7px 14px;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  position:relative;z-index:130;text-align:center;
+}
+.offer-strip-cta{
+  background:#090A0F;color:#FEF08A;border:none;border-radius:999px;
+  padding:3px 11px;font-size:11.5px;font-weight:800;cursor:pointer;
+}
+.offer-strip-close{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:rgba(0,0,0,0.18);color:#090A0F;border:none;width:22px;height:22px;
+  border-radius:50%;font-weight:900;cursor:pointer;font-size:11px;line-height:1;
+}
+.btn-install-app{
+  background:rgba(59,130,246,0.2);border:1px solid rgba(96,165,250,0.5);color:#93C5FD;
+  padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:none;
+}
+.btn-install-app.show{display:inline-flex;align-items:center;gap:4px}
+.btn-add-list{
+  background:rgba(255,255,255,0.06);color:#FDE68A;border:1px solid rgba(250,204,21,0.34);
+  padding:7px 8px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;width:100%;
+  transition:0.15s ease;
+}
+.btn-add-list:hover{background:rgba(250,204,21,0.18)}
+.btn-add-list.in-list{background:rgba(34,197,94,0.18);color:#4ADE80;border-color:rgba(74,222,128,0.5)}
+.quote-fab{
+  position:fixed;bottom:70px;left:18px;z-index:900;
+  background:linear-gradient(135deg,#0F172A,#1E293B);color:#FEF08A;
+  border:1.5px solid rgba(250,204,21,0.65);border-radius:999px;
+  padding:10px 15px;font-size:13px;font-weight:800;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,0.5);display:none;align-items:center;gap:6px;
+}
+.quote-fab.has-items{display:inline-flex}
+.quote-count-pill{
+  background:#FACC15;color:#090A0F;border-radius:999px;padding:1px 7px;font-size:11.5px;font-weight:900;
+}
+.util-modal{
+  position:fixed;inset:0;background:rgba(5,6,10,0.84);backdrop-filter:blur(6px);
+  z-index:2500;display:none;align-items:center;justify-content:center;padding:16px;
+}
+.util-modal.open{display:flex}
+.util-modal-card{
+  width:100%;max-width:480px;max-height:86vh;overflow-y:auto;
+  background:#141722;border:1.5px solid rgba(250,204,21,0.42);border-radius:16px;padding:18px;
+}
+.util-modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.q-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;
+}
+.q-item:last-child{border-bottom:none}
+.q-qty-wrap{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.q-qty-btn{
+  width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);
+  background:#1E2230;color:#FDE047;font-weight:900;cursor:pointer;line-height:1;padding:0;
+}
+.q-del-btn{
+  background:rgba(239,68,68,0.18);color:#FCA5A5;border:1px solid rgba(248,113,113,0.4);
+  border-radius:6px;padding:3px 7px;font-size:11px;font-weight:800;cursor:pointer;
+}
+.btn-share-prod{
+  background:rgba(59,130,246,0.16);color:#93C5FD;border:1px solid rgba(96,165,250,0.42);
+  padding:9px 12px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;
+}
+.chk-inline{display:flex;align-items:center;gap:8px;font-size:13px;color:#E2E8F0;margin:4px 0 12px}
+.chk-inline input{width:auto;margin:0}
+@media(max-width:680px){
+  .offer-strip{font-size:11.5px;padding:6px 34px 6px 10px}
+  .btn-add-list{font-size:11px;padding:6px}
+  .quote-fab{bottom:68px;left:12px;font-size:12px;padding:8px 12px}
+}
 </style>
 </head>
 <body>
@@ -773,6 +842,12 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   </div>
 </div>
 
+<div id="offerStrip" class="offer-strip">
+  <span data-en="🔥 Bulk &amp; Contractor Rates Available — Free Instant Quote on WhatsApp!" data-bn="🔥 বাল্ক ও কন্ট্রাক্টর রেট উপলব্ধ — হোয়াটসঅ্যাপে ফ্রি কোটেশন!">🔥 Bulk &amp; Contractor Rates Available — Free Instant Quote on WhatsApp!</span>
+  <button type="button" id="openBulkQuoteStripBtn" class="offer-strip-cta">GST / Bulk Quote</button>
+  <button type="button" id="closeOfferStripBtn" class="offer-strip-close" aria-label="Close announcement">✕</button>
+</div>
+
 <header id="mainHeader">
   <div class="nav-wrap">
     <div class="brand-box">
@@ -794,6 +869,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
       </div>
     </div>
     <nav class="nav-controls" aria-label="Primary actions">
+      <button type="button" class="btn-install-app" id="installAppBtn" aria-label="Install app">📲 Install</button>
       <button type="button" class="lang-toggle" id="langBtn" aria-label="Switch language to Bengali">বাংলা</button>
       <a href="tel:7980167138" class="btn-call">Call: 7980167138</a>
     </nav>
@@ -819,6 +895,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   <div class="hero-bar">
     <div class="hero-actions">
       <button type="button" class="btn-primary" id="heroChatBtn" data-en="Ask Best Rate in Chat" data-bn="চ্যাটে সেরা রেট জানুন">Ask Best Rate in Chat</button>
+      <button type="button" class="btn-outline" id="openBulkQuoteHeroBtn" style="cursor:pointer" data-en="Bulk / GST Quote" data-bn="বাল্ক / জিএসটি কোটেশন">Bulk / GST Quote</button>
       <a href="https://share.google/IhS3z1s7fCgUDeFp3" target="_blank" rel="noopener" class="btn-outline" data-en="Google Maps Location" data-bn="গুগল ম্যাপ লোকেশন">Google Maps Location</a>
     </div>
   </div>
@@ -994,6 +1071,8 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     <div id="prodDetailSpecs" class="prod-detail-specs"></div>
     <div class="prod-detail-actions">
       <button type="button" id="prodDetailAskBtn" class="btn-primary" style="flex:1" data-en="Ask Best Rate" data-bn="সেরা রেট জানুন">Ask Best Rate</button>
+      <button type="button" class="btn-add-list" id="prodDetailListBtn" style="width:auto;padding:9px 12px">+ Add to List</button>
+      <button type="button" class="btn-share-prod" id="prodDetailShareBtn">🔗 Share</button>
       <a id="prodDetailWaBtn" href="#" target="_blank" rel="noopener" class="btn-wa"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.92 9.85zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span>Ask on WhatsApp</span></a>
     </div>
   </div>
@@ -1036,6 +1115,39 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     <label for="chatInput" class="sr-only">Chat message</label>
     <input id="chatInput" type="text" placeholder="Type item name or query...">
     <button type="button" class="icon-btn" id="sendChatBtn" style="background:linear-gradient(135deg,#FDE047,#F59E0B);color:#090A0F;border:none;font-weight:800">Send</button>
+  </div>
+</div>
+
+<button type="button" id="quoteListFab" class="quote-fab" aria-label="Open quote enquiry list">
+  📋 Quote List <span class="quote-count-pill" id="quoteFabCount">0</span>
+</button>
+
+<div id="quoteListModal" class="util-modal" role="dialog" aria-modal="true" aria-label="Enquiry quote list">
+  <div class="util-modal-card">
+    <div class="util-modal-top">
+      <strong style="font-size:16px;color:#FDE047">📋 Your Enquiry List</strong>
+      <button type="button" id="closeQuoteModalBtn" class="prod-detail-close">Close</button>
+    </div>
+    <div id="quoteItemsContainer"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <button type="button" id="clearQuoteListBtn" class="btn-outline" style="cursor:pointer">Clear All</button>
+      <a id="sendQuoteWaBtn" href="#" target="_blank" rel="noopener" class="btn-primary" style="flex:1;text-align:center">Send Full List on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<div id="bulkQuoteModal" class="util-modal" role="dialog" aria-modal="true" aria-label="Corporate and bulk quotation">
+  <div class="util-modal-card">
+    <div class="util-modal-top">
+      <strong style="font-size:16px;color:#FDE047">🏢 Bulk / Corporate GST Quote</strong>
+      <button type="button" id="closeBulkQuoteBtn" class="prod-detail-close">Close</button>
+    </div>
+    <input id="bqName" class="inp" type="text" placeholder="Your Name">
+    <input id="bqCompany" class="inp" type="text" placeholder="Company / Site / Shop Name (Optional)">
+    <input id="bqPhone" class="inp" type="tel" placeholder="Mobile Number">
+    <textarea id="bqItems" class="inp" rows="4" placeholder="Items &amp; Quantities (e.g. 20x Havells 9W LED, 5x 1.5 sqmm Wire Coils...)"></textarea>
+    <label class="chk-inline"><input type="checkbox" id="bqGst" checked> GST Tax Invoice required</label>
+    <button type="button" id="sendBulkQuoteWaBtn" class="btn-primary" style="width:100%">Send Quotation Request on WhatsApp</button>
   </div>
 </div>
 
@@ -1406,6 +1518,25 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     renderPopupImg();
     $('prodDetailAskBtn').onclick = () => { $('prodDetailModal').classList.remove('open'); window.__openChat(`Please tell me the best rate for ${prod.name}`); };
     $('prodDetailWaBtn').href = `https://wa.me/917980167138?text=${encodeURIComponent('Hello Talha Industrial, best rate for: ' + prod.name)}`;
+    if ($('prodDetailListBtn')) {
+      const syncBtn = () => {
+        const added = isInQuoteList(prod.name);
+        $('prodDetailListBtn').textContent = added ? '✓ In List' : '+ Add to List';
+        $('prodDetailListBtn').classList.toggle('in-list', added);
+      };
+      syncBtn();
+      $('prodDetailListBtn').onclick = () => { toggleQuoteListItem(prod.name); syncBtn(); };
+    }
+    if ($('prodDetailShareBtn')) {
+      $('prodDetailShareBtn').onclick = async () => {
+        const shareUrl = 'https://talhasolutions.com/?item=' + encodeURIComponent(prod.name);
+        const shareText = prod.name + (prod.brand ? ' (' + prod.brand + ')' : '') + ' — Talha Industrial & Corporate Solutions';
+        try {
+          if (navigator.share) { await navigator.share({ title: shareText, text: shareText, url: shareUrl }); }
+          else { await navigator.clipboard.writeText(shareUrl); $('prodDetailShareBtn').textContent = '✓ Copied!'; setTimeout(() => { $('prodDetailShareBtn').textContent = '🔗 Share'; }, 1500); }
+        } catch (e) {}
+      };
+    }
     $('prodDetailModal').classList.add('open');
   };
   $('closeProdDetailBtn').onclick = () => $('prodDetailModal').classList.remove('open');
@@ -1530,6 +1661,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
               <button type="button" class="view-specs-link" data-open-prod="${esc(p.name)}">${currentLang === 'bn' ? 'বিস্তারিত দেখুন ›' : 'View Specs ›'}</button>
               <div class="card-footer">
                 <button type="button" class="btn-ask-rate" data-ask-rate="${esc('Best rate for ' + p.name)}">${currentLang === 'bn' ? 'রেট জানুন' : 'Ask Best Rate'}</button>
+                <button type="button" class="btn-add-list${isInQuoteList(p.name) ? ' in-list' : ''}" data-add-list="${esc(p.name)}">${isInQuoteList(p.name) ? '✓ In List' : '+ Add to List'}</button>
                 <a href="https://wa.me/917980167138?text=${encodeURIComponent('Hello Talha Industrial, rate for: ' + p.name)}" target="_blank" rel="noopener" class="btn-wa btn-wa-full"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.92 9.85zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span>${currentLang === 'bn' ? 'হোয়াটসঅ্যাপে জিজ্ঞাসা' : 'Ask on WhatsApp'}</span></a>
               </div>
             </div>
@@ -1543,6 +1675,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     });
     container.querySelectorAll('[data-open-prod]').forEach(el => {
       el.addEventListener('click', () => window.__openProdPopup(el.getAttribute('data-open-prod')));
+    });
+    container.querySelectorAll('[data-add-list]').forEach(btn => {
+      btn.addEventListener('click', () => toggleQuoteListItem(btn.getAttribute('data-add-list')));
     });
   }
   if ($('sortSelect')) $('sortSelect').addEventListener('change', () => { categoryRowsVisible = {}; renderProducts(); });
@@ -1599,6 +1734,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       renderFeaturedCarousel();
       renderFilterRibbon();
       renderProducts();
+      if (sharedItemParam) { try { window.__openProdPopup(sharedItemParam); } catch (e) {} }
 
       allPosts = await postRes.json();
       if (!Array.isArray(allPosts)) allPosts = [];
@@ -1717,92 +1853,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
     };
   }
-  $('closeChatBtn').onclick = () => { stopBotSpeech(); $('chatWindow').classList.remove('open'); $('chatFab').setAttribute('aria-expanded', 'false'); };
+  $('closeChatBtn').onclick = () => { $('chatWindow').classList.remove('open'); $('chatFab').setAttribute('aria-expanded', 'false'); };
   $('heroChatBtn').onclick = () => window.__openChat('Please share product details and best rates');
   window.__openChat = text => { $('chatWindow').classList.add('open'); $('chatFab').setAttribute('aria-expanded', 'true'); $('chatInput').value = text; sendChatMessage(); };
-
-  let activeSpeakBtn = null;
-  function stopBotSpeech() {
-    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-    if (activeSpeakBtn) {
-      activeSpeakBtn.classList.remove('speaking');
-      activeSpeakBtn.textContent = '🔊 Listen';
-      activeSpeakBtn = null;
-    }
-  }
-  function detectSpeechLang(txt) {
-    if (/[\u0980-\u09FF]/.test(txt)) return 'bn-IN';
-    if (/[\u0900-\u097F]/.test(txt)) return 'hi-IN';
-    if (/[\u0600-\u06FF]/.test(txt)) return 'ur-PK';
-    // Hinglish / Roman Hindi uses Latin letters; en-IN sounds far cleaner than hi-IN
-    const pref = String(preferredChatLang || '').toLowerCase();
-    if (pref.includes('bengali') || pref.includes('bangla')) return 'bn-IN';
-    if (pref.includes('hinglish')) return 'en-IN';
-    return 'en-IN';
-  }
-  function pickBestVoice(langCode) {
-    try {
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return null;
-      const base = langCode.split('-')[0].toLowerCase();
-      const score = v => {
-        const n = String(v.name || '').toLowerCase();
-        const l = String(v.lang || '').toLowerCase();
-        let s = 0;
-        if (l === langCode.toLowerCase()) s += 40;
-        else if (l.startsWith(base)) s += 25;
-        else return -1;
-        if (n.includes('natural') || n.includes('neural')) s += 30;
-        if (n.includes('online')) s += 15;
-        if (n.includes('google')) s += 22;
-        if (/swara|madhur|neerja|prabhat|tanishaa|bashkar|asad|uzma|lekha|sangeeta|piya/.test(n)) s += 18;
-        if (n.includes('espeak') || n.includes('david') || n.includes('zira')) s -= 10;
-        return s;
-      };
-      let best = null, bestScore = -1;
-      for (const v of voices) {
-        const sc = score(v);
-        if (sc > bestScore) { bestScore = sc; best = v; }
-      }
-      return bestScore >= 0 ? best : null;
-    } catch (e) { return null; }
-  }
-  try { if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
-
-  function attachListenButton(msgDiv, rawText) {
-    if (!('speechSynthesis' in window) || !rawText || !String(rawText).trim()) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'msg-listen-btn';
-    btn.textContent = '🔊 Listen';
-    btn.setAttribute('aria-label', 'Listen to reply');
-    btn.addEventListener('click', () => {
-      if (activeSpeakBtn === btn) { stopBotSpeech(); return; }
-      stopBotSpeech();
-      const spoken = String(rawText)
-        .replace(/https?:\/\/\S+/g, 'link')
-        .replace(/\*\*/g, '')
-        .replace(/[|•#]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (!spoken) return;
-      const utt = new SpeechSynthesisUtterance(spoken);
-      const lang = detectSpeechLang(spoken);
-      utt.lang = lang;
-      const bestVoice = pickBestVoice(lang);
-      if (bestVoice) utt.voice = bestVoice;
-      utt.rate = 0.94;
-      utt.pitch = 1.02;
-      utt.onend = () => { if (activeSpeakBtn === btn) stopBotSpeech(); };
-      utt.onerror = () => { if (activeSpeakBtn === btn) stopBotSpeech(); };
-      activeSpeakBtn = btn;
-      btn.classList.add('speaking');
-      btn.textContent = '⏹ Stop';
-      try { window.speechSynthesis.speak(utt); } catch (e) { stopBotSpeech(); }
-    });
-    msgDiv.appendChild(document.createElement('br'));
-    msgDiv.appendChild(btn);
-  }
 
   function appendChat(text, sender, imgSrc) {
     const div = document.createElement('div');
@@ -1813,7 +1866,6 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         el.addEventListener('click', () => window.__openProdPopup(el.getAttribute('data-prod-popup')));
         el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); window.__openProdPopup(el.getAttribute('data-prod-popup')); } });
       });
-      attachListenButton(div, text);
     }
     else {
       if (text) { const t = document.createElement('div'); t.textContent = text; div.appendChild(t); }
@@ -1894,6 +1946,114 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       mediaRecorder.start(); $('voiceBtn').classList.add('recording');
     } catch (e) { alert('Microphone access denied or unsupported.'); }
   };
+
+  /* ===== Enquiry Quote List (localStorage) ===== */
+  const QUOTE_KEY = 'tics_quote_list_v1';
+  let quoteList = [];
+  try { quoteList = JSON.parse(safeLocalGet(QUOTE_KEY) || '[]'); if (!Array.isArray(quoteList)) quoteList = []; } catch (e) { quoteList = []; }
+
+  function saveQuoteList() {
+    safeLocalSet(QUOTE_KEY, JSON.stringify(quoteList));
+    const totalCount = quoteList.reduce((s, it) => s + (Number(it.qty) || 1), 0);
+    if ($('quoteFabCount')) $('quoteFabCount').textContent = totalCount;
+    if ($('quoteListFab')) $('quoteListFab').classList.toggle('has-items', quoteList.length > 0);
+  }
+  function isInQuoteList(name) {
+    return quoteList.some(it => String(it.name).toLowerCase() === String(name).toLowerCase());
+  }
+  function toggleQuoteListItem(name) {
+    const idx = quoteList.findIndex(it => String(it.name).toLowerCase() === String(name).toLowerCase());
+    if (idx > -1) quoteList.splice(idx, 1);
+    else quoteList.push({ name: String(name), qty: 1 });
+    saveQuoteList();
+    document.querySelectorAll('[data-add-list]').forEach(btn => {
+      const added = isInQuoteList(btn.getAttribute('data-add-list'));
+      btn.textContent = added ? '✓ In List' : '+ Add to List';
+      btn.classList.toggle('in-list', added);
+    });
+  }
+  function renderQuoteModal() {
+    const box = $('quoteItemsContainer');
+    if (!box) return;
+    if (!quoteList.length) {
+      box.innerHTML = '<div style="text-align:center;color:#94A3B8;padding:18px 0;font-size:13px">Your list is empty. Tap "+ Add to List" on any item!</div>';
+      if ($('sendQuoteWaBtn')) $('sendQuoteWaBtn').href = 'https://wa.me/917980167138';
+      return;
+    }
+    box.innerHTML = quoteList.map((it, idx) =>
+      `<div class="q-item"><span style="flex:1;color:#F8FAFC">${esc(it.name)}</span>` +
+      `<div class="q-qty-wrap"><button type="button" class="q-qty-btn" data-qact="dec" data-qi="${idx}">-</button>` +
+      `<span style="min-width:18px;text-align:center;font-weight:800">${Number(it.qty) || 1}</span>` +
+      `<button type="button" class="q-qty-btn" data-qact="inc" data-qi="${idx}">+</button>` +
+      `<button type="button" class="q-del-btn" data-qact="del" data-qi="${idx}">✕</button></div></div>`
+    ).join('');
+    box.querySelectorAll('[data-qact]').forEach(b => {
+      b.addEventListener('click', () => {
+        const i = Number(b.getAttribute('data-qi'));
+        const act = b.getAttribute('data-qact');
+        if (!quoteList[i]) return;
+        if (act === 'inc') quoteList[i].qty = (Number(quoteList[i].qty) || 1) + 1;
+        else if (act === 'dec') { quoteList[i].qty = Math.max(1, (Number(quoteList[i].qty) || 1) - 1); }
+        else if (act === 'del') { quoteList.splice(i, 1); }
+        saveQuoteList();
+        renderQuoteModal();
+        renderProducts();
+      });
+    });
+    const lines = quoteList.map((it, i) => `${i + 1}) ${it.name} — Qty: ${Number(it.qty) || 1}`).join('\n');
+    const waText = `Hello Talha Industrial, please quote best rates for:\n\n${lines}\n\n(Sent via talhasolutions.com)`;
+    if ($('sendQuoteWaBtn')) $('sendQuoteWaBtn').href = 'https://wa.me/917980167138?text=' + encodeURIComponent(waText);
+  }
+  saveQuoteList();
+  if ($('quoteListFab')) $('quoteListFab').onclick = () => { renderQuoteModal(); $('quoteListModal').classList.add('open'); };
+  if ($('closeQuoteModalBtn')) $('closeQuoteModalBtn').onclick = () => $('quoteListModal').classList.remove('open');
+  if ($('quoteListModal')) $('quoteListModal').addEventListener('click', e => { if (e.target === $('quoteListModal')) $('quoteListModal').classList.remove('open'); });
+  if ($('clearQuoteListBtn')) $('clearQuoteListBtn').onclick = () => { quoteList = []; saveQuoteList(); renderQuoteModal(); renderProducts(); };
+
+  /* ===== Offer Strip Dismiss ===== */
+  if (safeSessionGet('tics_strip_closed') === '1' && $('offerStrip')) $('offerStrip').style.display = 'none';
+  if ($('closeOfferStripBtn')) $('closeOfferStripBtn').onclick = () => { $('offerStrip').style.display = 'none'; safeSessionSet('tics_strip_closed', '1'); syncStickyHeaderHeight(); };
+
+  /* ===== Bulk / Corporate GST Quotation Modal ===== */
+  const openBulkModal = () => $('bulkQuoteModal').classList.add('open');
+  if ($('openBulkQuoteStripBtn')) $('openBulkQuoteStripBtn').onclick = openBulkModal;
+  if ($('openBulkQuoteHeroBtn')) $('openBulkQuoteHeroBtn').onclick = openBulkModal;
+  if ($('closeBulkQuoteBtn')) $('closeBulkQuoteBtn').onclick = () => $('bulkQuoteModal').classList.remove('open');
+  if ($('bulkQuoteModal')) $('bulkQuoteModal').addEventListener('click', e => { if (e.target === $('bulkQuoteModal')) $('bulkQuoteModal').classList.remove('open'); });
+  if ($('sendBulkQuoteWaBtn')) $('sendBulkQuoteWaBtn').onclick = () => {
+    const nm = $('bqName').value.trim();
+    const co = $('bqCompany').value.trim();
+    const ph = $('bqPhone').value.trim();
+    const itemsTxt = $('bqItems').value.trim();
+    const gst = $('bqGst').checked ? 'Yes (GST Invoice required)' : 'No';
+    if (!itemsTxt) { alert('Please enter the items and quantities you need.'); return; }
+    const msg = `Hello Talha Industrial, Bulk / Corporate Quote Request:\n` +
+      (nm ? `Name: ${nm}\n` : '') + (co ? `Company/Site: ${co}\n` : '') +
+      (ph ? `Phone: ${ph}\n` : '') + `GST Invoice: ${gst}\n\nItems:\n${itemsTxt}`;
+    window.open('https://wa.me/917980167138?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    $('bulkQuoteModal').classList.remove('open');
+  };
+
+  /* ===== PWA Install Prompt + Service Worker ===== */
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if ($('installAppBtn')) $('installAppBtn').classList.add('show');
+  });
+  if ($('installAppBtn')) $('installAppBtn').onclick = async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    try { await deferredInstallPrompt.userChoice; } catch (e) {}
+    deferredInstallPrompt = null;
+    $('installAppBtn').classList.remove('show');
+  };
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  }
+
+  /* ===== Support deep-link ?item=<name> for Share button ===== */
+  const sharedItemParam = (() => { try { return new URLSearchParams(window.location.search).get('item') || ''; } catch (e) { return ''; } })();
 
   loadBannerSlides();
   loadPublicData();

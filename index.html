@@ -1730,10 +1730,10 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     if (/[\u0980-\u09FF]/.test(txt)) return 'bn-IN';
     if (/[\u0900-\u097F]/.test(txt)) return 'hi-IN';
     if (/[\u0600-\u06FF]/.test(txt)) return 'ur-PK';
+    // Hinglish / Roman Hindi uses Latin letters; en-IN sounds far cleaner than hi-IN
     const pref = String(preferredChatLang || '').toLowerCase();
     if (pref.includes('bengali') || pref.includes('bangla')) return 'bn-IN';
-    if (pref.includes('hindi') || pref.includes('hinglish')) return 'hi-IN';
-    if (pref.includes('urdu')) return 'ur-PK';
+    if (pref.includes('hinglish')) return 'en-IN';
     return 'en-IN';
   }
   function pickBestVoice(langCode) {

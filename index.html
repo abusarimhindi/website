@@ -423,6 +423,23 @@ header::after{
 }
 .chat-window.open{opacity:1;visibility:visible;pointer-events:auto}
 .chat-header{background:#12151E;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(250,204,21,0.28)}
+.chat-lang-bar{
+  background:#0E1118;border-bottom:1px solid rgba(250,204,21,0.18);
+  padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.chat-lang-btn{
+  background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.38);color:#FDE047;
+  border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:0.15s ease;
+}
+.chat-lang-btn:hover{background:#FACC15;color:#090A0F}
+.chat-lang-options{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chat-lang-opt{
+  background:#0B0D13;color:#FDE68A;border:1px solid rgba(250,204,21,0.45);
+  border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;
+  transition:0.15s ease;
+}
+.chat-lang-opt:hover{background:linear-gradient(135deg,#FDE047,#F59E0B);color:#090A0F;border-color:#FEF08A}
 .chat-messages{flex:1;padding:12px;overflow-y:auto;background:#0B0D13;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:85%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-line;word-wrap:break-word}
 .msg.bot{background:var(--surface-2);border:1px solid rgba(255,255,255,0.08);color:var(--text);align-self:flex-start}
@@ -992,6 +1009,10 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
       </div>
     </div>
     <button type="button" id="closeChatBtn" style="background:none;border:none;color:#FDE047;font-size:13px;font-weight:700;cursor:pointer">Close</button>
+  </div>
+  <div class="chat-lang-bar">
+    <button type="button" id="chatLangBarBtn" class="chat-lang-btn" aria-label="Choose chat language">🌐 <span id="chatLangLabel">Chat in your language</span></button>
+    <span style="font-size:10.5px;color:#94A3B8">Tap to switch</span>
   </div>
   <div id="chatMessages" class="chat-messages" aria-live="polite">
     <div class="msg bot">Hello! I am the assistant for Talha Industrial &amp; Corporate Solutions. You can ask for rates and availability of any electrical, CCTV, computer, or printer item.</div>
@@ -1644,6 +1665,46 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     const open = $('chatWindow').classList.toggle('open');
     $('chatFab').setAttribute('aria-expanded', String(open));
   };
+
+  let waitingForCustomLang = false;
+  let preferredChatLang = '';
+  if ($('chatLangBarBtn')) {
+    $('chatLangBarBtn').onclick = () => {
+      const box = document.createElement('div');
+      box.className = 'msg bot';
+      const title = document.createElement('div');
+      title.textContent = 'Which language would you like to chat in?';
+      box.appendChild(title);
+      const wrap = document.createElement('div');
+      wrap.className = 'chat-lang-options';
+      ['Bengali', 'Hindi', 'Urdu', 'Hinglish', 'Other (Please type your language)'].forEach(label => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chat-lang-opt';
+        b.textContent = label;
+        b.addEventListener('click', () => {
+          wrap.querySelectorAll('button').forEach(x => { x.disabled = true; x.style.opacity = '0.55'; });
+          b.style.opacity = '1';
+          if (label.startsWith('Other')) {
+            waitingForCustomLang = true;
+            appendChat('Sure! Please type the language you would like to chat in (e.g. Marathi, Tamil, Arabic, English).', 'bot');
+            $('chatInput').placeholder = 'Type your language...';
+            $('chatInput').focus();
+          } else {
+            waitingForCustomLang = false;
+            preferredChatLang = label;
+            if ($('chatLangLabel')) $('chatLangLabel').textContent = label + ' ▾';
+            $('chatInput').value = 'Please reply to me in ' + label + ' from now on.';
+            sendChatMessage();
+          }
+        });
+        wrap.appendChild(b);
+      });
+      box.appendChild(wrap);
+      $('chatMessages').appendChild(box);
+      $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
+    };
+  }
   $('closeChatBtn').onclick = () => { $('chatWindow').classList.remove('open'); $('chatFab').setAttribute('aria-expanded', 'false'); };
   $('heroChatBtn').onclick = () => window.__openChat('Please share product details and best rates');
   window.__openChat = text => { $('chatWindow').classList.add('open'); $('chatFab').setAttribute('aria-expanded', 'true'); $('chatInput').value = text; sendChatMessage(); };
@@ -1671,8 +1732,15 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   }
 
   async function sendChatMessage(inlineMedia) {
-    const text = $('chatInput').value.trim();
+    let text = $('chatInput').value.trim();
     if (!text && !inlineMedia) return;
+    if (waitingForCustomLang && text && !inlineMedia) {
+      waitingForCustomLang = false;
+      preferredChatLang = text;
+      if ($('chatLangLabel')) $('chatLangLabel').textContent = text.slice(0, 18) + ' ▾';
+      $('chatInput').placeholder = 'Type item name or query...';
+      text = 'Please reply to me in ' + text + ' from now on.';
+    }
     $('chatInput').value = '';
     const parts = [];
     const isImg = inlineMedia && inlineMedia.mimeType && inlineMedia.mimeType.startsWith('image/');

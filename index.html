@@ -939,7 +939,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
   <div style="max-width:1180px;margin:22px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:#A3B1C6">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
       <div data-en="© 2026 Talha Industrial &amp; Corporate Solutions. All Rights Reserved." data-bn="© ২০২৬ তালহা ইন্ডাস্ট্রিয়াল অ্যান্ড কর্পোরেট সলিউশনস। সর্বস্বত্ব সংরক্ষিত।">© 2026 Talha Industrial &amp; Corporate Solutions. All Rights Reserved.</div>
-      <button type="button" id="openAdminGateBtn" class="footer-admin-link">Staff login</button>
     </div>
     <div>Website Built &amp; Powered by <strong style="color:#FDE047">Talha Digital Solutions</strong></div>
   </div>
@@ -1004,106 +1003,6 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     <label for="chatInput" class="sr-only">Chat message</label>
     <input id="chatInput" type="text" placeholder="Type item name or query...">
     <button type="button" class="icon-btn" id="sendChatBtn" style="background:linear-gradient(135deg,#FDE047,#F59E0B);color:#090A0F;border:none;font-weight:800">Send</button>
-  </div>
-</div>
-
-<div id="adminModal" class="admin-modal" role="dialog" aria-modal="true" aria-label="Admin control panel">
-  <div class="admin-box">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <strong style="font-size:18px;color:#FDE047">Website Admin Control Panel</strong>
-      <button type="button" id="closeAdminBtn" style="background:#161923;color:#F8FAFC;border:1px solid rgba(255,255,255,0.16);padding:6px 12px;border-radius:8px;font-weight:bold;cursor:pointer">Close</button>
-    </div>
-
-    <div id="adminLoginGate">
-      <div class="admin-gate-note">
-        <strong>Ye purana shared-password panel band kar diya gaya hai.</strong>
-        Admin kaam ab isi website ke password se nahi hota. Admin page Apps Script deployment ke aakhir mein <code>?page=admin</code> laga kar khulta hai, aur access sirf tumhare Google account se milta hai (server par ADMIN_EMAILS check). Agar tumhe staff login chahiye to wahi link use karo, ye darwaza ab kaam nahi karega.
-      </div>
-      <label for="adminPasswordInput" style="font-size:12.5px;font-weight:700;color:#CBD5E1">Admin password</label>
-      <input id="adminPasswordInput" class="inp" type="password" placeholder="Admin password" autocomplete="current-password" style="margin-top:4px">
-      <button type="button" class="btn-primary" id="adminLoginBtn" style="width:100%;margin-top:8px">Unlock Panel</button>
-      <div id="adminLoginStatus" role="status" aria-live="polite"></div>
-    </div>
-
-    <div id="adminContentBox" class="hidden">
-      <div class="admin-scope-banner">
-        Reminder: this session uses a shared password only. Anyone holding that password can edit products, banners, offers and read customer chat history.
-      </div>
-      <div class="admin-tabs">
-        <button type="button" class="admin-tab active" data-tab="tab-prod">Product Photos &amp; Specs</button>
-        <button type="button" class="admin-tab" data-tab="tab-banner">Banner Slider Images</button>
-        <button type="button" class="admin-tab" data-tab="tab-post">Add Offer Post</button>
-        <button type="button" class="admin-tab" data-tab="tab-chats">Customer Chat History</button>
-      </div>
-
-      <div id="tab-prod" class="admin-sec">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-          <label for="admProdSelect" style="font-size:12.5px;font-weight:700;color:#CBD5E1">Select Product from Inventory:</label>
-          <div id="admLegendCounts" class="adm-legend"></div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <label for="admStatusFilter" class="sr-only">Filter by completion status</label>
-          <select id="admStatusFilter" class="inp" style="width:205px;flex-shrink:0;font-weight:700;color:#FDE047">
-            <option value="all">Filter: All Items</option>
-            <option value="done">✅ Spec + Photo Done</option>
-            <option value="partial">🟡 Partial (Spec or Photo)</option>
-            <option value="pending">⚪ Pending (Empty)</option>
-          </select>
-          <select id="admProdSelect" class="inp" style="flex:1;min-width:220px"></select>
-        </div>
-
-        <button type="button" class="btn-primary" id="aiGenSpecsBtn" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#FFFFFF;font-size:12.5px;margin-bottom:10px">Auto-Generate Specs &amp; Bengali</button>
-        <input id="admNameBn" class="inp" type="text" placeholder="Bengali Product Name (বাংলা নাম)">
-        <textarea id="admDescEn" class="inp" rows="5" placeholder="English Specifications &amp; Features"></textarea>
-        <textarea id="admDescBn" class="inp" rows="5" placeholder="Bengali Specifications (বাংলা বিবরণ)"></textarea>
-
-        <div class="mm-spec-note">
-          <strong>License Warning:</strong> Upload only owned/licensed photos. Third-party web images require manual usage-rights &amp; attribution verification before publishing.
-        </div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
-          <label style="font-size:12.5px;font-weight:700;color:#CBD5E1">Product Photos (<span id="admPhotoCount">0</span>/5):</label>
-          <label for="admProdImgs" class="btn-add-photo">+ Add Photo(s)</label>
-          <input id="admProdImgs" type="file" accept="image/*" multiple class="hidden">
-        </div>
-        <div id="admGalleryPreview" class="adm-gallery"></div>
-        <div id="adminImgNotice" role="status" aria-live="polite"></div>
-
-        <div style="display:flex;gap:8px">
-          <button type="button" class="btn-primary" id="saveProdDetBtn" style="flex:1">Save Product Details</button>
-          <button type="button" class="btn-primary" id="deleteProdItemBtn" style="background:#dc2626;color:white;padding:11px 14px">Delete Item</button>
-        </div>
-        <div id="admProdStatus" role="status" style="font-size:13px;font-weight:700;margin-top:8px"></div>
-      </div>
-
-      <div id="tab-banner" class="admin-sec hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <label style="font-size:12.5px;font-weight:700;color:#CBD5E1">Top Banner Slides (<span id="admBannerCount">0</span>/8):</label>
-          <label for="admBannerImgs" class="btn-add-photo">+ Add Banner Photo(s)</label>
-          <input id="admBannerImgs" type="file" accept="image/*" multiple class="hidden">
-        </div>
-        <div id="admBannerPreview" class="adm-gallery"></div>
-        <button type="button" class="btn-primary" id="saveBannerSlidesBtn" style="width:100%">Save &amp; Sync Banner Slides to Sheet</button>
-        <div id="admBannerStatus" role="status" style="font-size:13px;font-weight:700;margin-top:8px"></div>
-      </div>
-
-      <div id="tab-post" class="admin-sec hidden">
-        <input id="admPostTitle" class="inp" type="text" placeholder="Offer / Banner Title">
-        <textarea id="admPostDesc" class="inp" rows="3" placeholder="Offer Details..."></textarea>
-        <input id="admPostImg" type="file" accept="image/*" class="inp">
-        <button type="button" class="btn-primary" id="publishPostBtn" style="width:100%">Publish Offer</button>
-        <div id="admPostStatus" role="status" style="font-size:13px;font-weight:700;margin-top:8px"></div>
-        <div style="margin-top:16px;border-top:1px solid rgba(255,255,255,0.08);padding-top:12px">
-          <strong style="font-size:13px;display:block;margin-bottom:8px;color:#FDE047">Published Offers:</strong>
-          <div id="adminPostsList" style="max-height:220px;overflow-y:auto"></div>
-        </div>
-      </div>
-
-      <div id="tab-chats" class="admin-sec hidden">
-        <button type="button" class="btn-primary" id="loadChatsBtn" style="margin-bottom:10px;font-size:12.5px">Refresh Chat Logs</button>
-        <div id="adminChatsList" style="max-height:320px;overflow-y:auto"></div>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -1207,39 +1106,6 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   let categoryRowsVisible = {};
   let activeCategoryFilter = 'all';
   let activeBrandFilter = 'all';
-
-  function lockAndClearAdminPanel() {
-    adminPassword = '';
-    $('adminModal').classList.remove('open');
-    $('adminContentBox').classList.add('hidden');
-    $('adminLoginGate').classList.remove('hidden');
-    if ($('adminPasswordInput')) $('adminPasswordInput').value = '';
-    if ($('adminLoginStatus')) $('adminLoginStatus').textContent = '';
-    if ($('adminChatsList')) $('adminChatsList').innerHTML = '';
-    if ($('admGalleryPreview')) $('admGalleryPreview').innerHTML = '';
-    currentAdminImages = [];
-    if ($('admProdSelect')) $('admProdSelect').value = '';
-    if ($('admNameBn')) $('admNameBn').value = '';
-    if ($('admDescEn')) $('admDescEn').value = '';
-    if ($('admDescBn')) $('admDescBn').value = '';
-    if ($('openAdminGateBtn')) { try { $('openAdminGateBtn').focus({ preventScroll: true }); } catch (e) {} }
-  }
-  $('closeAdminBtn').onclick = lockAndClearAdminPanel;
-
-  const ADMIN_PANEL_URL = WEB_APP_URL + '?page=admin';
-  function openAdminGate() {
-    $('adminModal').classList.add('open');
-    $('adminContentBox').classList.add('hidden');
-    $('adminLoginGate').classList.remove('hidden');
-    if ($('adminPasswordInput')) { $('adminPasswordInput').value = ''; $('adminPasswordInput').disabled = true; $('adminPasswordInput').style.display = 'none'; }
-    if ($('adminLoginBtn')) { $('adminLoginBtn').disabled = true; $('adminLoginBtn').style.display = 'none'; }
-    const lbl = document.querySelector('label[for="adminPasswordInput"]');
-    if (lbl) lbl.style.display = 'none';
-    if ($('adminLoginStatus')) {
-      $('adminLoginStatus').textContent = 'Disabled. Admin page: ' + ADMIN_PANEL_URL;
-    }
-  }
-  $('openAdminGateBtn').onclick = openAdminGate;
 
   (function initExpandableSearch() {
     const wrap = $('searchInputWrap');
@@ -1520,7 +1386,6 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       $('prodDetailModal').classList.remove('open');
       $('zoomModal').classList.remove('open');
       $('chatWindow').classList.remove('open');
-      if ($('adminModal').classList.contains('open')) lockAndClearAdminPanel();
     }
   });
 
@@ -1864,69 +1729,6 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       };
       mediaRecorder.start(); $('voiceBtn').classList.add('recording');
     } catch (e) { alert('Microphone access denied or unsupported.'); }
-  };
-
-  document.querySelectorAll('.admin-tab').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.admin-sec').forEach(s => s.classList.add('hidden'));
-      btn.classList.add('active'); $(btn.getAttribute('data-tab')).classList.remove('hidden');
-    };
-  });
-
-  function getProdState(p) {
-    const hasSpec = Boolean((p.descEn && p.descEn.trim()) || (p.descBn && p.descBn.trim()));
-    const hasImg = Array.isArray(p.images) && p.images.some(safeImgSrc);
-    return (hasSpec && hasImg) ? 'done' : (hasSpec || hasImg ? 'partial' : 'pending');
-  }
-  function populateAdminSelect() {
-    const f = $('admStatusFilter').value || 'all';
-    let d = 0, pa = 0, pe = 0;
-    allProducts.forEach(p => { const s = getProdState(p); if (s === 'done') d++; else if (s === 'partial') pa++; else pe++; });
-    $('admLegendCounts').innerHTML = `<span class="adm-badge done">✅ Done: ${d}</span><span class="adm-badge partial">🟡 Partial: ${pa}</span><span class="adm-badge pending">⚪ Pending: ${pe}</span>`;
-    $('admProdSelect').innerHTML = allProducts.filter(p => f === 'all' || getProdState(p) === f).map(p => {
-      const s = getProdState(p), ic = s === 'done' ? '✅' : (s === 'partial' ? '🟡' : '⚪');
-      return `<option value="${esc(p.name)}">${ic} ${esc(p.name)}${p.brand ? ' (' + esc(p.brand) + ')' : ''}</option>`;
-    }).join('');
-    loadAdminForm();
-  }
-  function loadAdminForm() {
-    const prod = allProducts.find(p => p.name === $('admProdSelect').value);
-    $('admNameBn').value = prod ? (prod.nameBn || '') : '';
-    $('admDescEn').value = prod ? (prod.descEn || '') : '';
-    $('admDescBn').value = prod ? (prod.descBn || '') : '';
-    currentAdminImages = (prod && Array.isArray(prod.images)) ? [...prod.images] : [];
-    renderAdminGallery();
-  }
-  function renderAdminGallery() {
-    $('admPhotoCount').textContent = currentAdminImages.length;
-    $('admGalleryPreview').innerHTML = currentAdminImages.length
-      ? currentAdminImages.map((s, i) => {
-          const ok = safeImgSrc(s);
-          return `<div class="adm-thumb">${ok ? `<img src="${ok}" referrerpolicy="no-referrer" alt="Photo ${i + 1}">` : '<span style="font-size:10px;color:#F87171;padding:4px;display:block">bad src</span>'}<button type="button" class="adm-thumb-del" onclick="window.__rmImg(${i})">x</button></div>`;
-        }).join('')
-      : '<span style="font-size:12.5px;color:#A3B1C6">No photos added yet.</span>';
-    showImgNotice(currentAdminImages);
-  }
-  window.__rmImg = i => { currentAdminImages.splice(i, 1); renderAdminGallery(); };
-  $('admProdSelect').onchange = loadAdminForm;
-  $('admStatusFilter').onchange = populateAdminSelect;
-
-  function compressImage(file, maxW = 700, quality = 0.72) {
-    return new Promise(res => {
-      const r = new FileReader(); r.onload = e => {
-        const im = new Image(); im.onload = () => {
-          const c = document.createElement('canvas'), sc = Math.min(1, maxW / im.width);
-          c.width = im.width * sc; c.height = im.height * sc;
-          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-          res(c.toDataURL('image/jpeg', quality));
-        }; im.src = e.target.result;
-      }; r.readAsDataURL(file);
-    });
-  }
-  $('admProdImgs').onchange = async e => {
-    for (const f of Array.from(e.target.files || [])) { if (currentAdminImages.length < 5) currentAdminImages.push(await compressImage(f)); }
-    renderAdminGallery(); e.target.value = '';
   };
 
   loadBannerSlides();

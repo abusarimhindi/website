@@ -1988,9 +1988,12 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     if (!box) return;
     if (!quoteList.length) {
       box.innerHTML = '<div style="text-align:center;color:#94A3B8;padding:18px 0;font-size:13px">Your list is empty. Tap "+ Add to List" on any item!</div>';
-      if ($('sendQuoteWaBtn')) $('sendQuoteWaBtn').href = 'https://wa.me/917980167138';
+      if ($('sendQuoteWaBtn')) { $('sendQuoteWaBtn').style.display = 'none'; $('sendQuoteWaBtn').href = '#'; }
+      if ($('clearQuoteListBtn')) $('clearQuoteListBtn').style.display = 'none';
       return;
     }
+    if ($('sendQuoteWaBtn')) $('sendQuoteWaBtn').style.display = '';
+    if ($('clearQuoteListBtn')) $('clearQuoteListBtn').style.display = '';
     box.innerHTML = quoteList.map((it, idx) =>
       `<div class="q-item"><span style="flex:1;color:#F8FAFC">${esc(it.name)}</span>` +
       `<div class="q-qty-wrap"><button type="button" class="q-qty-btn" data-qact="dec" data-qi="${idx}">-</button>` +
@@ -2019,7 +2022,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   if ($('quoteListFab')) $('quoteListFab').onclick = () => { renderQuoteModal(); $('quoteListModal').classList.add('open'); };
   if ($('closeQuoteModalBtn')) $('closeQuoteModalBtn').onclick = () => $('quoteListModal').classList.remove('open');
   if ($('quoteListModal')) $('quoteListModal').addEventListener('click', e => { if (e.target === $('quoteListModal')) $('quoteListModal').classList.remove('open'); });
-  if ($('clearQuoteListBtn')) $('clearQuoteListBtn').onclick = () => { quoteList = []; saveQuoteList(); renderQuoteModal(); renderProducts(); };
+  if ($('clearQuoteListBtn')) $('clearQuoteListBtn').onclick = () => { quoteList = []; saveQuoteList(); renderQuoteModal(); renderProducts(); $('quoteListModal').classList.remove('open'); };
 
   /* ===== Offer Strip Dismiss ===== */
   if (safeSessionGet('tics_strip_closed') === '1' && $('offerStrip')) $('offerStrip').style.display = 'none';

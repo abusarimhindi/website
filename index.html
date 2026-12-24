@@ -378,7 +378,13 @@ header::after{
 .video-stage-wrap{width:100%;max-width:980px;margin:0 auto 28px}
 .video-stage-card{background:var(--surface);border:1.5px solid rgba(250,204,21,0.38);border-radius:16px;overflow:hidden;box-shadow:0 14px 38px rgba(0,0,0,0.45)}
 .video-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#090A0F;overflow:hidden}
-.video-frame-wrap iframe,.video-frame-wrap #ytPlaylistPlayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-frame-wrap iframe,.video-frame-wrap #ytPlaylistPlayer{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.video-click-shield{position:absolute;inset:0;z-index:1;cursor:pointer;background:transparent}
+.video-controls-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#090A0F;border-top:1px solid rgba(250,204,21,0.18)}
+.video-ctrl-btn{background:rgba(255,255,255,0.08);color:#F8FAFC;border:1px solid rgba(255,255,255,0.14);border-radius:8px;min-width:34px;height:32px;padding:0 9px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.video-ctrl-btn:hover{background:rgba(250,204,21,0.22);border-color:rgba(250,204,21,0.5);color:#FDE047}
+.video-progress-wrap{flex:1;height:8px;background:rgba(255,255,255,0.14);border-radius:999px;cursor:pointer;overflow:hidden;position:relative}
+.video-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#facc15);border-radius:999px;transition:width 0.2s linear}
 .video-poster{position:absolute;inset:0;z-index:2;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#090A0F}
 .video-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.76);transition:transform 0.35s ease,filter 0.3s ease}
 .video-poster:hover img{transform:scale(1.03);filter:brightness(0.62)}
@@ -1830,19 +1836,30 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     if (!sec || !wrap || !validVids.length) return;
     let curIdx = 0;
     let player = null;
+    let isPlaying = false;
+    let isMuted = false;
+    let progressTimer = null;
     const first = validVids[0];
     const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(first.videoId)}/hqdefault.jpg`;
 
     sec.classList.remove('hidden');
     wrap.innerHTML =
-      `<article class="video-stage-card">` +
+      `<article class="video-stage-card" id="videoStageCard">` +
         `<div class="video-frame-wrap">` +
           `<div id="ytPlaylistPlayer"></div>` +
+          `<div id="videoClickShield" class="video-click-shield" aria-label="Play or pause video"></div>` +
           `<div id="videoPosterOverlay" class="video-poster" role="button" tabindex="0" aria-label="Play video">` +
             `<img src="${thumbUrl}" alt="${esc(first.title)}" loading="lazy">` +
             `<div class="video-poster-scrim"></div>` +
             `<div class="video-play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>` +
           `</div>` +
+        `</div>` +
+        `<div class="video-controls-bar hidden" id="vidControlsBar">` +
+          `<button type="button" class="video-ctrl-btn" id="vidPlayPauseBtn" aria-label="Play or Pause">⏸</button>` +
+          `<div class="video-progress-wrap" id="vidProgressWrap" title="Seek"><div class="video-progress-fill" id="vidProgressFill"></div></div>` +
+          `<button type="button" class="video-ctrl-btn" id="vidMuteBtn" aria-label="Mute or Unmute">🔊</button>` +
+          (validVids.length > 1 ? `<button type="button" class="video-ctrl-btn" id="vidNextBtn" aria-label="Next Video" title="Next">⏭</button>` : '') +
+          `<button type="button" class="video-ctrl-btn" id="vidFsBtn" aria-label="Fullscreen" title="Fullscreen">⛶</button>` +
         `</div>` +
         `<div class="video-body">` +
           `<div class="video-title" id="activeVideoTitle">${esc(first.title)}</div>` +
@@ -1857,9 +1874,42 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       if ($('activeVideoDate')) $('activeVideoDate').textContent = v.date || '';
     };
 
+    const syncPlayBtn = () => {
+      if ($('vidPlayPauseBtn')) $('vidPlayPauseBtn').textContent = isPlaying ? '⏸' : '▶';
+    };
+
+    const playNextVideo = () => {
+      if (!player) return;
+      curIdx = (curIdx + 1) % validVids.length;
+      updateMeta(curIdx);
+      if ($('vidProgressFill')) $('vidProgressFill').style.width = '0%';
+      try { player.loadVideoById(validVids[curIdx].videoId); } catch (e) {}
+    };
+
+    const togglePlay = () => {
+      if (!player) { startPlayback(); return; }
+      try {
+        if (isPlaying) player.pauseVideo();
+        else player.playVideo();
+      } catch (e) {}
+    };
+
+    const startProgressLoop = () => {
+      if (progressTimer) clearInterval(progressTimer);
+      progressTimer = setInterval(() => {
+        if (!player || !isPlaying || typeof player.getDuration !== 'function') return;
+        const dur = Number(player.getDuration()) || 0;
+        const cur = Number(player.getCurrentTime()) || 0;
+        if (dur > 0 && $('vidProgressFill')) {
+          $('vidProgressFill').style.width = Math.min(100, (cur / dur) * 100).toFixed(2) + '%';
+        }
+      }, 300);
+    };
+
     const startPlayback = async () => {
       const overlay = $('videoPosterOverlay');
       if (overlay) overlay.style.display = 'none';
+      if ($('vidControlsBar')) $('vidControlsBar').classList.remove('hidden');
       const YT = await loadYouTubeApi_();
       if (player) {
         try { player.playVideo(); } catch (e) {}
@@ -1870,20 +1920,30 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         videoId: validVids[curIdx].videoId,
         playerVars: {
           autoplay: 1,
+          controls: 0,
+          disablekb: 1,
           rel: 0,
           iv_load_policy: 3,
           playsinline: 1,
-          fs: 1,
+          fs: 0,
           color: 'white'
         },
         events: {
+          onReady: () => {
+            isPlaying = true;
+            syncPlayBtn();
+            startProgressLoop();
+          },
           onStateChange: (ev) => {
-            if (ev.data === YT.PlayerState.ENDED) {
-              curIdx = (curIdx + 1) % validVids.length;
-              updateMeta(curIdx);
-              try {
-                player.loadVideoById(validVids[curIdx].videoId);
-              } catch (e) {}
+            if (ev.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              syncPlayBtn();
+              startProgressLoop();
+            } else if (ev.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              syncPlayBtn();
+            } else if (ev.data === YT.PlayerState.ENDED) {
+              playNextVideo();
             }
           }
         }
@@ -1898,6 +1958,38 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
           e.preventDefault();
           startPlayback();
         }
+      });
+    }
+    if ($('videoClickShield')) $('videoClickShield').addEventListener('click', togglePlay);
+    if ($('vidPlayPauseBtn')) $('vidPlayPauseBtn').addEventListener('click', togglePlay);
+    if ($('vidNextBtn')) $('vidNextBtn').addEventListener('click', playNextVideo);
+    if ($('vidMuteBtn')) {
+      $('vidMuteBtn').addEventListener('click', () => {
+        if (!player) return;
+        try {
+          if (isMuted) { player.unMute(); isMuted = false; $('vidMuteBtn').textContent = '🔊'; }
+          else { player.mute(); isMuted = true; $('vidMuteBtn').textContent = '🔇'; }
+        } catch (e) {}
+      });
+    }
+    if ($('vidProgressWrap')) {
+      $('vidProgressWrap').addEventListener('click', (e) => {
+        if (!player || typeof player.getDuration !== 'function') return;
+        const rect = $('vidProgressWrap').getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const dur = Number(player.getDuration()) || 0;
+        if (dur > 0) {
+          player.seekTo(dur * ratio, true);
+          if ($('vidProgressFill')) $('vidProgressFill').style.width = (ratio * 100).toFixed(2) + '%';
+        }
+      });
+    }
+    if ($('vidFsBtn')) {
+      $('vidFsBtn').addEventListener('click', () => {
+        const card = $('videoStageCard');
+        if (!card) return;
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        else if (card.requestFullscreen) card.requestFullscreen().catch(() => {});
       });
     }
   }

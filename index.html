@@ -801,6 +801,8 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
 }
 .q-item:last-child{border-bottom:none}
 .q-qty-wrap{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.q-qty-inp{width:54px;height:28px;text-align:center;font-weight:800;font-size:13.5px;border:1px solid rgba(250,204,21,0.45);border-radius:6px;background:#0D0F16;color:#F8FAFC;padding:2px 4px;-moz-appearance:textfield}
+.q-qty-inp::-webkit-outer-spin-button,.q-qty-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .q-qty-btn{
   width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);
   background:#1E2230;color:#FDE047;font-weight:900;cursor:pointer;line-height:1;padding:0;
@@ -1838,6 +1840,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     let player = null;
     let isPlaying = false;
     let isMuted = false;
+    let hasStarted = false;
+    let userPaused = false;
+    let autoPausedByScroll = false;
     let progressTimer = null;
     const first = validVids[0];
     const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(first.videoId)}/hqdefault.jpg`;
@@ -1889,8 +1894,15 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     const togglePlay = () => {
       if (!player) { startPlayback(); return; }
       try {
-        if (isPlaying) player.pauseVideo();
-        else player.playVideo();
+        if (isPlaying) {
+          userPaused = true;
+          autoPausedByScroll = false;
+          player.pauseVideo();
+        } else {
+          userPaused = false;
+          autoPausedByScroll = false;
+          player.playVideo();
+        }
       } catch (e) {}
     };
 
@@ -1907,6 +1919,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     };
 
     const startPlayback = async () => {
+      hasStarted = true;
+      userPaused = false;
+      autoPausedByScroll = false;
       const overlay = $('videoPosterOverlay');
       if (overlay) overlay.style.display = 'none';
       if ($('vidControlsBar')) $('vidControlsBar').classList.remove('hidden');
@@ -1991,6 +2006,28 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
         else if (card.requestFullscreen) card.requestFullscreen().catch(() => {});
       });
+    }
+
+    // Auto-pause when scrolled out of view & auto-resume when scrolled back
+    const stageCard = $('videoStageCard');
+    if (stageCard && 'IntersectionObserver' in window) {
+      const vidObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!player || !hasStarted || document.fullscreenElement) return;
+          if (entry.intersectionRatio < 0.25) {
+            if (isPlaying) {
+              autoPausedByScroll = true;
+              try { player.pauseVideo(); } catch (e) {}
+            }
+          } else if (entry.intersectionRatio >= 0.35) {
+            if (autoPausedByScroll && !userPaused) {
+              autoPausedByScroll = false;
+              try { player.playVideo(); } catch (e) {}
+            }
+          }
+        });
+      }, { threshold: [0, 0.25, 0.35, 0.6] });
+      vidObserver.observe(stageCard);
     }
   }
 
@@ -2220,10 +2257,15 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     }
     if ($('sendQuoteWaBtn')) $('sendQuoteWaBtn').style.display = '';
     if ($('clearQuoteListBtn')) $('clearQuoteListBtn').style.display = '';
+    const refreshQuoteWaLink = () => {
+      const lines = quoteList.map((it, i) => `${i + 1}) ${it.name} — Qty: ${Math.max(1, Number(it.qty) || 1)}`).join('\n');
+      const waText = `Hello Talha Industrial, please quote best rates for:\n\n${lines}\n\n(Sent via talhasolutions.com)`;
+      if ($('sendQuoteWaBtn')) $('sendQuoteWaBtn').href = 'https://wa.me/917980167138?text=' + encodeURIComponent(waText);
+    };
     box.innerHTML = quoteList.map((it, idx) =>
       `<div class="q-item"><span style="flex:1;color:#F8FAFC">${esc(it.name)}</span>` +
       `<div class="q-qty-wrap"><button type="button" class="q-qty-btn" data-qact="dec" data-qi="${idx}">-</button>` +
-      `<span style="min-width:18px;text-align:center;font-weight:800">${Number(it.qty) || 1}</span>` +
+      `<input type="number" class="q-qty-inp" min="1" step="1" inputmode="numeric" value="${Math.max(1, Number(it.qty) || 1)}" data-qinp="${idx}" aria-label="Quantity">` +
       `<button type="button" class="q-qty-btn" data-qact="inc" data-qi="${idx}">+</button>` +
       `<button type="button" class="q-del-btn" data-qact="del" data-qi="${idx}">✕</button></div></div>`
     ).join('');
@@ -2232,7 +2274,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         const i = Number(b.getAttribute('data-qi'));
         const act = b.getAttribute('data-qact');
         if (!quoteList[i]) return;
-        if (act === 'inc') quoteList[i].qty = (Number(quoteList[i].qty) || 1) + 1;
+        if (act === 'inc') quoteList[i].qty = Math.max(1, (Number(quoteList[i].qty) || 1) + 1);
         else if (act === 'dec') { quoteList[i].qty = Math.max(1, (Number(quoteList[i].qty) || 1) - 1); }
         else if (act === 'del') { quoteList.splice(i, 1); }
         saveQuoteList();
@@ -2240,9 +2282,28 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         renderProducts();
       });
     });
-    const lines = quoteList.map((it, i) => `${i + 1}) ${it.name} — Qty: ${Number(it.qty) || 1}`).join('\n');
-    const waText = `Hello Talha Industrial, please quote best rates for:\n\n${lines}\n\n(Sent via talhasolutions.com)`;
-    if ($('sendQuoteWaBtn')) $('sendQuoteWaBtn').href = 'https://wa.me/917980167138?text=' + encodeURIComponent(waText);
+    box.querySelectorAll('input[data-qinp]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const i = Number(inp.getAttribute('data-qinp'));
+        if (!quoteList[i]) return;
+        const raw = Math.floor(Number(inp.value) || 0);
+        if (raw >= 1) {
+          quoteList[i].qty = raw;
+          saveQuoteList();
+          refreshQuoteWaLink();
+        }
+      });
+      inp.addEventListener('blur', () => {
+        const i = Number(inp.getAttribute('data-qinp'));
+        if (!quoteList[i]) return;
+        const clean = Math.max(1, Math.floor(Number(inp.value) || 1));
+        quoteList[i].qty = clean;
+        inp.value = clean;
+        saveQuoteList();
+        refreshQuoteWaLink();
+      });
+    });
+    refreshQuoteWaLink();
   }
   saveQuoteList();
   if ($('quoteListFab')) $('quoteListFab').onclick = () => { renderQuoteModal(); $('quoteListModal').classList.add('open'); };

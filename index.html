@@ -10,39 +10,20 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://talhasolutions.com/">
 <meta property="og:url" content="https://talhasolutions.com/">
+<meta property="og:site_name" content="Talha Industrial &amp; Corporate Solutions">
 <meta property="og:title" content="Talha Industrial &amp; Corporate Solutions — Retail Electric Shop in Garden Reach, Kolkata">
 <meta property="og:description" content="Walk-in Retail &amp; Wholesale Electric, CCTV &amp; IT Shop at S-154/A, S. A. Farooquie Road, Near Killkhana More, Garden Reach / Matiabruj, Kolkata-700018. Single piece to bulk orders available.">
+<meta property="og:image" content="https://talhasolutions.com/og-cover.jpg">
+<meta property="og:image:secure_url" content="https://talhasolutions.com/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-  <!-- Event snippet for Click to call conversion page
-In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
-<script>
-function gtag_report_conversion(url) {
-  var callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location = url;
-    }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-621230749/CDINCM6Ey9UdEJ31nKgC',
-      'value': 1.0,
-      'currency': 'INR',
-      'event_callback': callback
-  });
-  return false;
-}
-</script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=AW-621230749"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-  <!-- Event snippet for Contact conversion page -->
-<script>
-  gtag('event', 'conversion', {'send_to': 'AW-621230749/qUxuCIOcv5YdEJ31nKgC'});
-</script>
+<meta name="twitter:title" content="Talha Industrial &amp; Corporate Solutions — Electric Shop in Garden Reach">
+<meta name="twitter:description" content="Retail &amp; Wholesale Electric, CCTV &amp; IT Shop at S-154/A, S. A. Farooquie Road, Near Killkhana More, Kolkata-700018.">
+<meta name="twitter:image" content="https://talhasolutions.com/og-cover.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Crect x='4' y='4' width='272' height='272' rx='22' fill='%23F7E4A6' stroke='%23593515' stroke-width='8'/%3E%3Ccircle cx='144' cy='42' r='13' fill='%23BA8D2C'/%3E%3Cline x1='52' y1='110' x2='196' y2='70' stroke='%23BA8D2C' stroke-width='20' stroke-linecap='round'/%3E%3Cline x1='74' y1='96' x2='74' y2='196' stroke='%23997023' stroke-width='20' stroke-linecap='round'/%3E%3Cline x1='52' y1='174' x2='208' y2='130' stroke='%23997023' stroke-width='20' stroke-linecap='round'/%3E%3Cline x1='190' y1='124' x2='190' y2='218' stroke='%237A481D' stroke-width='20' stroke-linecap='round'/%3E%3Cline x1='70' y1='242' x2='212' y2='202' stroke='%237A481D' stroke-width='20' stroke-linecap='round'/%3E%3Cline x1='144' y1='70' x2='126' y2='236' stroke='%23006B6B' stroke-width='20' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -1657,10 +1638,19 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     if ($('prodDetailShareBtn')) {
       $('prodDetailShareBtn').onclick = async () => {
         const shareUrl = 'https://talhasolutions.com/?item=' + encodeURIComponent(prod.name);
-        const shareText = prod.name + (prod.brand ? ' (' + prod.brand + ')' : '') + ' — Talha Industrial & Corporate Solutions';
+        const titleLine = prod.name + (prod.brand ? ' (' + prod.brand + ')' : '');
+        const cleanDesc = String(prod.description || prod.specs || '')
+          .replace(/\*\*/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 180);
+        const fullMsg = `*${titleLine}*\n` +
+          (cleanDesc ? `${cleanDesc}${cleanDesc.length >= 180 ? '...' : ''}\n\n` : '\n') +
+          `Best rate & full specs:\n${shareUrl}\n\n` +
+          `Talha Industrial & Corporate Solutions\nPh: 7980167138 / 9804806515 | 033 2489 6515`;
         try {
-          if (navigator.share) { await navigator.share({ title: shareText, text: shareText, url: shareUrl }); }
-          else { await navigator.clipboard.writeText(shareUrl); $('prodDetailShareBtn').textContent = '✓ Copied!'; setTimeout(() => { $('prodDetailShareBtn').textContent = '🔗 Share'; }, 1500); }
+          if (navigator.share) { await navigator.share({ title: titleLine, text: fullMsg }); }
+          else { await navigator.clipboard.writeText(fullMsg); $('prodDetailShareBtn').textContent = '✓ Copied!'; setTimeout(() => { $('prodDetailShareBtn').textContent = '🔗 Share'; }, 1600); }
         } catch (e) {}
       };
     }

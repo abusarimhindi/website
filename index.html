@@ -1253,26 +1253,39 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
       <strong id="shareModalTitle" style="font-size:16px;color:#FDE047">🔗 Share Product</strong>
       <button type="button" id="closeShareModalBtn" class="prod-detail-close">Close</button>
     </div>
-    <div id="shareProdNamePreview" style="font-size:13.5px;color:#E2E8F0;font-weight:700;margin-bottom:12px;line-height:1.4"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <a id="shareWaBtn" href="#" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;text-decoration:none;border-radius:10px;padding:11px 12px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px">
-        <svg style="width:18px;height:18px;fill:currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.92 9.85zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+    <div id="shareProdNamePreview" style="font-size:13.5px;color:#E2E8F0;font-weight:700;margin-bottom:14px;line-height:1.4"></div>
+    <div style="display:flex;justify-content:space-around;align-items:flex-start;gap:8px;flex-wrap:wrap;padding:6px 0 4px">
+      <a id="shareWaBtn" href="#" target="_blank" rel="noopener" title="Share on WhatsApp" aria-label="Share on WhatsApp" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;color:#CBD5E1;font-size:11px;font-weight:700">
+        <span style="width:50px;height:50px;border-radius:999px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(22,163,74,0.35)">
+          <svg style="width:24px;height:24px;fill:currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.92 9.85zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+        </span>
         WhatsApp
       </a>
-      <a id="shareTgBtn" href="#" target="_blank" rel="noopener" style="background:#0088cc;color:#fff;text-decoration:none;border-radius:10px;padding:11px 12px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px">
-        <svg style="width:18px;height:18px;fill:currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      <a id="shareTgBtn" href="#" target="_blank" rel="noopener" title="Share on Telegram" aria-label="Share on Telegram" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;color:#CBD5E1;font-size:11px;font-weight:700">
+        <span style="width:50px;height:50px;border-radius:999px;background:#0088cc;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,136,204,0.35)">
+          <svg style="width:23px;height:23px;fill:currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        </span>
         Telegram
       </a>
-      <a id="shareFbBtn" href="#" target="_blank" rel="noopener" style="background:#1877f2;color:#fff;text-decoration:none;border-radius:10px;padding:11px 12px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px">
-        <svg style="width:18px;height:18px;fill:currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+      <a id="shareFbBtn" href="#" target="_blank" rel="noopener" title="Share on Facebook" aria-label="Share on Facebook" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;color:#CBD5E1;font-size:11px;font-weight:700">
+        <span style="width:50px;height:50px;border-radius:999px;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(24,119,242,0.35)">
+          <svg style="width:24px;height:24px;fill:currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+        </span>
         Facebook
       </a>
-      <a id="shareTwBtn" href="#" target="_blank" rel="noopener" style="background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,0.28);text-decoration:none;border-radius:10px;padding:11px 12px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px">
-        <svg style="width:16px;height:16px;fill:currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.126L22.75 22h-6.55l-5.13-6.71L5.2 22H1.94l7.6-8.69L1.5 2h6.72l4.64 6.13L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg>
-        Twitter / X
+      <a id="shareTwBtn" href="#" target="_blank" rel="noopener" title="Share on X / Twitter" aria-label="Share on X / Twitter" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;color:#CBD5E1;font-size:11px;font-weight:700">
+        <span style="width:50px;height:50px;border-radius:999px;background:#111827;color:#fff;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,0.4)">
+          <svg style="width:20px;height:20px;fill:currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.126L22.75 22h-6.55l-5.13-6.71L5.2 22H1.94l7.6-8.69L1.5 2h6.72l4.64 6.13L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg>
+        </span>
+        X / Twitter
       </a>
+      <button type="button" id="shareCopyAllBtn" title="Copy Message & Link" aria-label="Copy Message and Link" style="background:none;border:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#FDE047;font-size:11px;font-weight:700;font-family:inherit">
+        <span style="width:50px;height:50px;border-radius:999px;background:rgba(250,204,21,0.16);color:#FDE047;border:1.5px solid rgba(250,204,21,0.55);display:flex;align-items:center;justify-content:center">
+          <svg style="width:22px;height:22px;fill:currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+        </span>
+        <span id="shareCopyLbl">Copy</span>
+      </button>
     </div>
-    <button type="button" id="shareCopyAllBtn" class="btn-outline" style="width:100%;margin-top:10px;cursor:pointer;border-color:rgba(250,204,21,0.55);color:#FDE047;font-weight:800">📋 Copy Message &amp; Link</button>
   </div>
 </div>
 
@@ -1668,15 +1681,16 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       $('prodDetailShareBtn').onclick = () => {
         const shareUrl = 'https://talhasolutions.com/?item=' + encodeURIComponent(prod.name);
         const titleLine = prod.name + (prod.brand ? ' (' + prod.brand + ')' : '');
-        const cleanDesc = String(prod.description || prod.specs || '')
+        const rawProdDesc = (currentLang === 'bn' && prod.descBn) ? prod.descBn : (prod.descEn || prod.descBn || prod.description || prod.specs || '');
+        const cleanDesc = String(rawProdDesc)
           .replace(/\*\*/g, '')
           .replace(/\s+/g, ' ')
           .trim()
-          .slice(0, 180);
+          .slice(0, 240);
         const fullMsg = `*${titleLine}*\n` +
-          (cleanDesc ? `${cleanDesc}${cleanDesc.length >= 180 ? '...' : ''}\n\n` : '\n') +
+          (cleanDesc ? `${cleanDesc}${String(rawProdDesc).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim().length > 240 ? '...' : ''}\n\n` : '\n') +
           `Best rate & full specs:\n${shareUrl}\n\n` +
-          `Talha Industrial & Corporate Solutions\nPh: 7980167138 / 9804806515 | 033 2489 6515`;
+          `Talha Industrial & Corporate Solutions\nPh: 7980167138 / 9804806515 | Landline: 033 2489 6515`;
         const shortTweet = `${titleLine} — ${cleanDesc ? cleanDesc.slice(0, 90) + '... ' : ''}Talha Industrial & Corporate Solutions`;
         if ($('shareProdNamePreview')) $('shareProdNamePreview').textContent = titleLine;
         if ($('shareWaBtn')) $('shareWaBtn').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(fullMsg);
@@ -1684,12 +1698,12 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         if ($('shareFbBtn')) $('shareFbBtn').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl);
         if ($('shareTwBtn')) $('shareTwBtn').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shortTweet) + '&url=' + encodeURIComponent(shareUrl);
         if ($('shareCopyAllBtn')) {
-          $('shareCopyAllBtn').textContent = '📋 Copy Message & Link';
+          if ($('shareCopyLbl')) $('shareCopyLbl').textContent = 'Copy';
           $('shareCopyAllBtn').onclick = async () => {
             try {
               await navigator.clipboard.writeText(fullMsg);
-              $('shareCopyAllBtn').textContent = '✓ Copied! Paste anywhere';
-              setTimeout(() => { $('shareCopyAllBtn').textContent = '📋 Copy Message & Link'; }, 1800);
+              if ($('shareCopyLbl')) $('shareCopyLbl').textContent = 'Copied!';
+              setTimeout(() => { if ($('shareCopyLbl')) $('shareCopyLbl').textContent = 'Copy'; }, 1800);
             } catch (e) {
               prompt('Copy message & link:', fullMsg);
             }

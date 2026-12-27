@@ -442,10 +442,20 @@ header::after{
 .adm-badge.partial{background:#292008;color:#FDE047;border:1px solid rgba(253,224,71,0.35)}
 .adm-badge.pending{background:#1E293B;color:#E2E8F0;border:1px solid rgba(255,255,255,0.15)}
 
-.zoom-modal{position:fixed;inset:0;background:rgba(5,6,10,0.94);z-index:2600;display:none;align-items:center;justify-content:center;padding:20px}
+.zoom-modal{position:fixed;inset:0;background:rgba(5,6,10,0.95);z-index:2600;display:none;align-items:center;justify-content:center;padding:20px;touch-action:pan-y}
 .zoom-modal.open{display:flex}
-.zoom-modal img{max-width:95%;max-height:90vh;border-radius:10px;border:1px solid rgba(250,204,21,0.35)}
-.zoom-close{position:absolute;top:16px;right:20px;background:#161923;color:#FDE047;border:1px solid rgba(250,204,21,0.45);padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.zoom-modal img{max-width:92vw;max-height:86vh;border-radius:12px;border:1px solid rgba(250,204,21,0.35);background:#FFFFFF;object-fit:contain;user-select:none}
+.zoom-close{position:absolute;top:16px;right:20px;background:#161923;color:#FDE047;border:1px solid rgba(250,204,21,0.45);padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;z-index:2}
+.zoom-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:999px;background:rgba(17,19,26,0.88);color:#FDE047;border:1.5px solid rgba(250,204,21,0.55);font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;transition:transform 0.15s ease,background 0.15s ease}
+.zoom-nav:hover{background:#FACC15;color:#090A0F;transform:translateY(-50%) scale(1.07)}
+.zoom-nav.prev{left:18px}
+.zoom-nav.next{right:18px}
+.zoom-counter{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(17,19,26,0.9);color:#FDE047;border:1px solid rgba(250,204,21,0.45);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:800;z-index:2}
+@media(max-width:640px){
+  .zoom-nav{width:38px;height:38px;font-size:22px}
+  .zoom-nav.prev{left:8px}
+  .zoom-nav.next{right:8px}
+}
 
 .prod-detail-modal{
   position:fixed;inset:0;background:rgba(5,6,10,0.84);backdrop-filter:blur(8px);z-index:2400;
@@ -453,18 +463,30 @@ header::after{
 }
 .prod-detail-modal.open{opacity:1;visibility:visible;pointer-events:auto}
 .prod-detail-card{
-  width:100%;max-width:500px;max-height:88vh;overflow-y:auto;background:#141722;
+  width:100%;max-width:980px;max-height:90vh;overflow-y:auto;background:#141722;
   border:1.5px solid rgba(250,204,21,0.45);border-radius:18px;padding:18px;
 }
+.prod-detail-layout{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.prod-detail-left{position:sticky;top:0}
+.prod-detail-right{display:flex;flex-direction:column;min-width:0}
 .prod-detail-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .prod-detail-close{background:#1E2230;color:#FDE047;border:1px solid rgba(250,204,21,0.45);padding:6px 13px;border-radius:9px;font-weight:800;cursor:pointer}
-.prod-detail-img-box{position:relative;width:100%;aspect-ratio:3/2;border-radius:12px;background:#090A0F;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:14px}
-.prod-detail-img-box img{width:100%;height:100%;object-fit:contain;padding:12px}
-.prod-detail-title{font-size:19px;font-weight:800;color:#FDE047;margin:0 0 10px}
-.prod-detail-specs{background:#0B0D13;border:1px solid rgba(255,255,255,0.08);border-radius:11px;padding:12px;font-size:13.8px;color:#E2E8F0;white-space:pre-line;margin-bottom:14px}
+.prod-detail-img-box{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(255,255,255,0.12);touch-action:pan-y}
+.prod-detail-img-box img{width:100%;height:100%;object-fit:contain;padding:10px;cursor:zoom-in;user-select:none}
+.prod-detail-title{font-size:21px;font-weight:800;color:#FDE047;margin:0 0 10px;line-height:1.3}
+.prod-detail-specs{background:#0B0D13;border:1px solid rgba(255,255,255,0.08);border-radius:11px;padding:13px;font-size:13.8px;color:#E2E8F0;white-space:pre-line;margin-bottom:14px;max-height:52vh;overflow-y:auto}
 .spec-subheading{color:#FACC15;font-weight:800;font-size:14.5px;letter-spacing:0.2px}
-.spec-label{color:#FDE68A;font-weight:700}
+.spec-label{color:#FACC15;font-weight:700}
 .prod-detail-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pop-counter{position:absolute;bottom:10px;right:12px;background:rgba(15,23,42,0.85);color:#FDE047;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;pointer-events:none}
+@media(max-width:768px){
+  .prod-detail-card{max-width:520px;padding:14px}
+  .prod-detail-layout{grid-template-columns:1fr;gap:14px}
+  .prod-detail-left{position:static}
+  .prod-detail-img-box{aspect-ratio:4/3}
+  .prod-detail-specs{max-height:none}
+  .prod-detail-title{font-size:18px}
+}
 
 .scroll-top-btn{
   position:fixed;bottom:18px;left:18px;background:#11131A;color:#FDE047;border:1.5px solid rgba(250,204,21,0.55);
@@ -1127,8 +1149,11 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
 <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Go to top" data-en="↑ Go to Top" data-bn="↑ উপরে যান">↑ Go to Top</button>
 
 <div id="zoomModal" class="zoom-modal" role="dialog" aria-modal="true" aria-label="Enlarged product image">
-  <button type="button" id="zoomCloseBtn" class="zoom-close">Close</button>
+  <button type="button" id="zoomCloseBtn" class="zoom-close">Close ✕</button>
+  <button type="button" id="zoomPrevBtn" class="zoom-nav prev hidden" aria-label="Previous image">‹</button>
   <img id="zoomImg" src="" referrerpolicy="no-referrer" alt="Enlarged product view" draggable="false">
+  <button type="button" id="zoomNextBtn" class="zoom-nav next hidden" aria-label="Next image">›</button>
+  <div id="zoomCounter" class="zoom-counter hidden"></div>
 </div>
 
 <div id="prodDetailModal" class="prod-detail-modal" role="dialog" aria-modal="true" aria-labelledby="prodDetailTitle">
@@ -1137,17 +1162,23 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
       <span id="prodDetailBrand" class="brand-pill" style="margin-bottom:0"></span>
       <button type="button" id="closeProdDetailBtn" class="prod-detail-close" data-en="Close ✕" data-bn="বন্ধ করুন ✕">Close ✕</button>
     </div>
-    <div class="prod-detail-img-box" id="prodDetailImgBox"></div>
-    <div class="prod-detail-title-row">
-      <h3 id="prodDetailTitle" class="prod-detail-title"></h3>
-      <span id="prodDetailPrice" class="prod-detail-price-tag hidden"></span>
-    </div>
-    <div id="prodDetailSpecs" class="prod-detail-specs"></div>
-    <div class="prod-detail-actions">
-      <button type="button" id="prodDetailAskBtn" class="btn-primary" style="flex:1" data-en="Ask Best Rate" data-bn="সেরা রেট জানুন">Ask Best Rate</button>
-      <button type="button" class="btn-add-list" id="prodDetailListBtn" style="width:auto;padding:9px 12px">+ Add to List</button>
-      <button type="button" class="btn-share-prod" id="prodDetailShareBtn">🔗 Share</button>
-      <a id="prodDetailWaBtn" href="#" target="_blank" rel="noopener" class="btn-wa"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.92 9.85zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span>Ask on WhatsApp</span></a>
+    <div class="prod-detail-layout">
+      <div class="prod-detail-left">
+        <div class="prod-detail-img-box" id="prodDetailImgBox"></div>
+      </div>
+      <div class="prod-detail-right">
+        <div class="prod-detail-title-row">
+          <h3 id="prodDetailTitle" class="prod-detail-title"></h3>
+          <span id="prodDetailPrice" class="prod-detail-price-tag hidden"></span>
+        </div>
+        <div id="prodDetailSpecs" class="prod-detail-specs"></div>
+        <div class="prod-detail-actions">
+          <button type="button" id="prodDetailAskBtn" class="btn-primary" style="flex:1" data-en="Ask Best Rate" data-bn="সেরা রেট জানুন">Ask Best Rate</button>
+          <button type="button" class="btn-add-list" id="prodDetailListBtn" style="width:auto;padding:9px 12px">+ Add to List</button>
+          <button type="button" class="btn-share-prod" id="prodDetailShareBtn">🔗 Share</button>
+          <a id="prodDetailWaBtn" href="#" target="_blank" rel="noopener" class="btn-wa"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.92 9.85zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span>Ask on WhatsApp</span></a>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1585,9 +1616,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         const trimmed = line.trim();
         // Standalone bold sub-heading line like "**Key Specifications:**" or "### Key Specs"
         if (/^\*\*[^*]+\*\*:?\s*$/.test(trimmed)) {
-          const inner = trimmed.replace(/^\*\*|\*\*:?\s*$/g, '').trim();
-          const hasColon = /\*\*:\s*$|:\*\*$/.test(trimmed);
-          return `<strong class="spec-subheading">${inner}${hasColon ? ':' : ''}</strong>`;
+          const rawInner = trimmed.replace(/^\*\*|\*\*:?\s*$/g, '').replace(/:+$/, '').trim();
+          const hasColon = /:/.test(trimmed.slice(-4));
+          return `<strong class="spec-subheading">${rawInner}${hasColon ? ':' : ''}</strong>`;
         }
         return line.replace(/\*\*(.+?)\*\*/g, '<strong class="spec-label">$1</strong>');
       })
@@ -1647,15 +1678,15 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     popupImgIdx = ((popupImgIdx % popupImgs.length) + popupImgs.length) % popupImgs.length;
     const safePopSrc = esc(popupImgs[popupImgIdx]);
     box.innerHTML = `<img src="${safePopSrc}" referrerpolicy="no-referrer" alt="Product detail preview" draggable="false">` +
-      (popupImgs.length > 1 ? `<button type="button" class="slider-btn prev" aria-label="Previous image">‹</button><button type="button" class="slider-btn next" aria-label="Next image">›</button>` : '');
+      (popupImgs.length > 1 ? `<button type="button" class="slider-btn prev" aria-label="Previous image">‹</button><button type="button" class="slider-btn next" aria-label="Next image">›</button><span class="pop-counter">${popupImgIdx + 1} / ${popupImgs.length}</span>` : '');
     const pImg = box.querySelector('img');
-    if (pImg) pImg.addEventListener('click', () => window.__zoom(popupImgs[popupImgIdx]));
+    if (pImg) pImg.addEventListener('click', () => window.__zoom(popupImgs[popupImgIdx], popupImgs, popupImgIdx));
     const pPrev = box.querySelector('.slider-btn.prev');
-    if (pPrev) pPrev.addEventListener('click', () => window.__stepPop(-1));
+    if (pPrev) pPrev.addEventListener('click', (e) => { e.stopPropagation(); window.__stepPop(-1); });
     const pNext = box.querySelector('.slider-btn.next');
-    if (pNext) pNext.addEventListener('click', () => window.__stepPop(1));
+    if (pNext) pNext.addEventListener('click', (e) => { e.stopPropagation(); window.__stepPop(1); });
   }
-  window.__stepPop = d => { popupImgIdx += d; renderPopupImg(); };
+  window.__stepPop = d => { if (popupImgs.length > 1) { popupImgIdx += d; renderPopupImg(); } };
   window.__openProdPopup = name => {
     const prod = findCatalogProductByLabel(name);
     if (!prod) return;
@@ -1716,15 +1747,72 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   };
   $('closeProdDetailBtn').onclick = () => $('prodDetailModal').classList.remove('open');
   $('prodDetailModal').addEventListener('click', e => { if (e.target === $('prodDetailModal')) $('prodDetailModal').classList.remove('open'); });
-  window.__zoom = src => { if (!src) return; $('zoomImg').src = src; $('zoomModal').classList.add('open'); };
+  /* Zoom lightbox with gallery arrows + counter + mobile finger swipe */
+  let zoomImgs = [];
+  let zoomIdx = 0;
+  function renderZoomImg() {
+    if (!zoomImgs.length) return;
+    zoomIdx = ((zoomIdx % zoomImgs.length) + zoomImgs.length) % zoomImgs.length;
+    $('zoomImg').src = zoomImgs[zoomIdx];
+    const multi = zoomImgs.length > 1;
+    if ($('zoomPrevBtn')) $('zoomPrevBtn').classList.toggle('hidden', !multi);
+    if ($('zoomNextBtn')) $('zoomNextBtn').classList.toggle('hidden', !multi);
+    if ($('zoomCounter')) {
+      $('zoomCounter').classList.toggle('hidden', !multi);
+      $('zoomCounter').textContent = (zoomIdx + 1) + ' / ' + zoomImgs.length;
+    }
+  }
+  window.__zoom = (src, imgArr, startIdx) => {
+    if (Array.isArray(imgArr) && imgArr.length) {
+      zoomImgs = imgArr.slice();
+      zoomIdx = typeof startIdx === 'number' ? startIdx : Math.max(0, zoomImgs.indexOf(src));
+    } else if (src) {
+      zoomImgs = [src];
+      zoomIdx = 0;
+    } else return;
+    renderZoomImg();
+    $('zoomModal').classList.add('open');
+  };
+  const stepZoom = d => { if (zoomImgs.length > 1) { zoomIdx += d; renderZoomImg(); } };
+  if ($('zoomPrevBtn')) $('zoomPrevBtn').addEventListener('click', e => { e.stopPropagation(); stepZoom(-1); });
+  if ($('zoomNextBtn')) $('zoomNextBtn').addEventListener('click', e => { e.stopPropagation(); stepZoom(1); });
   $('zoomCloseBtn').onclick = () => $('zoomModal').classList.remove('open');
   $('zoomModal').addEventListener('click', e => { if (e.target === $('zoomModal')) $('zoomModal').classList.remove('open'); });
+
+  function bindSwipeNav(el, onNext, onPrev) {
+    if (!el) return;
+    let sx = 0, sy = 0, active = false;
+    el.addEventListener('touchstart', e => {
+      if (!e.touches || !e.touches.length) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      active = true;
+    }, { passive: true });
+    el.addEventListener('touchend', e => {
+      if (!active || !e.changedTouches || !e.changedTouches.length) return;
+      active = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) onNext();
+        else onPrev();
+      }
+    }, { passive: true });
+  }
+  bindSwipeNav($('zoomModal'), () => stepZoom(1), () => stepZoom(-1));
+  bindSwipeNav($('prodDetailImgBox'), () => window.__stepPop(1), () => window.__stepPop(-1));
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       $('prodDetailModal').classList.remove('open');
       $('zoomModal').classList.remove('open');
       $('chatWindow').classList.remove('open');
+    } else if (e.key === 'ArrowLeft') {
+      if ($('zoomModal').classList.contains('open')) stepZoom(-1);
+      else if ($('prodDetailModal').classList.contains('open')) window.__stepPop(-1);
+    } else if (e.key === 'ArrowRight') {
+      if ($('zoomModal').classList.contains('open')) stepZoom(1);
+      else if ($('prodDetailModal').classList.contains('open')) window.__stepPop(1);
     }
   });
 

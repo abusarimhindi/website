@@ -1211,7 +1211,7 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     <span style="font-size:10.5px;color:#94A3B8">Tap to switch</span>
   </div>
   <div id="chatMessages" class="chat-messages" aria-live="polite">
-    <div class="msg bot">Hello! I am the assistant for Talha Industrial &amp; Corporate Solutions. You can ask for rates and availability of any electrical, CCTV, computer, or printer item.</div>
+    <div id="chatGreetingMsg" class="msg bot">Hello! I am the assistant for Talha Industrial &amp; Corporate Solutions. You can ask for rates and availability of any electrical, CCTV, computer, or printer item.</div>
   </div>
   <div class="chat-input-bar">
     <label for="chatImgInput" class="icon-btn" title="Attach Photo">Photo</label>
@@ -1697,7 +1697,13 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     popupImgs = Array.isArray(prod.images) ? prod.images.map(safeImgSrc).filter(Boolean) : [];
     popupImgIdx = 0;
     renderPopupImg();
-    $('prodDetailAskBtn').onclick = () => { $('prodDetailModal').classList.remove('open'); window.__openChat(`Please tell me the best rate for ${prod.name}`); };
+    $('prodDetailAskBtn').onclick = () => {
+      $('prodDetailModal').classList.remove('open');
+      const askTxt = currentLang === 'bn'
+        ? `অনুগ্রহ করে এই পণ্যের সেরা রেট জানান: ${prod.nameBn || prod.name}`
+        : `Please tell me the best rate for ${prod.name}`;
+      window.__openChat(askTxt);
+    };
     $('prodDetailWaBtn').href = `https://wa.me/917980167138?text=${encodeURIComponent('Hello Talha Industrial, best rate for: ' + prod.name)}`;
     if ($('prodDetailListBtn')) {
       const syncBtn = () => {
@@ -1820,6 +1826,16 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     currentLang = currentLang === 'en' ? 'bn' : 'en';
     $('langBtn').textContent = currentLang === 'en' ? 'বাংলা' : 'English';
     document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.getAttribute('data-' + currentLang); });
+    if ($('chatGreetingMsg')) {
+      $('chatGreetingMsg').textContent = currentLang === 'bn'
+        ? 'নমস্কার / আসসালামু আলাইকুম! আমি তালহা ইন্ডাস্ট্রিয়াল অ্যান্ড কর্পোরেট সলিউশনস-এর অ্যাসিস্ট্যান্ট। যেকোনো ইলেকট্রিক্যাল, সিসিটিভি, কম্পিউটার বা প্রিন্টারের রেট ও স্টক সম্পর্কে বাংলায় জিজ্ঞাসা করুন।'
+        : 'Hello! I am the assistant for Talha Industrial & Corporate Solutions. You can ask for rates and availability of any electrical, CCTV, computer, or printer item.';
+    }
+    if ($('chatInput') && !waitingForCustomLang) {
+      $('chatInput').placeholder = currentLang === 'bn'
+        ? 'পণ্যের নাম বা আপনার প্রশ্ন লিখুন...'
+        : 'Type item name or query...';
+    }
     syncStickyHeaderHeight();
     renderFeaturedCarousel();
     renderFilterRibbon();
@@ -1923,7 +1939,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
               <div class="prod-desc-preview">${esc(shortSpec)}</div>
               <button type="button" class="view-specs-link" data-open-prod="${esc(p.name)}">${currentLang === 'bn' ? 'বিস্তারিত দেখুন ›' : 'View Specs ›'}</button>
               <div class="card-footer">
-                <button type="button" class="btn-ask-rate" data-ask-rate="${esc('Best rate for ' + p.name)}">${currentLang === 'bn' ? 'রেট জানুন' : 'Ask Best Rate'}</button>
+                <button type="button" class="btn-ask-rate" data-ask-rate="${esc(currentLang === 'bn' ? ('এই পণ্যের সেরা রেট বলুন: ' + (p.nameBn || p.name)) : ('Best rate for ' + p.name))}">${currentLang === 'bn' ? 'রেট জানুন' : 'Ask Best Rate'}</button>
                 <button type="button" class="btn-add-list${isInQuoteList(p.name) ? ' in-list' : ''}" data-add-list="${esc(p.name)}">${isInQuoteList(p.name) ? '✓ In List' : '+ Add to List'}</button>
                 <a href="https://wa.me/917980167138?text=${encodeURIComponent('Hello Talha Industrial, rate for: ' + p.name)}" target="_blank" rel="noopener" class="btn-wa btn-wa-full"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.92 9.85zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span>${currentLang === 'bn' ? 'হোয়াটসঅ্যাপে জিজ্ঞাসা' : 'Ask on WhatsApp'}</span></a>
               </div>
@@ -2345,7 +2361,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     };
   }
   $('closeChatBtn').onclick = () => { $('chatWindow').classList.remove('open'); $('chatFab').setAttribute('aria-expanded', 'false'); };
-  $('heroChatBtn').onclick = () => window.__openChat('Please share product details and best rates');
+  $('heroChatBtn').onclick = () => window.__openChat(currentLang === 'bn'
+    ? 'অনুগ্রহ করে পণ্যের বিবরণ ও সেরা রেট জানান'
+    : 'Please share product details and best rates');
   window.__openChat = text => { $('chatWindow').classList.add('open'); $('chatFab').setAttribute('aria-expanded', 'true'); $('chatInput').value = text; sendChatMessage(); };
 
   function appendChat(text, sender, imgSrc) {
@@ -2391,9 +2409,12 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     const today = new Date().toISOString().slice(0, 10);
     const alreadyGreeted = safeLocalGet('talha_greeted_date') === today || chatHistory.filter(m => m.role === 'model').length > 0;
     try {
+      const activeDefaultLang = (typeof preferredChatLang !== 'undefined' && preferredChatLang)
+        ? preferredChatLang
+        : (currentLang === 'bn' ? 'Bengali' : 'English');
       const res = await fetch(WEB_APP_URL, {
         method: 'POST',
-        body: JSON.stringify({ action: 'askAI', sessionId, alreadyGreetedToday: alreadyGreeted, contents: chatHistory.slice(-4) })
+        body: JSON.stringify({ action: 'askAI', sessionId, alreadyGreetedToday: alreadyGreeted, pageLang: activeDefaultLang, contents: chatHistory.slice(-4) })
       });
       const data = await res.json();
       if (data.ignore) return;

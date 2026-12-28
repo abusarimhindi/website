@@ -468,7 +468,22 @@ header::after{
 }
 .prod-detail-layout{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
 .prod-detail-left{position:sticky;top:0}
-.prod-detail-right{display:flex;flex-direction:column;min-width:0}
+.prod-detail-right{position:relative;display:flex;flex-direction:column;min-width:0}
+.hover-zoom-lens{
+  position:absolute;width:128px;height:128px;border:1.5px solid rgba(59,130,246,0.9);
+  background:radial-gradient(rgba(59,130,246,0.22) 1.2px,rgba(255,255,255,0.22) 1.2px);
+  background-size:6px 6px;border-radius:4px;pointer-events:none;display:none;z-index:4;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.5) inset;
+}
+.hover-zoom-pane{
+  position:absolute;inset:0;z-index:10;background-color:#FFFFFF;background-repeat:no-repeat;
+  border:2px solid rgba(250,204,21,0.75);border-radius:14px;display:none;pointer-events:none;
+  box-shadow:0 18px 46px rgba(0,0,0,0.55);min-height:360px;
+}
+.hover-zoom-hint{text-align:center;font-size:11.5px;color:#94A3B8;margin-top:6px}
+@media(hover:none),(max-width:768px){
+  .hover-zoom-lens,.hover-zoom-pane,.hover-zoom-hint{display:none !important}
+}
 .prod-detail-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .prod-detail-close{background:#1E2230;color:#FDE047;border:1px solid rgba(250,204,21,0.45);padding:6px 13px;border-radius:9px;font-weight:800;cursor:pointer}
 .prod-detail-img-box{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(255,255,255,0.12);touch-action:pan-y}
@@ -1165,8 +1180,10 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
     <div class="prod-detail-layout">
       <div class="prod-detail-left">
         <div class="prod-detail-img-box" id="prodDetailImgBox"></div>
+        <div class="hover-zoom-hint">Hover over image to zoom &bull; Click for full view</div>
       </div>
       <div class="prod-detail-right">
+        <div id="hoverZoomPane" class="hover-zoom-pane" aria-hidden="true"></div>
         <div class="prod-detail-title-row">
           <h3 id="prodDetailTitle" class="prod-detail-title"></h3>
           <span id="prodDetailPrice" class="prod-detail-price-tag hidden"></span>
@@ -1678,9 +1695,44 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     popupImgIdx = ((popupImgIdx % popupImgs.length) + popupImgs.length) % popupImgs.length;
     const safePopSrc = esc(popupImgs[popupImgIdx]);
     box.innerHTML = `<img src="${safePopSrc}" referrerpolicy="no-referrer" alt="Product detail preview" draggable="false">` +
+      `<div class="hover-zoom-lens" id="hoverZoomLens"></div>` +
       (popupImgs.length > 1 ? `<button type="button" class="slider-btn prev" aria-label="Previous image">‹</button><button type="button" class="slider-btn next" aria-label="Next image">›</button><span class="pop-counter">${popupImgIdx + 1} / ${popupImgs.length}</span>` : '');
     const pImg = box.querySelector('img');
-    if (pImg) pImg.addEventListener('click', () => window.__zoom(popupImgs[popupImgIdx], popupImgs, popupImgIdx));
+    const lens = box.querySelector('#hoverZoomLens');
+    const pane = $('hoverZoomPane');
+    const hideHoverZoom = () => {
+      if (lens) lens.style.display = 'none';
+      if (pane) pane.style.display = 'none';
+    };
+    hideHoverZoom();
+    if (pImg) {
+      pImg.addEventListener('click', () => { hideHoverZoom(); window.__zoom(popupImgs[popupImgIdx], popupImgs, popupImgIdx); });
+    }
+    if (lens && pane && window.matchMedia && window.matchMedia('(hover: hover) and (min-width: 769px)').matches) {
+      box.onmousemove = (e) => {
+        if (e.target && e.target.closest && e.target.closest('.slider-btn')) { hideHoverZoom(); return; }
+        const rect = box.getBoundingClientRect();
+        const lw = lens.offsetWidth || 128;
+        const lh = lens.offsetHeight || 128;
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        const lx = Math.max(0, Math.min(rect.width - lw, cx - lw / 2));
+        const ly = Math.max(0, Math.min(rect.height - lh, cy - lh / 2));
+        const pctX = Math.max(0, Math.min(100, (cx / rect.width) * 100));
+        const pctY = Math.max(0, Math.min(100, (cy / rect.height) * 100));
+        lens.style.left = lx + 'px';
+        lens.style.top = ly + 'px';
+        lens.style.display = 'block';
+        pane.style.backgroundImage = `url("${popupImgs[popupImgIdx].replace(/"/g, '\\"')}")`;
+        pane.style.backgroundSize = '240% 240%';
+        pane.style.backgroundPosition = `${pctX.toFixed(1)}% ${pctY.toFixed(1)}%`;
+        pane.style.display = 'block';
+      };
+      box.onmouseleave = hideHoverZoom;
+    } else {
+      box.onmousemove = null;
+      box.onmouseleave = null;
+    }
     const pPrev = box.querySelector('.slider-btn.prev');
     if (pPrev) pPrev.addEventListener('click', (e) => { e.stopPropagation(); window.__stepPop(-1); });
     const pNext = box.querySelector('.slider-btn.next');

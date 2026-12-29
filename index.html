@@ -1104,11 +1104,12 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
         <h2 id="callbackHeading" class="section-title" style="margin-bottom:10px" data-en="Request Callback / Rate Quote" data-bn="কলব্যাক বা রেট জানার জন্য অনুরোধ করুন">Request Callback / Rate Quote</h2>
         <p style="font-size:13.5px;color:#A3B1C6;margin-top:0" data-en="Leave your number and required items. Our team will call you with the best discount rate." data-bn="আপনার নাম্বার এবং প্রয়োজনীয় জিনিসের নাম লিখুন। আমাদের টিম সেরা ডিসকাউন্ট রেট সহ আপনাকে কল করবে।">Leave your number and required items. Our team will call you with the best discount rate.</p>
         <label for="leadName" class="sr-only">Your Name or Company Name</label>
-        <input id="leadName" class="inp" type="text" placeholder="Your Name / Company Name">
+        <input id="leadName" class="inp" type="text" maxlength="80" placeholder="Your Name / Company Name">
         <label for="leadPhone" class="sr-only">Mobile Number</label>
-        <input id="leadPhone" class="inp" type="tel" placeholder="Mobile Number (e.g. 9804806515)">
+        <input id="leadPhone" class="inp" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-Digit Mobile Number (e.g. 9804806515)">
         <label for="leadInquiry" class="sr-only">Items Required</label>
-        <textarea id="leadInquiry" class="inp" rows="3" placeholder="Items required (e.g. Havells 1.5mm wire, 4 CCTV set...)"></textarea>
+        <textarea id="leadInquiry" class="inp" rows="4" placeholder="Items required (minimum 30 words — e.g. brand, quantity, size, delivery location...)"></textarea>
+        <div id="leadWordCount" style="font-size:12px;color:#F87171;margin:-4px 0 10px;text-align:right;font-weight:700">Words: 0 / 30 minimum</div>
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAG2lpugrMUkjwJ-T" data-theme="dark"></div>
         <button type="button" class="btn-primary" id="submitLeadBtn" style="width:100%" data-en="Send Inquiry" data-bn="অনুরোধ পাঠান">Send Inquiry</button>
         <div id="leadStatus" role="status" aria-live="polite" style="font-size:13px;font-weight:700;margin-top:8px"></div>
@@ -2664,10 +2665,51 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     startPlayback();
   }
 
-  /* Callback & Reviews (Fixed per-form Turnstile token selectors) */
+  /* Callback & Reviews (Strict anti-spam validation + per-form Turnstile token) */
+  const countWords = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+  const isValidIndianMobile = d => {
+    if (!/^[6-9]\d{9}$/.test(d)) return false;
+    if (/^(\d)\1{9}$/.test(d)) return false;
+    if (d === '9876543210' || d === '6789012345' || d === '1234567890') return false;
+    return true;
+  };
+  if ($('leadPhone')) {
+    $('leadPhone').addEventListener('input', () => {
+      const cleaned = $('leadPhone').value.replace(/\D/g, '').slice(0, 10);
+      if ($('leadPhone').value !== cleaned) $('leadPhone').value = cleaned;
+    });
+  }
+  const updateLeadWordCounter = () => {
+    const el = $('leadWordCount');
+    if (!el || !$('leadInquiry')) return;
+    const wc = countWords($('leadInquiry').value);
+    el.textContent = `Words: ${wc} / 30 minimum`;
+    el.style.color = wc >= 30 ? '#4ADE80' : '#F87171';
+  };
+  if ($('leadInquiry')) $('leadInquiry').addEventListener('input', updateLeadWordCounter);
+
   $('submitLeadBtn').onclick = async () => {
-    const name = $('leadName').value.trim(), phone = $('leadPhone').value.trim(), inquiry = $('leadInquiry').value.trim();
-    if (!phone || phone.length < 10) { $('leadStatus').style.color = '#F87171'; $('leadStatus').textContent = 'Enter a valid 10-digit mobile number.'; return; }
+    const name = $('leadName').value.trim();
+    const phone = $('leadPhone').value.replace(/\D/g, '');
+    $('leadPhone').value = phone;
+    const inquiry = $('leadInquiry').value.trim();
+    const wc = countWords(inquiry);
+
+    if (name.length < 2) {
+      $('leadStatus').style.color = '#F87171';
+      $('leadStatus').textContent = 'Please enter your valid Name or Company Name.';
+      return;
+    }
+    if (!isValidIndianMobile(phone)) {
+      $('leadStatus').style.color = '#F87171';
+      $('leadStatus').textContent = 'Please enter a valid 10-digit Indian mobile number (starting with 6, 7, 8 or 9).';
+      return;
+    }
+    if (wc < 30) {
+      $('leadStatus').style.color = '#F87171';
+      $('leadStatus').textContent = `Description must be at least 30 words (${wc}/30 typed). Please describe your required items.`;
+      return;
+    }
 
     const leadForm = $('leadName').closest('section');
     const turnstileToken = (leadForm && leadForm.querySelector('[name="cf-turnstile-response"]') ? leadForm.querySelector('[name="cf-turnstile-response"]').value : '') || '';
@@ -2683,6 +2725,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       $('leadStatus').textContent = data.message || 'Inquiry sent!';
       if (data.status === 'success') {
         $('leadName').value = ''; $('leadPhone').value = ''; $('leadInquiry').value = '';
+        updateLeadWordCounter();
         if (window.turnstile) window.turnstile.reset();
       }
     } catch (e) {

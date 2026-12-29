@@ -1568,17 +1568,37 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
 
   function resolveBannerSrc(item) {
     if (!item) return '';
-    if (typeof item === 'string') return item;
+    if (typeof item === 'string') {
+      const s = item.trim();
+      const isMob = window.innerWidth <= 768;
+      if (/kenstar_star_neo_(desktop|mobile)\.jpg/i.test(s)) {
+        return isMob ? './banners/kenstar_star_neo_mobile.jpg' : './banners/kenstar_star_neo_desktop.jpg';
+      }
+      return s;
+    }
     const isMob = window.innerWidth <= 768;
     return isMob ? (item.mobile || item.desktop || '') : (item.desktop || item.mobile || '');
   }
 
+  function bannerCanonicalKey(u) {
+    const s = String(u || '').trim();
+    if (!s) return '';
+    if (/kenstar_star_neo_(desktop|mobile)\.jpg/i.test(s)) return 'banner:kenstar_star_neo';
+    const m = s.match(/\/banners\/([^?#\/]+)/i);
+    if (m) return 'banner:' + m[1].toLowerCase();
+    return s.toLowerCase();
+  }
+
   function mergeHeroBanners(cloudList) {
-    const out = FEATURED_HERO_BANNERS.map(resolveBannerSrc).filter(Boolean);
-    const seen = new Set(out);
-    (Array.isArray(cloudList) ? cloudList : []).forEach(u => {
-      const s = safeImgSrc(u);
-      if (s && !seen.has(s)) { seen.add(s); out.push(s); }
+    const rawCloud = Array.isArray(cloudList) ? cloudList.map(safeImgSrc).filter(Boolean) : [];
+    const source = rawCloud.length ? rawCloud : FEATURED_HERO_BANNERS;
+    const out = [];
+    const seen = new Set();
+    source.forEach(item => {
+      const s = resolveBannerSrc(item);
+      if (!s) return;
+      const key = bannerCanonicalKey(s);
+      if (key && !seen.has(key)) { seen.add(key); out.push(s); }
     });
     return out;
   }
@@ -1611,7 +1631,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   }
 
   window.addEventListener('resize', () => {
-    const updated = mergeHeroBanners(bannerSlides.filter(u => !/^\.\/banners\//.test(String(u || ''))));
+    const updated = mergeHeroBanners(bannerSlides);
     if (updated.length && updated[heroIdx] !== bannerSlides[heroIdx]) {
       bannerSlides = updated;
       renderHeroSlide();

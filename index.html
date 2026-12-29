@@ -1111,7 +1111,10 @@ footer{background:#07080C;color:var(--text-soft);padding:30px 16px;margin-top:44
         <textarea id="leadInquiry" class="inp" rows="4" placeholder="Items required (minimum 30 words — e.g. brand, quantity, size, delivery location...)"></textarea>
         <div id="leadWordCount" style="font-size:12px;color:#F87171;margin:-4px 0 10px;text-align:right;font-weight:700">Words: 0 / 30 minimum</div>
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAG2lpugrMUkjwJ-T" data-theme="dark"></div>
-        <button type="button" class="btn-primary" id="submitLeadBtn" style="width:100%" data-en="Send Inquiry" data-bn="অনুরোধ পাঠান">Send Inquiry</button>
+        <button type="button" class="btn-primary" id="submitLeadBtn" style="width:100%;background:linear-gradient(135deg,#22C55E,#16A34A);color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px" data-en="✓ Verify &amp; Send on WhatsApp" data-bn="✓ হোয়াটসঅ্যাপে ভেরিফাই ও পাঠান">
+          <span>✓ Verify &amp; Send on WhatsApp</span>
+        </button>
+        <div style="font-size:11.5px;color:#94A3B8;margin-top:6px;line-height:1.4" data-en="Number verify karne ke liye WhatsApp par message send karein — hamari team aapko reply/call karegi." data-bn="নম্বর যাচাই করতে হোয়াটসঅ্যাপে মেসেজ পাঠান — আমাদের টিম আপনাকে রিপ্লাই বা কল করবে।">Number verify karne ke liye WhatsApp par message send karein — hamari team aapko reply/call karegi.</div>
         <div id="leadStatus" role="status" aria-live="polite" style="font-size:13px;font-weight:700;margin-top:8px"></div>
       </section>
 
@@ -2715,18 +2718,29 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     const turnstileToken = (leadForm && leadForm.querySelector('[name="cf-turnstile-response"]') ? leadForm.querySelector('[name="cf-turnstile-response"]').value : '') || '';
 
     $('submitLeadBtn').disabled = true;
+    const inqRef = 'INQ-' + Math.floor(1000 + Math.random() * 9000);
+    const taggedInquiry = `[${inqRef} | WA Verify] ${inquiry}`;
     try {
       const res = await fetch(WEB_APP_URL, {
         method: 'POST',
-        body: JSON.stringify({ action: 'saveLead', sessionId, name, phone, inquiry, turnstileToken })
+        body: JSON.stringify({ action: 'saveLead', sessionId, name, phone, inquiry: taggedInquiry, turnstileToken })
       });
       const data = await res.json();
       $('leadStatus').style.color = data.status === 'success' ? '#4ADE80' : '#F87171';
-      $('leadStatus').textContent = data.message || 'Inquiry sent!';
       if (data.status === 'success') {
+        const waMsg =
+          `Hello Talha Industrial & Corporate Solutions,\n` +
+          `I am verifying my inquiry (${inqRef}):\n\n` +
+          `Name: ${name}\n` +
+          `Phone: ${phone}\n` +
+          `Requirement:\n${inquiry}`;
+        $('leadStatus').textContent = `Saved (${inqRef})! Ab neeche WhatsApp number select karke message Send karein.`;
         $('leadName').value = ''; $('leadPhone').value = ''; $('leadInquiry').value = '';
         updateLeadWordCounter();
         if (window.turnstile) window.turnstile.reset();
+        openWaChoice(waMsg);
+      } else {
+        $('leadStatus').textContent = data.message || 'Could not submit inquiry. Please try again.';
       }
     } catch (e) {
       $('leadStatus').style.color = '#F87171'; $('leadStatus').textContent = 'Failed to send inquiry. Please call 7980167138 or Landline 033 2489 6515.';

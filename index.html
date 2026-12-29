@@ -1560,11 +1560,12 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     return issues;
   }
 
-  const BANNER_CACHE_VER = 'v=20261229mob';
+  const BANNER_CACHE_VER = 'v=20261229sizzle';
   const FEATURED_HERO_BANNERS = [
     { desktop: './banners/kenstar_star_neo_desktop.jpg?' + BANNER_CACHE_VER, mobile: './banners/kenstar_star_neo_mobile.jpg?' + BANNER_CACHE_VER },
     { desktop: './banners/orient_heat_prime_banner.jpg?' + BANNER_CACHE_VER, mobile: './banners/orient_heat_prime_mobile.jpg?' + BANNER_CACHE_VER },
-    { desktop: './banners/goldmedal_intense_banner.jpg?' + BANNER_CACHE_VER, mobile: './banners/goldmedal_intense_mobile.jpg?' + BANNER_CACHE_VER }
+    { desktop: './banners/goldmedal_intense_banner.jpg?' + BANNER_CACHE_VER, mobile: './banners/goldmedal_intense_mobile.jpg?' + BANNER_CACHE_VER },
+    { desktop: './banners/orient_sizzle_desktop.jpg?' + BANNER_CACHE_VER, mobile: './banners/orient_sizzle_mobile.jpg?' + BANNER_CACHE_VER }
   ];
 
   function resolveBannerSrc(item) {
@@ -1581,6 +1582,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       if (/goldmedal_intense_(banner|mobile)\.jpg/i.test(s)) {
         return (isMob ? './banners/goldmedal_intense_mobile.jpg' : './banners/goldmedal_intense_banner.jpg') + '?' + BANNER_CACHE_VER;
       }
+      if (/orient_sizzle_(desktop|mobile)\.jpg/i.test(s)) {
+        return (isMob ? './banners/orient_sizzle_mobile.jpg' : './banners/orient_sizzle_desktop.jpg') + '?' + BANNER_CACHE_VER;
+      }
       return s;
     }
     const isMob = window.innerWidth <= 768;
@@ -1593,6 +1597,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     if (/kenstar_star_neo_(desktop|mobile)\.jpg/i.test(s)) return 'banner:kenstar_star_neo';
     if (/orient_heat_prime_(banner|mobile)\.jpg/i.test(s)) return 'banner:orient_heat_prime';
     if (/goldmedal_intense_(banner|mobile)\.jpg/i.test(s)) return 'banner:goldmedal_intense';
+    if (/orient_sizzle_(desktop|mobile)\.jpg/i.test(s)) return 'banner:orient_sizzle';
     const m = s.match(/\/banners\/([^?#\/]+)/i);
     if (m) return 'banner:' + m[1].toLowerCase();
     return s.toLowerCase();

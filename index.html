@@ -1560,10 +1560,11 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     return issues;
   }
 
+  const BANNER_CACHE_VER = 'v=20261229logo';
   const FEATURED_HERO_BANNERS = [
-    { desktop: './banners/kenstar_star_neo_desktop.jpg', mobile: './banners/kenstar_star_neo_mobile.jpg' },
-    { desktop: './banners/orient_heat_prime_banner.jpg', mobile: './banners/orient_heat_prime_banner.jpg' },
-    { desktop: './banners/goldmedal_intense_banner.jpg', mobile: './banners/goldmedal_intense_banner.jpg' }
+    { desktop: './banners/kenstar_star_neo_desktop.jpg?' + BANNER_CACHE_VER, mobile: './banners/kenstar_star_neo_mobile.jpg?' + BANNER_CACHE_VER },
+    { desktop: './banners/orient_heat_prime_banner.jpg?' + BANNER_CACHE_VER, mobile: './banners/orient_heat_prime_banner.jpg?' + BANNER_CACHE_VER },
+    { desktop: './banners/goldmedal_intense_banner.jpg?' + BANNER_CACHE_VER, mobile: './banners/goldmedal_intense_banner.jpg?' + BANNER_CACHE_VER }
   ];
 
   function resolveBannerSrc(item) {
@@ -1572,7 +1573,11 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       const s = item.trim();
       const isMob = window.innerWidth <= 768;
       if (/kenstar_star_neo_(desktop|mobile)\.jpg/i.test(s)) {
-        return isMob ? './banners/kenstar_star_neo_mobile.jpg' : './banners/kenstar_star_neo_desktop.jpg';
+        return (isMob ? './banners/kenstar_star_neo_mobile.jpg' : './banners/kenstar_star_neo_desktop.jpg') + '?' + BANNER_CACHE_VER;
+      }
+      if (/\/banners\/(orient_heat_prime_banner|goldmedal_intense_banner)\.jpg/i.test(s)) {
+        const base = s.split('?')[0];
+        return base + '?' + BANNER_CACHE_VER;
       }
       return s;
     }

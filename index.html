@@ -2426,7 +2426,8 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         const oldStr = safeLocalGet(VIDEOS_CACHE_KEY) || '';
         safeLocalSet(VIDEOS_CACHE_KEY, freshStr);
         const validVids = vids.filter(v => /^[A-Za-z0-9_-]{11}$/.test(String(v.videoId || '')));
-        if (validVids.length && (!videosInitedFromCache || freshStr !== oldStr)) {
+        if (validVids.length && !videosInitedFromCache) {
+          videosInitedFromCache = true;
           initHiddenPlaylistPlayer(validVids);
         }
       })
@@ -2547,6 +2548,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     };
 
     const startProgressLoop = () => {
+      if (window.__talhaVidProgressTimer) clearInterval(window.__talhaVidProgressTimer);
       if (progressTimer) clearInterval(progressTimer);
       progressTimer = setInterval(() => {
         if (!player || !isPlaying || typeof player.getDuration !== 'function') return;
@@ -2555,7 +2557,8 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         if (dur > 0 && $('vidProgressFill')) {
           $('vidProgressFill').style.width = Math.min(100, (cur / dur) * 100).toFixed(2) + '%';
         }
-      }, 300);
+      }, 250);
+      window.__talhaVidProgressTimer = progressTimer;
     };
 
     const startPlayback = async () => {

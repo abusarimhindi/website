@@ -266,12 +266,12 @@ header::after{
 
 .hero-wrap{max-width:1180px;margin:20px auto 6px;padding:0 16px}
 .hero{
-  position:relative;aspect-ratio:16/6.2;max-height:420px;width:100%;border-radius:16px;
+  position:relative;aspect-ratio:16/6.2;max-height:460px;width:100%;border-radius:16px;
   background:#090A0F;
   border:1px solid rgba(250,204,21,0.28);overflow:hidden;
   display:flex;align-items:center;justify-content:center;touch-action:pan-y;
 }
-.hero-slide-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;transition:opacity 0.35s ease, transform 0.35s ease;background:#090A0F}
+.hero-slide-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;transition:opacity 0.35s ease, transform 0.35s ease;background:#090A0F}
 @media(max-width:768px){
   .hero{aspect-ratio:16/9;max-height:none;border-radius:12px}
 }
@@ -1560,7 +1560,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     return issues;
   }
 
-  const BANNER_CACHE_VER = 'v=20261229logo';
+  const BANNER_CACHE_VER = 'v=20261229wide';
   const FEATURED_HERO_BANNERS = [
     { desktop: './banners/kenstar_star_neo_desktop.jpg?' + BANNER_CACHE_VER, mobile: './banners/kenstar_star_neo_mobile.jpg?' + BANNER_CACHE_VER },
     { desktop: './banners/orient_heat_prime_banner.jpg?' + BANNER_CACHE_VER, mobile: './banners/orient_heat_prime_banner.jpg?' + BANNER_CACHE_VER },

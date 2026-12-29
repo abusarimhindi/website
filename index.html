@@ -406,13 +406,16 @@ header::after{
 .video-stage-card{background:var(--surface);border:1.5px solid rgba(250,204,21,0.38);border-radius:16px;overflow:hidden;box-shadow:0 14px 38px rgba(0,0,0,0.45)}
 .video-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#090A0F;overflow:hidden}
 .video-frame-wrap iframe,.video-frame-wrap #ytPlaylistPlayer{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
-.video-click-shield{position:absolute;inset:0;z-index:1;cursor:pointer;background:transparent}
+.video-click-shield{position:absolute;inset:0;z-index:2;cursor:pointer;background:transparent}
+.video-curtain{position:absolute;inset:0;z-index:3;background:#090A0F;pointer-events:none;opacity:1;transition:opacity 0.55s ease;overflow:hidden}
+.video-curtain.is-hidden{opacity:0}
+.video-curtain img{width:100%;height:100%;object-fit:cover;display:block}
 .video-controls-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#090A0F;border-top:1px solid rgba(250,204,21,0.18)}
 .video-ctrl-btn{background:rgba(255,255,255,0.08);color:#F8FAFC;border:1px solid rgba(255,255,255,0.14);border-radius:8px;min-width:34px;height:32px;padding:0 9px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .video-ctrl-btn:hover{background:rgba(250,204,21,0.22);border-color:rgba(250,204,21,0.5);color:#FDE047}
 .video-progress-wrap{flex:1;height:8px;background:rgba(255,255,255,0.14);border-radius:999px;cursor:pointer;overflow:hidden;position:relative}
 .video-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#facc15);border-radius:999px;transition:width 0.2s linear}
-.video-poster{position:absolute;inset:0;z-index:2;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#090A0F}
+.video-poster{position:absolute;inset:0;z-index:4;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#090A0F}
 .video-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.76);transition:transform 0.35s ease,filter 0.3s ease}
 .video-poster:hover img{transform:scale(1.03);filter:brightness(0.62)}
 .video-poster-scrim{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(0,0,0,0.12) 0%,rgba(0,0,0,0.58) 100%)}
@@ -2379,6 +2382,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         `<div class="video-frame-wrap">` +
           `<div id="ytPlaylistPlayer"></div>` +
           `<div id="videoClickShield" class="video-click-shield" aria-label="Play or pause video"></div>` +
+          `<div id="videoCurtain" class="video-curtain" aria-hidden="true"><img id="videoCurtainImg" src="${thumbUrl}" alt=""></div>` +
           `<div id="videoPosterOverlay" class="video-poster" role="button" tabindex="0" aria-label="Play video">` +
             `<img src="${thumbUrl}" alt="${esc(first.title)}" loading="lazy">` +
             `<div class="video-poster-scrim"></div>` +
@@ -2409,9 +2413,28 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       if ($('vidPlayPauseBtn')) $('vidPlayPauseBtn').textContent = isPlaying ? '⏸' : '▶';
     };
 
+    let curtainTimer = null;
+    const showCurtain = (idx) => {
+      if (curtainTimer) { clearTimeout(curtainTimer); curtainTimer = null; }
+      const c = $('videoCurtain');
+      const ci = $('videoCurtainImg');
+      const v = validVids[idx];
+      if (ci && v && v.videoId) ci.src = `https://img.youtube.com/vi/${v.videoId}/hqdefault.jpg`;
+      if (c) c.classList.remove('is-hidden');
+    };
+    const hideCurtainSoon = (delayMs = 1500) => {
+      if (curtainTimer) clearTimeout(curtainTimer);
+      curtainTimer = setTimeout(() => {
+        const c = $('videoCurtain');
+        if (c) c.classList.add('is-hidden');
+        curtainTimer = null;
+      }, delayMs);
+    };
+
     const playNextVideo = () => {
       if (!player) return;
       curIdx = (curIdx + 1) % validVids.length;
+      showCurtain(curIdx);
       updateMeta(curIdx);
       if ($('vidProgressFill')) $('vidProgressFill').style.width = '0%';
       try { player.loadVideoById(validVids[curIdx].videoId); } catch (e) {}
@@ -2450,6 +2473,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       autoPausedByScroll = false;
       const overlay = $('videoPosterOverlay');
       if (overlay) overlay.style.display = 'none';
+      showCurtain(curIdx);
       if ($('vidControlsBar')) $('vidControlsBar').classList.remove('hidden');
       const YT = await loadYouTubeApi_();
       if (player) {
@@ -2483,10 +2507,15 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
               isPlaying = true;
               syncPlayBtn();
               startProgressLoop();
+              // Keep clean thumbnail curtain briefly while YouTube's start title / pause flash fades out
+              hideCurtainSoon(2400);
             } else if (ev.data === YT.PlayerState.PAUSED) {
               isPlaying = false;
               syncPlayBtn();
+            } else if (ev.data === YT.PlayerState.BUFFERING) {
+              if (!userPaused) showCurtain(curIdx);
             } else if (ev.data === YT.PlayerState.ENDED) {
+              showCurtain((curIdx + 1) % validVids.length);
               playNextVideo();
             }
           }

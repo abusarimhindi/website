@@ -266,12 +266,15 @@ header::after{
 
 .hero-wrap{max-width:1180px;margin:20px auto 6px;padding:0 16px}
 .hero{
-  position:relative;aspect-ratio:1180/255;max-height:265px;width:100%;border-radius:16px;
-  background:linear-gradient(145deg,#0E1017 0%,#141722 50%,#0B0D13 100%);
+  position:relative;aspect-ratio:16/6.2;max-height:420px;width:100%;border-radius:16px;
+  background:#090A0F;
   border:1px solid rgba(250,204,21,0.28);overflow:hidden;
   display:flex;align-items:center;justify-content:center;touch-action:pan-y;
 }
-.hero-slide-img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:opacity 0.35s ease, transform 0.35s ease}
+.hero-slide-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;transition:opacity 0.35s ease, transform 0.35s ease;background:#090A0F}
+@media(max-width:768px){
+  .hero{aspect-ratio:16/9;max-height:none;border-radius:12px}
+}
 .hero-controls-bar{position:absolute;bottom:10px;right:12px;z-index:6}
 .hero-pause-btn{
   width:34px;height:34px;border-radius:50%;background:rgba(9,10,15,0.52);
@@ -1555,12 +1558,35 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     return issues;
   }
 
+  const FEATURED_HERO_BANNERS = [
+    { desktop: './banners/kenstar_star_neo_desktop.jpg', mobile: './banners/kenstar_star_neo_mobile.jpg' },
+    { desktop: './banners/orient_heat_prime_banner.jpg', mobile: './banners/orient_heat_prime_banner.jpg' },
+    { desktop: './banners/goldmedal_intense_banner.jpg', mobile: './banners/goldmedal_intense_banner.jpg' }
+  ];
+
+  function resolveBannerSrc(item) {
+    if (!item) return '';
+    if (typeof item === 'string') return item;
+    const isMob = window.innerWidth <= 768;
+    return isMob ? (item.mobile || item.desktop || '') : (item.desktop || item.mobile || '');
+  }
+
+  function mergeHeroBanners(cloudList) {
+    const out = FEATURED_HERO_BANNERS.map(resolveBannerSrc).filter(Boolean);
+    const seen = new Set(out);
+    (Array.isArray(cloudList) ? cloudList : []).forEach(u => {
+      const s = safeImgSrc(u);
+      if (s && !seen.has(s)) { seen.add(s); out.push(s); }
+    });
+    return out;
+  }
+
   async function loadBannerSlides() {
     try {
       const cached = JSON.parse(safeLocalGet(BANNER_STORAGE_KEY) || 'null');
-      bannerSlides = (Array.isArray(cached) && cached.length > 0) ? cached.map(safeImgSrc).filter(Boolean) : ['banner.jpg'];
+      bannerSlides = mergeHeroBanners(cached);
     } catch (e) {
-      bannerSlides = ['banner.jpg'];
+      bannerSlides = mergeHeroBanners([]);
     }
     adminBannerDraft = [...bannerSlides];
     renderHeroSlide();
@@ -1571,9 +1597,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       if (Array.isArray(cloud) && cloud.length > 0) {
         const clean = cloud.map(safeImgSrc).filter(Boolean);
         if (clean.length) {
-          bannerSlides = clean;
+          safeLocalSet(BANNER_STORAGE_KEY, JSON.stringify(clean));
+          bannerSlides = mergeHeroBanners(clean);
           adminBannerDraft = [...bannerSlides];
-          safeLocalSet(BANNER_STORAGE_KEY, JSON.stringify(bannerSlides));
           heroIdx = 0;
           renderHeroSlide();
           startHeroAutoSlide();
@@ -1581,6 +1607,14 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       }
     } catch (e) {}
   }
+
+  window.addEventListener('resize', () => {
+    const updated = mergeHeroBanners(bannerSlides.filter(u => !/^\.\/banners\//.test(String(u || ''))));
+    if (updated.length && updated[heroIdx] !== bannerSlides[heroIdx]) {
+      bannerSlides = updated;
+      renderHeroSlide();
+    }
+  });
 
   function renderHeroSlide() {
     const imgEl = $('heroSlideImg');

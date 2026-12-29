@@ -1688,8 +1688,8 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
 
   function startHeroAutoSlide() {
     if (heroTimer) clearInterval(heroTimer);
-    if (heroAutoPaused || bannerSlides.length <= 1 || prefersReducedMotion()) return;
-    heroTimer = setInterval(() => { heroIdx = (heroIdx + 1) % bannerSlides.length; renderHeroSlide(); }, 5000);
+    if (heroAutoPaused || bannerSlides.length <= 1) return;
+    heroTimer = setInterval(() => { heroIdx = (heroIdx + 1) % bannerSlides.length; renderHeroSlide(); }, 4500);
   }
   $('heroPauseBtn').onclick = () => {
     heroAutoPaused = !heroAutoPaused;

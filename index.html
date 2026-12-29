@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090A0F">
 <link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://img.youtube.com" crossorigin>
 <title>Electric Shop in Garden Reach &amp; Matiabruj | Talha Industrial &amp; Corporate Solutions (Retail &amp; Wholesale), Kolkata-700018</title>
 <meta name="description" content="Retail &amp; Wholesale Electric Shop in Garden Reach &amp; Matiabruj (S-154/A, S. A. Farooquie Road, Near Killkhana More, Kolkata-700018). Walk-in retail single-piece &amp; bulk supply: wires, switches, MCB, LED lights, fans, geysers, CP Plus CCTV, printers &amp; barcode rolls.">
 <meta name="robots" content="index, follow">
@@ -2297,50 +2301,117 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
   if ($('carouselPrevBtn')) $('carouselPrevBtn').addEventListener('click', () => { $('featuredCarouselTrack').scrollBy({ left: -380, behavior: 'smooth' }); });
   if ($('carouselNextBtn')) $('carouselNextBtn').addEventListener('click', () => { $('featuredCarouselTrack').scrollBy({ left: 380, behavior: 'smooth' }); });
 
-  async function loadPublicData() {
-    $('catalogContainer').innerHTML = '<div class="skel-grid">' + Array.from({ length: 8 }).map(() => '<div class="skel-card"><div class="skel-box skel-img"></div><div class="skel-box skel-line short"></div><div class="skel-box skel-line med"></div><div class="skel-box skel-line"></div></div>').join('') + '</div>';
-    try {
-      const [prodRes, postRes, revRes] = await Promise.all([
-        fetch(WEB_APP_URL + '?action=getPublicItems&t=' + Date.now()),
-        fetch(WEB_APP_URL + '?action=getPosts&t=' + Date.now()),
-        fetch(WEB_APP_URL + '?action=getReviews&t=' + Date.now())
-      ]);
-      allProducts = await prodRes.json();
-      if (!Array.isArray(allProducts)) allProducts = [];
-      renderFeaturedCarousel();
-      renderFilterRibbon();
-      renderProducts();
-      if (sharedItemParam) { try { window.__openProdPopup(sharedItemParam); } catch (e) {} }
+  function renderPostsList(posts) {
+    if (!Array.isArray(posts) || !posts.length) return;
+    $('postsSection').classList.remove('hidden');
+    $('postsGrid').innerHTML = posts.map(p => {
+      const ci = safeImgSrc(p.image);
+      return `<article class="post-card">${ci ? `<img src="${esc(ci)}" data-zoom-src="${esc(ci)}" referrerpolicy="no-referrer" loading="lazy" alt="${esc(p.title)}" draggable="false">` : ''}<div class="post-body"><div class="post-date">${esc(p.date)}</div><div class="post-title">${esc(p.title)}</div><div class="post-desc">${esc(p.description)}</div></div></article>`;
+    }).join('');
+    $('postsGrid').querySelectorAll('img[data-zoom-src]').forEach(im => {
+      im.addEventListener('click', () => window.__zoom(im.getAttribute('data-zoom-src')));
+    });
+  }
 
-      allPosts = await postRes.json();
-      if (!Array.isArray(allPosts)) allPosts = [];
-      if (allPosts.length) {
-        $('postsSection').classList.remove('hidden');
-        $('postsGrid').innerHTML = allPosts.map(p => {
-          const ci = safeImgSrc(p.image);
-          return `<article class="post-card">${ci ? `<img src="${esc(ci)}" data-zoom-src="${esc(ci)}" referrerpolicy="no-referrer" loading="lazy" alt="${esc(p.title)}" draggable="false">` : ''}<div class="post-body"><div class="post-date">${esc(p.date)}</div><div class="post-title">${esc(p.title)}</div><div class="post-desc">${esc(p.description)}</div></div></article>`;
-        }).join('');
-        $('postsGrid').querySelectorAll('img[data-zoom-src]').forEach(im => {
-          im.addEventListener('click', () => window.__zoom(im.getAttribute('data-zoom-src')));
-        });
+  function renderReviewsList(revs) {
+    if (!Array.isArray(revs)) return;
+    $('reviewsList').innerHTML = revs.map(r => `<div class="review-item"><div style="display:flex;justify-content:space-between"><strong>${esc(r.name)}</strong><span class="rating-badge">${Number(r.rating) || 5}.0 / 5.0</span></div><div style="font-size:13px;color:#CBD5E1;margin-top:4px">${esc(r.comment)}</div></div>`).join('');
+  }
+
+  const CATALOG_CACHE_KEY = 'talha_catalog_cache_v1';
+  const POSTS_CACHE_KEY = 'talha_posts_cache_v1';
+  const REVIEWS_CACHE_KEY = 'talha_reviews_cache_v1';
+  const VIDEOS_CACHE_KEY = 'talha_videos_cache_v1';
+
+  async function loadPublicData() {
+    // 1. Instant render from localStorage cache (0.05s instead of 5-6s!)
+    let hadCachedProducts = false;
+    try {
+      const cachedProds = JSON.parse(safeLocalGet(CATALOG_CACHE_KEY) || 'null');
+      if (Array.isArray(cachedProds) && cachedProds.length) {
+        allProducts = cachedProds;
+        hadCachedProducts = true;
+        renderFeaturedCarousel();
+        renderFilterRibbon();
+        renderProducts();
+        if (sharedItemParam) { try { window.__openProdPopup(sharedItemParam); } catch (e) {} }
       }
-      const revs = await revRes.json();
-      if (Array.isArray(revs)) {
-        $('reviewsList').innerHTML = revs.map(r => `<div class="review-item"><div style="display:flex;justify-content:space-between"><strong>${esc(r.name)}</strong><span class="rating-badge">${Number(r.rating) || 5}.0 / 5.0</span></div><div style="font-size:13px;color:#CBD5E1;margin-top:4px">${esc(r.comment)}</div></div>`).join('');
+    } catch (e) {}
+    try {
+      const cachedPosts = JSON.parse(safeLocalGet(POSTS_CACHE_KEY) || 'null');
+      if (Array.isArray(cachedPosts) && cachedPosts.length) { allPosts = cachedPosts; renderPostsList(allPosts); }
+    } catch (e) {}
+    try {
+      const cachedRevs = JSON.parse(safeLocalGet(REVIEWS_CACHE_KEY) || 'null');
+      if (Array.isArray(cachedRevs) && cachedRevs.length) renderReviewsList(cachedRevs);
+    } catch (e) {}
+    let videosInitedFromCache = false;
+    try {
+      const cachedVids = JSON.parse(safeLocalGet(VIDEOS_CACHE_KEY) || 'null');
+      if (Array.isArray(cachedVids) && cachedVids.length && $('videosSection') && $('videosGrid')) {
+        const validVids = cachedVids.filter(v => /^[A-Za-z0-9_-]{11}$/.test(String(v.videoId || '')));
+        if (validVids.length) { initHiddenPlaylistPlayer(validVids); videosInitedFromCache = true; }
       }
-      try {
-        const vidRes = await fetch(WEB_APP_URL + '?action=getVideos&t=' + Date.now());
-        const vids = await vidRes.json();
-        if (Array.isArray(vids) && vids.length && $('videosSection') && $('videosGrid')) {
-          const validVids = vids.filter(v => /^[A-Za-z0-9_-]{11}$/.test(String(v.videoId || '')));
-          if (validVids.length) {
-            initHiddenPlaylistPlayer(validVids);
-          }
-        }
-      } catch (ve) {}
-    } catch (e) {
-      $('catalogContainer').innerHTML = `<div style="text-align:center;padding:30px;color:#F87171">Unable to load live products right now. Please call <a href="tel:7980167138" style="color:#4ADE80;text-decoration:underline">7980167138</a> / Landline <a href="tel:03324896515" style="color:#4ADE80;text-decoration:underline">033 2489 6515</a>.</div>`;
+    } catch (e) {}
+
+    if (!hadCachedProducts) {
+      $('catalogContainer').innerHTML = '<div class="skel-grid">' + Array.from({ length: 8 }).map(() => '<div class="skel-card"><div class="skel-box skel-img"></div><div class="skel-box skel-line short"></div><div class="skel-box skel-line med"></div><div class="skel-box skel-line"></div></div>').join('') + '</div>';
     }
+
+    // 2. Fire all 4 network refreshes independently in parallel (no blocking!)
+    fetch(WEB_APP_URL + '?action=getPublicItems&t=' + Date.now())
+      .then(r => r.json())
+      .then(fresh => {
+        if (!Array.isArray(fresh) || !fresh.length) return;
+        const freshStr = JSON.stringify(fresh);
+        const oldStr = safeLocalGet(CATALOG_CACHE_KEY) || '';
+        safeLocalSet(CATALOG_CACHE_KEY, freshStr);
+        if (!hadCachedProducts || freshStr !== oldStr) {
+          allProducts = fresh;
+          renderFeaturedCarousel();
+          renderFilterRibbon();
+          renderProducts();
+          if (sharedItemParam && !hadCachedProducts) { try { window.__openProdPopup(sharedItemParam); } catch (e) {} }
+        }
+      })
+      .catch(() => {
+        if (!hadCachedProducts) {
+          $('catalogContainer').innerHTML = `<div style="text-align:center;padding:30px;color:#F87171">Unable to load live products right now. Please call <a href="tel:7980167138" style="color:#4ADE80;text-decoration:underline">7980167138</a> / Landline <a href="tel:03324896515" style="color:#4ADE80;text-decoration:underline">033 2489 6515</a>.</div>`;
+        }
+      });
+
+    fetch(WEB_APP_URL + '?action=getPosts&t=' + Date.now())
+      .then(r => r.json())
+      .then(posts => {
+        if (!Array.isArray(posts)) return;
+        allPosts = posts;
+        safeLocalSet(POSTS_CACHE_KEY, JSON.stringify(posts));
+        renderPostsList(allPosts);
+      })
+      .catch(() => {});
+
+    fetch(WEB_APP_URL + '?action=getReviews&t=' + Date.now())
+      .then(r => r.json())
+      .then(revs => {
+        if (!Array.isArray(revs)) return;
+        safeLocalSet(REVIEWS_CACHE_KEY, JSON.stringify(revs));
+        renderReviewsList(revs);
+      })
+      .catch(() => {});
+
+    fetch(WEB_APP_URL + '?action=getVideos&t=' + Date.now())
+      .then(r => r.json())
+      .then(vids => {
+        if (!Array.isArray(vids) || !vids.length || !$('videosSection') || !$('videosGrid')) return;
+        const freshStr = JSON.stringify(vids);
+        const oldStr = safeLocalGet(VIDEOS_CACHE_KEY) || '';
+        safeLocalSet(VIDEOS_CACHE_KEY, freshStr);
+        const validVids = vids.filter(v => /^[A-Za-z0-9_-]{11}$/.test(String(v.videoId || '')));
+        if (validVids.length && (!videosInitedFromCache || freshStr !== oldStr)) {
+          initHiddenPlaylistPlayer(validVids);
+        }
+      })
+      .catch(() => {});
   }
 
   /* Hidden auto-next playlist video player (clean poster + large responsive frame) */

@@ -2323,7 +2323,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
     let curIdx = 0;
     let player = null;
     let isPlaying = false;
-    let isMuted = false;
+    let isMuted = true;
     let hasStarted = false;
     let userPaused = false;
     let autoPausedByScroll = false;
@@ -2346,7 +2346,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         `<div class="video-controls-bar hidden" id="vidControlsBar">` +
           `<button type="button" class="video-ctrl-btn" id="vidPlayPauseBtn" aria-label="Play or Pause">⏸</button>` +
           `<div class="video-progress-wrap" id="vidProgressWrap" title="Seek"><div class="video-progress-fill" id="vidProgressFill"></div></div>` +
-          `<button type="button" class="video-ctrl-btn" id="vidMuteBtn" aria-label="Mute or Unmute">🔊</button>` +
+          `<button type="button" class="video-ctrl-btn" id="vidMuteBtn" aria-label="Mute or Unmute">🔇 Sound</button>` +
           (validVids.length > 1 ? `<button type="button" class="video-ctrl-btn" id="vidNextBtn" aria-label="Next Video" title="Next">⏭</button>` : '') +
           `<button type="button" class="video-ctrl-btn" id="vidFsBtn" aria-label="Fullscreen" title="Fullscreen">⛶</button>` +
         `</div>` +
@@ -2419,6 +2419,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         videoId: validVids[curIdx].videoId,
         playerVars: {
           autoplay: 1,
+          mute: 1,
           controls: 0,
           disablekb: 1,
           rel: 0,
@@ -2428,7 +2429,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
           color: 'white'
         },
         events: {
-          onReady: () => {
+          onReady: (ev) => {
+            try { ev.target.mute(); ev.target.playVideo(); } catch (e) {}
+            isMuted = true;
             isPlaying = true;
             syncPlayBtn();
             startProgressLoop();
@@ -2467,7 +2470,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
         if (!player) return;
         try {
           if (isMuted) { player.unMute(); isMuted = false; $('vidMuteBtn').textContent = '🔊'; }
-          else { player.mute(); isMuted = true; $('vidMuteBtn').textContent = '🔇'; }
+          else { player.mute(); isMuted = true; $('vidMuteBtn').textContent = '🔇 Sound'; }
         } catch (e) {}
       });
     }
@@ -2513,6 +2516,9 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       }, { threshold: [0, 0.25, 0.35, 0.6] });
       vidObserver.observe(stageCard);
     }
+
+    // Auto-start video muted immediately when website opens (browsers allow muted autoplay)
+    startPlayback();
   }
 
   /* Callback & Reviews (Fixed per-form Turnstile token selectors) */

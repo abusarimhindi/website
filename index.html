@@ -1614,6 +1614,12 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxZ_QmoAaTBgfZ7Ln9
       const key = bannerCanonicalKey(s);
       if (key && !seen.has(key)) { seen.add(key); out.push(s); }
     });
+    // Ensure newly added hosted banners appear even when older 3-banner list is cached/saved in Sheet
+    FEATURED_HERO_BANNERS.forEach(item => {
+      const s = resolveBannerSrc(item);
+      const key = bannerCanonicalKey(s);
+      if (s && key && !seen.has(key)) { seen.add(key); out.push(s); }
+    });
     return out;
   }
 
